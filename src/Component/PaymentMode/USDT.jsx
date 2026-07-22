@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
-import AdminSidenav from "../Admin/AdminSidenav";
 import { toast, ToastContainer } from "react-toastify";
 import axios from "axios";
 import { BACKEND_API_URL } from "../../api/config";
+import AdminLayout from "../Admin/AdminLayout";
 
 const USDT = () => {
     const [qrFile, setQrFile] = useState(null);
@@ -175,19 +175,8 @@ const USDT = () => {
     },[])
 
     return (
-        <div className="flex min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-hidden">
-            {/* Sidebar */}
+        <AdminLayout>
             <ToastContainer position="top-right" autoClose={3000} theme="dark" />
-            <aside className="hidden md:block fixed top-0 left-0 h-full w-60 bg-gray-900 text-white z-10">
-                <AdminSidenav />
-            </aside>
-
-            {/* Background gradient orbs (same as SetValue) */}
-            {/* <div className="absolute top-20 right-40 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl"></div>
-            <div className="absolute bottom-20 left-40 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl"></div> */}
-
-            {/* Main Content */}
-            <main className="grid grid-cols-3 gap-20 justify-between md:ml-60 p-6 mt-24 z-10">
 
             {/* USDT BEP 20 */}
 
@@ -483,8 +472,7 @@ const USDT = () => {
                     </div>
                 </div>
 
-            </main>
-        </div>
+            </AdminLayout>
     );
 };
 

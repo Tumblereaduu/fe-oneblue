@@ -106,6 +106,12 @@ import DemoBuyEdit from "./Component/orderPage/DemoBuyEdit";
 import DemoSellEdit from "./Component/orderPage/DemoSellEdit";
 import WithdrawalUsdtTRC20 from "./Component/NewWithdraw/WithdrawalUsdtTRC20";
 import WithdrawalUsdtERC20 from "./Component/NewWithdraw/WithdrawalUsdtERC20";
+import AccountDelete from "./Component/AccountDelete/AccountDelete";
+import AdminAccountDelete from "./Component/AdminAccountDelete/AdminAccountDelete";
+// import AdminLogin from "./pages/insights/AdminLogin";
+// import AdminDashboards from "./pages/insights/AdminDashboards";
+// import TradingSignals from "./pages/insights/TradingSignals";
+// import News from "./pages/insights/News";
 
 export const adminRoutes = '/lkjdtruovehwymabig1/vmkp/'
 
@@ -153,8 +159,8 @@ function AppWrapper() {
 
         <Route path="/deposit" element={<ProtectedRoute><DepositPage /></ProtectedRoute>} />
         <Route path="/deposit/bitcoin" element={<ProtectedRoute><BitCoin /></ProtectedRoute>} />
-        {/* <Route path="/deposit/usdt/trc20" element={<ProtectedRoute><USDTTRC20 /></ProtectedRoute>} />
-        <Route path="/deposit/usdt/erc20" element={<ProtectedRoute><USDTERC20 /></ProtectedRoute>} /> */}
+        <Route path="/deposit/usdt/trc20" element={<ProtectedRoute><USDTTRC20 /></ProtectedRoute>} />
+        <Route path="/deposit/usdt/erc20" element={<ProtectedRoute><USDTERC20 /></ProtectedRoute>} />
 
         <Route path="/withdraw" element={<ProtectedRoute><WithdrawalPage /></ProtectedRoute>} />
 
@@ -183,6 +189,15 @@ function AppWrapper() {
         <Route path="/ib/earnings" element={<IBEarnings />}></Route>
         <Route path="/ib/clients" element={<IBMyClients />}></Route>
         <Route path="/ib/kyc" element={<IBKYC />}></Route>
+
+        {/* Account Delete */}
+        <Route path="/accountdelete" element={<AccountDelete />}></Route>
+
+        {/* Uncommented lines should be exactly here */}
+        {/* <Route path="/insights/admin/login" element={<AdminLogin />} />
+        <Route path="/insights/admin/dashboard" element={<AdminDashboards />} />
+        <Route path="/insights/signals" element={<TradingSignals />} />
+        <Route path="/insights/news" element={<News />} /> */}
 
         {/* -------------Admin Routes----------------- */}
 
@@ -273,6 +288,9 @@ function AppWrapper() {
        <Route path={`${adminRoutes}admin/ib/kyc`} element={<AdminIBKYC />}></Route>
        <Route path={`${adminRoutes}admin/ib/kyc/:id`} element={<AdminIBKYCView />}></Route>
        <Route path={`${adminRoutes}admin/ib/all/commission`} element={<AdminAllCommission />}></Route>
+
+       {/* Account Delete Requests */}
+       <Route path={`${adminRoutes}account/delete/requests`} element={<AdminProtectedRoute><AdminAccountDelete /></AdminProtectedRoute>}></Route>
 
         {/* <Route path="/set-password" element={<Password />} /> */}
         {/* <Route path="/dashboard" element={<Dashboard />} /> */}

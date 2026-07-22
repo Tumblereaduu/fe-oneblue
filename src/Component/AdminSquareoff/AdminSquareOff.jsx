@@ -1,12 +1,12 @@
 import React, { use, useEffect, useState } from "react";
-import AdminSidenav from "../Admin/AdminSidenav";
+import AdminLayout from "../Admin/AdminLayout";
 import axios from "axios";
 import { BACKEND_API_URL } from "../../api/config";
 import socket from "../../socket/socket-file";
 import { formatUTC } from "../../api/trade/date";
 import { object, span } from "framer-motion/client";
 import {  useLivePrice } from "../hooks/tradePage/useLivePriceContext";
-import { Navigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { adminRoutes } from "../../App";
 
 
@@ -19,6 +19,7 @@ const AdminSquareOff = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
   const [grouped, setGrouped] = useState(false);
+  const navigate = useNavigate();
 
 
   useEffect(() => {
@@ -171,18 +172,14 @@ const AdminSquareOff = () => {
 
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-auto">
-      {/* Sidebar */}
-      <AdminSidenav />
-
-      {/* Main Content */}
-      <div className="p-5 relative z-10 ml-50 w-full">
+    <AdminLayout>
+      <div className="p-2 sm:p-3 md:p-5 relative z-10 w-full">
         {/* Adjust ML based on your sidebar width */}
-        <h2 className="text-2xl font-bold mb-5 mt-12 text-white text-center">Square Off Positions</h2>
+        <h2 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-5 mt-12 text-white text-center">Square Off Positions</h2>
         {/* Search + Items per page */}
-        <div className="flex justify-between items-center mb-4 bg-white/10 p-2 rounded-xl border border-white/20">
+        <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 sm:justify-between sm:items-center mb-3 sm:mb-4 bg-white/10 p-2 sm:p-3 rounded-xl border border-white/20">
           <input  type="text"  placeholder="Search by Trade ID..." value={searchTerm} onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
-            className="px-3 py-1 rounded bg-black/30 border border-white/30 text-white placeholder-white/50" />
+            className="px-2 sm:px-3 py-2 rounded bg-black/30 border border-white/30 text-white placeholder-white/50 text-sm sm:text-base w-full sm:w-auto" />
           {/* Total PNL Display */}
           {/* <span
             className={`font-bold px-4 py-2 rounded-lg ${totalPnl >= 0 ? "text-green-400" : "text-red-400"
@@ -190,13 +187,13 @@ const AdminSquareOff = () => {
           >
             Total PNL: {totalPnl.toFixed(2)}
           </span> */}
-          <div className="flex gap-10 items-center">
+          <div className="flex flex-col sm:flex-row gap-2 sm:gap-10 items-center w-full sm:w-auto">
           {/* <div className="flex gap-2 items-center">
               <h2 className="cursor-pointer bg-red-600 px-2 py-1 rounded-xl" onClick={()=> setGrouped(true)}>Group</h2>
               <h2 className="cursor-pointer bg-green-400 px-2 py-1 rounded-xl" onClick={()=> setGrouped(false)}>UnGroup</h2>
           </div> */}
             
-          <select value={itemsPerPage} onChange={(e) => {setItemsPerPage(e.target.value === 'all' ? 'all' : Number(e.target.value)); setCurrentPage(1);}} className="px-3 py-1 rounded bg-black/30 border border-white/30 text-white">
+          <select value={itemsPerPage} onChange={(e) => {setItemsPerPage(e.target.value === 'all' ? 'all' : Number(e.target.value)); setCurrentPage(1);}} className="px-2 sm:px-3 py-2 rounded bg-black/30 border border-white/30 text-white text-sm sm:text-base w-full sm:w-auto">
             <option value={10}>10</option>
             <option value={20}>20</option>
             <option value={50}>50</option>
@@ -207,26 +204,26 @@ const AdminSquareOff = () => {
 
 
         <div className="overflow-x-auto">
-          <table className=" border border-white/20 rounded-lg backdrop-blur-xl w-full shadow-lg">
+          <table className=" border border-white/20 rounded-lg backdrop-blur-xl w-full shadow-lg text-xs sm:text-sm">
             <thead className="bg-white/10 border-b border-white/20">
               <tr className="text-left text-xs font-semibold text-white/80">
-                <th className="py-3 px-4 border-b border-white/20 text-center">S.No</th>
-                <th className="py-3 px-4 border-b border-white/20 text-center">Trade ID</th>
-                <th className="py-3 px-4 border-b border-white/20 text-center">User ID</th>
-                <th className="py-3 px-4 border-b border-white/20 text-center">Email</th>
-                <th className="py-3 px-4 border-b border-white/20 text-center">Open Time</th>
-                <th className="py-3 px-4 border-b border-white/20 text-center">Symbol</th>
-                <th className="py-3 px-4 border-b border-white/20 text-center">Type</th>
-                <th className="py-3 px-4 border-b border-white/20 text-center">Lot</th>
-                <th className="py-3 px-4 border-b border-white/20 text-center">Used Margin</th>
-                <th className="py-3 px-4 border-b border-white/20 text-center">Open Price</th>
-                <th className="py-3 px-4 border-b border-white/20 text-center">Status</th>
-                <th className="py-3 px-4 border-b border-white/20 text-center">Exit Price</th>
-                <th className="py-3 px-4 border-b border-white/20 text-center">TP</th>
-                <th className="py-3 px-4 border-b border-white/20 text-center">SL</th>
-                <th className="py-3 px-4 border-b border-white/20 text-center" >PNL</th>
-                <th className="py-3 px-4 border-b border-white/20 text-center" >Balance</th>
-                <th className="py-3 px-4 border-b border-white/20 text-center" >After Balance</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 text-center">S.No</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 text-center">Trade ID</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 text-center">User ID</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 text-center">Email</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 text-center">Open Time</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 text-center">Symbol</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 text-center">Type</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 text-center">Lot</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 text-center">Used Margin</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 text-center">Open Price</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 text-center">Status</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 text-center">Exit Price</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 text-center">TP</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 text-center">SL</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 text-center" >PNL</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 text-center" >Balance</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 text-center" >After Balance</th>
 
               </tr>
             </thead>
@@ -256,7 +253,7 @@ const AdminSquareOff = () => {
                       <tr key={order.trade_id} className="hover:bg-white/10 transition">
                         <td className="py-3 px-4 border-b border-white/10 text-center">{index + 1}</td>
                         <td className="py-3 px-4 border-b border-white/10 text-center">{order.trade_id}</td>
-                        <td className="py-3 px-4 border-b border-white/10 text-center text-blue-400 cursor-pointer" onClick={() => Navigate(`${adminRoutes}userdetails/${order.user_id}`)}>
+                        <td className="py-3 px-4 border-b border-white/10 text-center text-blue-400 cursor-pointer" onClick={() => navigate(`${adminRoutes}userdetails/${order.user_id}`)}>
                           {order.user_id}
                         </td>
                         <td className={`py-3 px-4 border-b border-white/10 text-center ${order.is_lp_added  === 0 ? 'text-red-500' : 'text-white'}`}>{order.email}{grouped
@@ -401,10 +398,7 @@ const AdminSquareOff = () => {
         )}
 
       </div>
-      {/* Background glowing orbs */}
-      {/* <div className="absolute top-20 right-40 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-20 left-40 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl"></div> */}
-    </div>
+    </AdminLayout>
   );
 };
 

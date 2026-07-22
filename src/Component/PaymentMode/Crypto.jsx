@@ -1,8 +1,8 @@
 import React, { useRef, useState, useEffect } from "react";
-import AdminSidenav from "../Admin/AdminSidenav";
 import { toast, ToastContainer } from "react-toastify";
 import axios from "axios";
 import { BACKEND_API_URL } from "../../api/config";
+import AdminLayout from "../Admin/AdminLayout";
 
 const Crypto = () => {
     const [qrFile, setQrFile] = useState(null);
@@ -85,19 +85,9 @@ const Crypto = () => {
     }, []);
 
     return (
-        <div className="flex min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-hidden">
+        <AdminLayout>
             {/* Sidebar */}
             <ToastContainer position="top-right" autoClose={3000} theme="dark" />
-            <aside className="hidden md:block fixed top-0 left-0 h-full w-60 bg-gray-900 text-white z-10">
-                <AdminSidenav />
-            </aside>
-
-            {/* Background gradient orbs (same style as USDT page) */}
-            {/* <div className="absolute top-20 right-40 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl"></div>
-            <div className="absolute bottom-20 left-40 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl"></div> */}
-
-            {/* Main Content */}
-            <main className="flex-1 md:ml-60 p-6 mt-24 z-10">
                 <div className="max-w-4xl mx-auto bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl shadow-2xl p-8">
                     <h2 className="text-2xl font-bold mb-6 text-white border-b pb-2">
                         CRYPTO Payment Settings
@@ -193,8 +183,7 @@ const Crypto = () => {
                         </button>
                     </div>
                 </div>
-            </main>
-        </div>
+            </AdminLayout>
     );
 };
 

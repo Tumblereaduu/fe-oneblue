@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import AdminSidenav from "../Admin/AdminSidenav";
+import AdminLayout from "../Admin/AdminLayout";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { ChevronUp, ChevronDown } from "lucide-react";
@@ -87,17 +87,9 @@ useEffect(() => {
     window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-auto">
-      {/* Sidebar */}
-      <AdminSidenav />
-
-      {/* Background glowing orbs */}
-      {/* <div className="absolute top-20 right-40 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-20 left-40 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl"></div> */}
-
-      {/* Main Content */}
-      <div className="flex-1 p-5 relative z-10 ml-50">
-        <h3 className="text-center text-3xl font-bold mb-5 mt-12 text-white/90">
+    <AdminLayout>
+      <div className="flex-1 px-2 sm:px-4 md:px-6 lg:px-8 py-4 md:py-6 relative z-10">
+        <h3 className="text-center text-3xl font-bold mb-5 text-white/90">
         Demo SELL Order History
         </h3>
 
@@ -132,7 +124,7 @@ useEffect(() => {
         </div>
 
         {/* TABLE */}
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto max-w-full">
           <table className="min-w-full border border-white/20 rounded-lg backdrop-blur-xl bg-white/10 shadow-lg">
             <thead className=" border-b border-white/20">
               <tr className="text-xs font-semibold bg-white/10 text-white/90 text-center">
@@ -270,7 +262,7 @@ useEffect(() => {
           </button>
         )}
       </div>
-    </div>
+    </AdminLayout>
   );
 };
 

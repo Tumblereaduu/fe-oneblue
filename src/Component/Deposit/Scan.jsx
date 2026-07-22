@@ -13,6 +13,7 @@ import { BACKEND_API_URL } from '../../api/config'
 import DepositComponent from './DepositComponent'
 import DepositBalance from '../History/DepositBalance'
 import { useTheme } from '../../context/ThemeContext'
+import { getDepositSource } from '../../utils/depositSource'
 
 
 const Scan = () => {
@@ -20,6 +21,8 @@ const Scan = () => {
   const location = useLocation()
 
   const paymentType = localStorage.getItem("deposit_type");
+  // Get deposit source (website or mobile_app)
+  const depositSource = getDepositSource();
 
   const [balance, setBalance] = useState(0)
   const [copied, setCopied] = useState(false);
@@ -127,6 +130,8 @@ const Scan = () => {
       formData.append("enter_amount", amount)
       formData.append("transaction_id", transcation)
       formData.append("payment_screenshot", selectedFile)
+      // Append deposit source to track if from website or mobile app
+      formData.append("deposit_source", depositSource)
 
       if (paymentType.toLowerCase() === "upi") formData.append("upi_id", address)
 

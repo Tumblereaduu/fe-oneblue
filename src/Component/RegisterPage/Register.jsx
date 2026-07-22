@@ -23,6 +23,7 @@ export default function Register() {
     password: "",
     confirmPassword: "",
     whatsapp_number: "",
+    whatsapp_country_code: "",
   });
 
   const [showPassword, setShowPassword] = useState(false);
@@ -38,6 +39,53 @@ export default function Register() {
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
+  
+  const formatPhoneWithSpaces = (value, country, event, formattedValue) => {
+  const rawValue = String(value || "").replace(/\D/g, "");
+  const dialCode = String(country?.dialCode || "").replace(/\D/g, "");
+
+  // Best value from react-phone-input-2, example: +263 555 555 555 555
+  if (formattedValue && formattedValue.includes("+")) {
+    return {
+      raw: rawValue,
+      formatted: formattedValue,
+      dialCode,
+    };
+  }
+
+  // Browser input display fallback
+  if (event?.target?.value && event.target.value.includes("+")) {
+    return {
+      raw: rawValue,
+      formatted: event.target.value,
+      dialCode,
+    };
+  }
+
+  // Manual fallback
+  let numberOnly = rawValue;
+
+  if (dialCode && rawValue.startsWith(dialCode)) {
+    numberOnly = rawValue.slice(dialCode.length);
+  }
+
+  return {
+    raw: rawValue,
+    formatted: dialCode ? `+${dialCode} ${numberOnly}` : `+${rawValue}`,
+    dialCode,
+  };
+};
+
+const handleWhatsappChange = (value, country, event, formattedValue) => {
+  const phone = formatPhoneWithSpaces(value, country, event, formattedValue);
+
+  setForm((prev) => ({
+    ...prev,
+    whatsapp_number_raw: phone.raw,
+    whatsapp_number: phone.formatted,
+    whatsapp_country_code: phone.dialCode,
+  }));
+};
 
   // Auto verify OTP when all 4 digits entered
   // const handleOtpChange = async (e, index) => {
@@ -131,12 +179,13 @@ const refId = new URLSearchParams(window.location.search).get("ref");
 
     try {
       const res = await axios.post(`${BACKEND_API_URL}/auth/register`, {
-        username: form.username,
-        email: form.email,
-        password: form.password,
-        confirmPassword: form.confirmPassword,
-        whatsapp_number: form.whatsapp_number,
-        referred_by_id: refId || null
+  username: form.username,
+  email: form.email,
+  password: form.password,
+  confirmPassword: form.confirmPassword,
+  whatsapp_number: form.whatsapp_number,
+  whatsapp_country_code: form.whatsapp_country_code,
+  referred_by_id: refId || null,
       });
 
       if (res.data.status === "success") {
@@ -181,7 +230,7 @@ const refId = new URLSearchParams(window.location.search).get("ref");
         </div>
         <a
           href="/login"
-          className="absolute top-5 right-3 md:top-6 md:right-12 text-[#F7931A] font-semibold text-lg z-10 rounded-3xl p-1 px-2 py-0.5 hover:bg-orange-50"
+          className="absolute top-5 right-3 md:top-6 md:right-12 text-blue-500 font-semibold text-lg z-10 rounded-3xl p-1 px-2 py-0.5 hover:bg-blue-50"
         > Login </a>
 
         {/* Illustration for mobile */}
@@ -288,14 +337,18 @@ const refId = new URLSearchParams(window.location.search).get("ref");
 
   {/* WhatsApp Number */}
   <label className="block text-sm font-medium text-gray-700">Whatsapp Number</label>
-  <PhoneInput
-    country={"in"}
-    value={form.whatsapp_number}
-    onChange={(value) => setForm({ ...form, whatsapp_number: value })}
-    inputClass="!w-full !border-gray-700 !rounded-lg !px-12 !h-12"
-    buttonClass="!border !border-gray-700 !rounded-l-lg !h-12"
-    containerClass="w-full mt-1 mb-6"
-  />
+<PhoneInput
+  country={"in"}
+  value={form.whatsapp_number_raw}
+  onChange={handleWhatsappChange}
+  inputClass={`!w-full !border-gray-700 !rounded-lg !px-12 !h-12.5 ${
+    error?.whatsapp_number ? "!border-red-500" : ""
+  }`}
+  buttonClass="!border !border-gray-700 !rounded-l-lg !h-12.5"
+  containerClass="w-full mt-1"
+  placeholder="Enter WhatsApp number"
+  enableSearch={true}
+/>
 
   {/* Password */}
   <label className="block text-sm font-medium text-gray-700">Password</label>
@@ -369,8 +422,8 @@ const refId = new URLSearchParams(window.location.search).get("ref");
     type="submit"
     onClick={handleSubmit}
     disabled={loading}
-    className={`w-full bg-orange-400 text-white rounded-lg py-3 text-lg 
-      ${loading ? "opacity-60" : "hover:bg-orange-500"}`}
+    className={`w-full bg-blue-600 text-white rounded-lg py-3 text-lg 
+      ${loading ? "opacity-60" : "hover:bg-blue-500"}`}
   >
     {loading ? "Please wait..." : "Continue"}
   </button>
@@ -532,20 +585,18 @@ const refId = new URLSearchParams(window.location.search).get("ref");
              <div className="relative">
                {/* <CiUser className="absolute left-3 top-4 text-gray-900" size={18} /> */}
  
-               <PhoneInput
-                 country={"in"}
-                 value={form.whatsapp_number}
-                 onChange={(value) =>
-                   setForm((prev) => ({ ...prev, whatsapp_number: value }))
-                 }
-                 inputClass={`!w-full !border-gray-700 !rounded-lg !px-12 !h-12.5 ${
-                   error?.whatsapp_number ? "!border-red-500" : ""
-                 }`}
-                 buttonClass="!border !border-gray-700 !rounded-l-lg !h-12.5"
-                 containerClass="w-full mt-1"
-                 placeholder="Enter WhatsApp number"
-                 enableSearch={true}
-               />
+              <PhoneInput
+                country={"in"}
+                value={form.whatsapp_number_raw}
+                onChange={handleWhatsappChange}
+                inputClass={`!w-full !border-gray-700 !rounded-lg !px-12 !h-12.5 ${
+                  error?.whatsapp_number ? "!border-red-500" : ""
+                }`}
+                buttonClass="!border !border-gray-700 !rounded-l-lg !h-12.5"
+                containerClass="w-full mt-1"
+                placeholder="Enter WhatsApp number"
+                enableSearch={true}
+              />
              </div>
                {error.whatsapp_number && (
                  <p className="text-red-500 text-sm mt-1">{error.whatsapp_number}</p>
@@ -634,7 +685,7 @@ const refId = new URLSearchParams(window.location.search).get("ref");
            <button
              type="submit"
               disabled={loading}
-             className={`w-80 rounded-xl text-white text-lg py-3 transition-all flex items-center justify-center gap-2 ${loading ? "bg-[#F7931A] cursor-not-allowed" : "bg-[#F7931A] hover:bg-orange-500"}`}
+             className={`w-80 rounded-xl text-white text-lg py-3 transition-all flex items-center justify-center gap-2 ${loading ? "bg-blue-600 cursor-not-allowed" : "bg-blue-600 hover:bg-blue-500"}`}
            >
             {loading && <FaSpinner className="animate-spin text-white text-lg"/>}
             <span>{loading ? "Please wait..." : "Continue"}</span>

@@ -281,7 +281,7 @@ export default function ForgotPassword() {
             <button
               type="submit"
               disabled={loading || otpStatus !== "valid"}
-              className="w-full rounded-lg bg-orange-400 text-white py-3 text-lg font-semibold 
+              className="w-full rounded-lg bg-blue-600 text-white py-3 text-lg font-semibold 
               flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {loading && <FaSpinner className="animate-spin" />}
@@ -405,7 +405,7 @@ export default function ForgotPassword() {
                 <button
                   type="submit"
                   disabled={loading || otpStatus !== "valid"}
-                  className="mt-12 w-full rounded-lg bg-orange-400 text-white py-3 text-lg font-semibold flex items-center justify-center gap-2 disabled:opacity-60"
+                  className="mt-12 w-full rounded-lg bg-blue-600 text-white py-3 text-lg font-semibold flex items-center justify-center gap-2 disabled:opacity-60"
                 >
                   {loading && <FaSpinner className="animate-spin" />}
                   Continue

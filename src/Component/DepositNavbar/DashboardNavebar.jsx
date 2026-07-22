@@ -28,7 +28,7 @@ const DashboardNavebar = () => {
         className={`fixed top-0 left-0 w-full shadow flex items-center justify-between px-4 py-3.5 border-b-4 md:px-6 z-50 transition-colors duration-300 ${
           isDark
             ? "bg-[#141D22] border-[#D1D5DB]/30"
-            : "bg-white border-orange-300"
+            : "bg-white border-gray-300"
         }`}
       >
         <div className="flex items-center space-x-2" onClick={() => navigate('/dashboard')}>
@@ -53,19 +53,19 @@ const DashboardNavebar = () => {
           <div className={`flex space-x-6 font-medium transition-colors duration-300 ${isDark ? "text-[#E8EDF0]" : "text-gray-700"}`}>
             <div className='flex gap-2 items-center'>
               <img src={account} alt="" className={`w-5 h-5 transition-all duration-300 ${isDark ? "brightness-0 invert" : ""}`} />
-              <Link to="/dashboard" className={`transition-colors duration-200 ${isDark ? "hover:text-[#F7931A]" : "hover:text-orange-600"}`}>
+              <Link to="/dashboard" className={`transition-colors duration-200 ${isDark ? "hover:text-[#1a67f7]" : "hover:text-blue-600"}`}>
                 My Account
               </Link>
             </div>
             <div className='flex gap-2 items-center'>
               <img src={trading} alt="" className={`w-5 h-5 transition-all duration-300 ${isDark ? "brightness-0 invert" : ""}`} />
-              <Link to="/trading" className={`transition-colors duration-200 ${isDark ? "hover:text-[#F7931A]" : "hover:text-orange-600"}`}>
+              <Link to="/trading" className={`transition-colors duration-200 ${isDark ? "hover:text-[#1a67f7]" : "hover:text-blue-600"}`}>
                 Trading
               </Link>
             </div>
             <div className='flex gap-2 items-center'>
               <img src={support} alt="" className={`w-5 h-5 transition-all duration-300 ${isDark ? "brightness-0 invert" : ""}`} />
-              <Link to="/help" className={`transition-colors duration-200 ${isDark ? "hover:text-[#F7931A]" : "hover:text-orange-600"}`}>
+              <Link to="/help" className={`transition-colors duration-200 ${isDark ? "hover:text-[#1a67f7]" : "hover:text-blue-600"}`}>
                 Get Support
               </Link>
             </div>
@@ -81,7 +81,7 @@ const DashboardNavebar = () => {
           <Link
             to="/dashboard"
             className={`block py-2 px-4 border-t transition-colors duration-200 ${
-              isDark ? "border-[#2A3640] text-[#E8EDF0] hover:bg-[#1E2830]" : "border-gray-200 hover:bg-orange-100"
+              isDark ? "border-[#2A3640] text-[#E8EDF0] hover:bg-[#1E2830]" : "border-gray-200 hover:bg-blue-100"
             }`}
             onClick={() => setMobileMenuOpen(false)}
           >
@@ -90,7 +90,7 @@ const DashboardNavebar = () => {
           <Link
             to="/trading"
             className={`block py-2 px-4 rounded transition-colors duration-200 ${
-              isDark ? "text-[#E8EDF0] hover:bg-[#1E2830]" : "hover:bg-orange-100"
+              isDark ? "text-[#E8EDF0] hover:bg-[#1E2830]" : "hover:bg-blue-100"
             }`}
             onClick={() => setMobileMenuOpen(false)}
           >
@@ -131,7 +131,7 @@ const DashboardNavebar = () => {
           <Link
             to="/position"
             className={`block py-2 px-4 rounded transition-colors duration-200 ${
-              isDark ? "text-[#E8EDF0] hover:bg-[#1E2830]" : "hover:bg-orange-100"
+              isDark ? "text-[#E8EDF0] hover:bg-[#1E2830]" : "hover:bg-blue-100"
             }`}
             onClick={() => setMobileMenuOpen(false)}
           >
@@ -140,7 +140,7 @@ const DashboardNavebar = () => {
           <Link
             to="/profile"
             className={`block py-2 px-4 rounded transition-colors duration-200 ${
-              isDark ? "text-[#E8EDF0] hover:bg-[#1E2830]" : "hover:bg-orange-100"
+              isDark ? "text-[#E8EDF0] hover:bg-[#1E2830]" : "hover:bg-blue-100"
             }`}
             onClick={() => setMobileMenuOpen(false)}
           >
@@ -149,14 +149,14 @@ const DashboardNavebar = () => {
           <Link
             to="/kyc"
             className={`block py-2 px-4 rounded transition-colors duration-200 ${
-              isDark ? "text-[#E8EDF0] hover:bg-[#1E2830]" : "hover:bg-orange-100"
+              isDark ? "text-[#E8EDF0] hover:bg-[#1E2830]" : "hover:bg-blue-100"
             }`}
             onClick={() => setMobileMenuOpen(false)}
           >
             KYC
           </Link>
           <div className={`block py-2 px-4 rounded cursor-pointer transition-colors duration-200 ${
-            isDark ? "text-[#E8EDF0] hover:bg-[#1E2830]" : "hover:bg-orange-100"
+            isDark ? "text-[#E8EDF0] hover:bg-[#1E2830]" : "hover:bg-blue-100"
           }`} onClick={() => {
             if (ibStatus === "active") {
               navigate("/ib/dashboard")
@@ -167,7 +167,7 @@ const DashboardNavebar = () => {
           <Link
             to="/change_password"
             className={`block py-2 px-4 rounded transition-colors duration-200 ${
-              isDark ? "text-[#E8EDF0] hover:bg-[#1E2830]" : "hover:bg-orange-100"
+              isDark ? "text-[#E8EDF0] hover:bg-[#1E2830]" : "hover:bg-blue-100"
             }`}
             onClick={() => setMobileMenuOpen(false)}
           >
@@ -176,7 +176,7 @@ const DashboardNavebar = () => {
           <Link
             to="/help"
             className={`block py-2 px-4 rounded transition-colors duration-200 ${
-              isDark ? "text-[#E8EDF0] hover:bg-[#1E2830]" : "hover:bg-orange-100"
+              isDark ? "text-[#E8EDF0] hover:bg-[#1E2830]" : "hover:bg-blue-100"
             }`}
             onClick={() => setMobileMenuOpen(false)}
           >

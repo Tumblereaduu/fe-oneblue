@@ -7,9 +7,9 @@ import copyImg from "../../../assets/img/ib/dashboard/copy-image.svg";
 import { useAuth } from "../../context/AuthContext";
 import { Slide, toast, ToastContainer } from "react-toastify";
 import { BadgeCheck } from "lucide-react";
-import axios from "axios";
+import axios from "../../../services/api";
 import { BACKEND_API_URL } from "../../../api/config";
-import useDashboardstats from "../../hooks/useDashboardstats";
+import useDashboardstats from "../../hooks/useDashboardStats";
 import viewBanner from "../../hooks/viewBanner";
 import { useTheme } from "../../../context/ThemeContext";
 
@@ -153,7 +153,7 @@ const IBDashboard = () => {
           <div className={`mt-8 border rounded-lg overflow-hidden flex flex-col lg:flex-row lg:items-center transition-colors duration-300 ${isDark ? `${dk.card} ${dk.copyBorder}` : "bg-white border-gray-300"}`}>
 
             {/* Partner Link Label */}
-            <div className="bg-[#024AFF] flex items-center justify-center gap-2 px-3 py-3 lg:px-8 lg:py-5 w-full lg:w-auto">
+            <div className="bg-blue-500 flex items-center justify-center gap-2 px-3 py-3 lg:px-8 lg:py-5 w-full lg:w-auto">
               <img src={partnerImg} className="w-6 lg:w-10" alt="Partner" />
               <span className="text-white text-sm lg:text-[20px] font-semibold italic">
                 Partner Link

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import AdminSidenav from "../Admin/AdminSidenav";
+import AdminLayout from "../Admin/AdminLayout";
 import axios from "axios";
 import { Slide, toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -100,20 +100,14 @@ const UpdateAdminWallet = () => {
       : filteredWallet.slice(startIndex, endIndex);
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-hidden">
+    <AdminLayout>
       <ToastContainer position="top-right" autoClose={2500} transition={Slide} />
 
-      {/* Sidebar */}
-      <div className="hidden md:block md:w-50 bg-white shadow-lg">
-        <AdminSidenav />
-      </div>
-
       {/* Main Content */}
-      <div className="flex-1 p-4 relative">
-       
+      <div className="flex-1 px-2 sm:px-4 md:px-6 lg:px-8 py-4 md:py-6 relative">
 
         {/* Wallet Update Form */}
-        <div className="max-w-2xl mx-auto bg-white/10 backdrop-blur-xl shadow-2xl rounded-2xl p-5 border border-white/20 mt-12">
+        <div className="max-w-2xl mx-auto bg-white/10 backdrop-blur-xl shadow-2xl rounded-2xl p-5 border border-white/20">
           <h2 className="text-xl font-bold text-white/90 mb-4 text-center">
             Update User Wallet
           </h2>
@@ -179,8 +173,7 @@ const UpdateAdminWallet = () => {
             </div>
           </div>
 
-          {/* Table */}
-          <div className="overflow-x-auto rounded-xl border border-white/20">
+          <div className="overflow-x-auto max-w-full rounded-xl border border-white/20">
             <table className="w-full border-collapse text-center text-xs text-white">
               <thead className="bg-white/10 sticky top-0">
                 <tr>
@@ -325,7 +318,8 @@ const UpdateAdminWallet = () => {
               </div>
             </div>
           )}
-    </div>
+      {/* </div> */}
+    </AdminLayout>
   );
 };
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
-import { Link } from "react-router-dom";
-import { User } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { User, LayoutGrid, ChevronDown, LogOut, LifeBuoy, MessageSquare, Globe, Users, Download, Wallet } from "lucide-react";
 import toast, { Toaster } from "react-hot-toast";
 import TradingViewChart from "./TradingViewChart";
 import InstrumentSidebar from "./InstrumentSidebar";
@@ -12,7 +12,7 @@ import { useTheme } from "../../context/ThemeContext";
 import LogoBlack from "../../assets/img/logo/Doin FX (2).svg";
 import LogoYellow from "../../assets/img/logo/Doin FX.svg";
 import forexIcon from "../../assets/img/pairicon/forex.svg";
-import axios from "axios";
+import axios from "../../services/api";
 import { symbol } from "framer-motion/client";
 import { useAuth } from '../context/AuthContext'
 import { BACKEND_API_URL } from "../../api/config";
@@ -36,6 +36,7 @@ const PairIcons = Object.fromEntries(
 export default function OpenTradePage() {
   //  FIX: use isDark, NOT theme
   const { isDark } = useTheme();
+  const navigate = useNavigate();
 
   // ─── Dark colour tokens ───
   const dk = {
@@ -62,13 +63,52 @@ export default function OpenTradePage() {
     sliderDot: "bg-white border-[#2A3640]",
   };
 
+  // ─── Blue nav theme tokens (Image 2 style) ───
+  const blueNav = {
+    headerBg: "bg-[#FFFFFF]",
+    headerBorder: "border-blue-300",
+    textPrimary: "text-[#1877F2]",
+    textSecondary: "text-[#1877F2]/70",
+    dropdownBg: "bg-[#FFFFFF]",
+    dropdownBorder: "border-blue-300",
+    dropdownHover: "hover:bg-blue-100",
+    dropdownText: "text-[#1877F2]",
+    accountBadge: "bg-[#1877F2]/10 text-[#1877F2]",
+    iconBg: "bg-[#1877F2]/10",
+    iconColor: "text-[#1877F2]",
+    chevronColor: "text-[#1877F2]",
+    balanceText: "text-[#1877F2]",
+    depositBtn: "bg-[#1877F2] text-white hover:bg-[#1565D8]",
+    actionBtnBg: "bg-blue-100 text-[#1877F2] hover:bg-blue-200",
+    switchBtnBg: "bg-blue-50 text-[#1877F2] hover:bg-blue-100",
+    topUpBtnBg: "bg-[#1877F2] text-white hover:bg-blue-600",
+    dividerBorder: "border-blue-200",
+    labelMuted: "text-[#1877F2]/60",
+    valueText: "text-[#1877F2]",
+  };
+
   const [isMobileView, setIsMobileView] = useState(window.innerWidth < 768);
   const [currentView, setCurrentView] = useState("chart");
+
+  // Navbar Dropdown States
+  const [isAccountInfoOpen, setIsAccountInfoOpen] = useState(false);
+  const [isGridMenuOpen, setIsGridMenuOpen] = useState(false);
+  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+  
+  //  UPDATE: State to handle balance visibility
+  const [isBalanceHidden, setIsBalanceHidden] = useState(false);
 
   // Height State
   //  UPDATE: Default to a taller chart height (Image 2 style) by using viewport height calculation.
   // Ensures the chart occupies more screen space by default, while keeping a minimum safe height.
-  const [chartHeight, setChartHeight] = useState(() => Math.max(410, window.innerHeight - 480));
+ const getInitialChartHeight = () => {
+  if (window.innerWidth >= 1536) {
+    return 460; // 2xl
+  }
+
+  return 350; // mobile, md, lg, xl
+};
+  const [chartHeight, setChartHeight] = useState(getInitialChartHeight);
   
   //  DRAG STATE: Used to show/hide the protective overlay
   const [isDragging, setIsDragging] = useState(false);
@@ -223,9 +263,10 @@ export default function OpenTradePage() {
     const B_PAIR = ["BTCUSDT", "BTCUSD", "ETHUSD", "US30USD"];
 
     let contractSize = 100000;
-    if (cleanSymbol === 'XAUUSD' || cleanSymbol === 'XPDUSD') contractSize = 100;
+    if (cleanSymbol === 'XAUUSD' || cleanSymbol === 'XPDUSD' || cleanSymbol ==='XPTUSD') contractSize = 100;
     if (cleanSymbol === 'XCUUSD') contractSize = 2300;
     if (cleanSymbol === 'XAGUSD') contractSize = 5000;
+    if (cleanSymbol === 'DXY' || cleanSymbol ==='USOIL' || cleanSymbol ==='UKOIL') contractSize = 1000;
     if (B_PAIR.includes(cleanSymbol)) contractSize = 1;
 
     const rawPnL =
@@ -618,64 +659,6 @@ export default function OpenTradePage() {
     document.body.style.userSelect = "none";
   };
 
-  // ─── Account Details Component ───
-  const AccountDetails = () => {
-    const { user, token } = useAuth();
-
-    return (
-      <div className={`grid grid-cols-7 items-center space-x-6 text-sm font-medium transition-colors duration-300 ${isDark ? dk.value : "text-gray-700"}`}>
-<div className="flex justify-end">
-        <span
-          className={`px-3 py-1 text-xs mt-4 font-semibold rounded-sm transition-colors duration-300
-            ${accountType === "LIVE"
-              ? (isDark ? dk.accountBadgeReal : "bg-green-200 text-black")
-              : (isDark ? dk.accountBadgeDemo : "bg-blue-100 text-blue-700")}`}
-        >
-          {displayAccountType}
-        </span>
-        </div>
-
-        <div className="flex flex-col min-w-[100px]">
-          <span className={`text-md tracking-wide transition-colors duration-300 ${isDark ? dk.label : "text-gray-500"}`}>Used Margin</span>
-          <span className="font-semibold">{(usedMargin || 0.0).toFixed(2)} USD</span>
-        </div>
-
-        <div className="flex flex-col min-w-[100px]">
-          <span className={`text-md tracking-wide transition-colors duration-300 ${isDark ? dk.label : "text-gray-500"}`}>Free Margin</span>
-          <span className="font-semibold">{(freeMargin).toFixed(2)} USD</span>
-        </div>
-
-        <div className="flex flex-col min-w-[100px]">
-          <span className={`text-md tracking-wide transition-colors duration-300 ${isDark ? dk.label : "text-gray-500"}`}>Balance</span>
-          <span className="font-semibold">{Number(Math.max(0, balance)).toFixed(2)} USD</span>
-        </div>
-
-        <div className="flex flex-col min-w-[100px]">
-          <span className={`text-md transition-colors duration-300 ${isDark ? dk.label : "text-gray-500"}`}>Margin Level</span>
-          <span className="font-semibold">{(marginLevel).toFixed(2)}%</span>
-        </div>
-        <div className="flex flex-col min-w-[100px]">
-          <span className={`text-md transition-colors duration-300 ${isDark ? dk.label : "text-gray-500"}`}>Account level</span>
-          <div className={`relative mt-2 h-2.5 rounded-full bg-gradient-to-r transition-colors duration-300 ${isDark ? dk.sliderTrack : "from-red-600 via-yellow-400 to-green-600"}`}>
-            <div
-              className={`absolute top-1/2 -translate-y-1/2 w-2.5 h-5.5 rounded-full shadow-md transition-colors duration-300 ${isDark ? `${dk.sliderDot} border-2 border-gray-400` : "bg-black border-2 border-gray-100"}`}
-              style={{
-                left: `${accountLevel}%`,
-                transform: "translate(-40%, -1%)"
-              }}
-            />
-          </div>
-        </div>
-
-        <div className={`flex flex-col border-r-2 pl-5 min-w-[120px] transition-colors duration-300 ${isDark ? `border-[#2A3640]` : "border-gray-300"}`}>
-          <span className={`text-md tracking-wide pr-12 transition-colors duration-300 ${isDark ? dk.label : "text-gray-500"}`}>Equity</span>
-          <span className="font-semibold tracking-tighter">{Number(Math.max(0, equity)).toFixed(2)} USD</span>
-        </div>
-
-      </div>
-    );
-  };
-
   const containerRef = useRef(null);
   const topRef = useRef(null);
   const bottomRef = useRef(null);
@@ -701,6 +684,60 @@ export default function OpenTradePage() {
 
     window.addEventListener("mousemove", onMouseMove);
     window.addEventListener("mouseup", onMouseUp);
+  };
+
+  //  UPDATE: Function to handle Top Up navigation and Demo Topup using API
+  const handleTopUp = async () => {
+    if (accountType === "DEMO") {
+      try {
+        const response = await axios.post(
+          `${BACKEND_API_URL}/demoaccount/demo-account`,
+          { user_id: user.user_id, balance: 1000 }, //  1000 USD added via API per click
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+        if (response.data.status === "success") {
+          setBalance(response.data.data.balance);
+          toast.success("1000 USD added to Demo Account");
+        } else {
+          toast.error("Failed to add: " + response.data.message);
+        }
+      } catch (err) {
+        console.error("Error demo fund:", err);
+        toast.error("Fund not added");
+      }
+    } else {
+      // Navigate to deposit page for real account
+      navigate("/deposit");
+    }
+    setIsAccountInfoOpen(false);
+  };
+
+  //  UPDATE: Function to toggle balance visibility
+  const handleHideBalance = () => {
+    setIsBalanceHidden(prev => !prev);
+  };
+
+  //  UPDATE: Function to handle Download Logs
+  const handleDownloadLogs = () => {
+    const logs = openTrades.length > 0 
+      ? openTrades.map(t => `Symbol: ${t.symbol}, Type: ${t.type}, Lot: ${t.lot_size}, Entry: ${t.entry_price}`).join('\n')
+      : "No active trades";
+    const blob = new Blob([logs], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'trading_logs.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+    setIsAccountInfoOpen(false);
+  };
+
+  //  UPDATE: Function to handle Switch Account
+  const handleSwitchAccount = () => {
+    const newType = accountType === "LIVE" ? "DEMO" : "LIVE";
+    localStorage.setItem("accountType", newType);
+    setAccountType(newType);
+    window.location.reload(); 
   };
 
   const renderCurrentView = () => {
@@ -739,7 +776,7 @@ export default function OpenTradePage() {
             {/* Chart Area */}
             <div
               className={`flex-shrink-0 relative transition-colors duration-300 ${isDark ? dk.pageBg : "bg-white"}`}
-              style={{ height: chartHeight }}
+              style={{ height: `${chartHeight}px` }}
             >
               <TradingViewChart symbol={selectedSymbol} />
               {isDragging && (
@@ -770,6 +807,7 @@ export default function OpenTradePage() {
                 handleCloseTrade={handleCloseTrade}
                 handleClosePendingOrder={handleClosePendingOrder}
                 prices={favorites}
+                balance={balance}
               />
             </div>
           </div>
@@ -892,71 +930,288 @@ export default function OpenTradePage() {
   };
 
   const displayAccountType = accountType === "LIVE" ? "REAL" : accountType;
+  
+  // Format symbol for display in nav
+  const displaySymbol = selectedSymbol.replace("ONA:", "").replace("OANDA:", "");
+  const formattedDisplaySymbol = displaySymbol.length === 6 ? `${displaySymbol.slice(0,3)}/${displaySymbol.slice(3)}` : displaySymbol;
+
+  //  UPDATE: Balance formatting based on visibility
+  const formattedBalance = isBalanceHidden ? "•••••• USD" : `${balance.toFixed(2)} USD`;
 
   return (
     <div className={`h-screen flex flex-col transition-colors duration-300 ${isDark ? dk.pageBg : "bg-white"}`}>
       <Toaster position="top-right" />
 
-      {/* ─── Navbar ─── */}
-      <header className={`px-6 py-3 border-b-4 transition-colors duration-300 ${isDark ? `${dk.headerBg} ${dk.headerBorder}` : "bg-white border-gray-200"}`}>
-        <div className="flex justify-between items-center">
+      {/* ─── Navbar (Blue Theme: #EAF4FF bg, #1877F2 text/icons, blue-300 border) ─── */}
+      <header 
+        className={`relative px-4 md:px-6 py-3 border-b transition-colors duration-300 ${
+          isDark 
+            ? `${dk.headerBg} ${dk.headerBorder}` 
+            : `${blueNav.headerBg} ${blueNav.headerBorder}`
+        }`}
+      >
+        {/* Backdrop for closing dropdowns */}
+        {(isAccountInfoOpen || isGridMenuOpen || isUserMenuOpen) && (
+          <div 
+            className="fixed inset-0 z-40" 
+            onClick={() => { setIsAccountInfoOpen(false); setIsGridMenuOpen(false); setIsUserMenuOpen(false); }} 
+          />
+        )}
 
-          {/* LEFT: Logo + Account Type */}
-          <div className="flex items-center space-x-3">
+        <div className="flex justify-between items-center w-full">
+          
+          {/* Left Section: Logo & Account Dropdown */}
+          <div className="flex items-center gap-4">
             <Link to="/dashboard">
-              {/* ✅ FIX: isDark instead of theme === "dark" */}
-              <img
-                src={isDark ? LogoYellow : LogoBlack}
-                alt="DOIN FX"
-                className="h-9 cursor-pointer"
+              <img 
+                src={isDark ? LogoYellow : LogoBlack} 
+                alt="DOIN FX" 
+                className="h-13 cursor-pointer hidden md:block" 
               />
             </Link>
-          </div>
 
-          <div className="mr-auto mt-2 md:hidden">
-            <span
-              className={`px-3 py-1 text-sm mt-2 font-semibold rounded-sm transition-colors duration-300
-                ${accountType === "LIVE"
-                  ? (isDark ? dk.badgeReal : "bg-[#C5FFC9] text-black")
-                  : (isDark ? dk.badgeDemo : "bg-blue-100 text-blue-700")}`}
-            >
-              {displayAccountType}
-            </span>
-          </div>
+            {/*  UPDATE: Removed the green plus button next to the symbol */}
 
-          {/* MOBILE VIEW */}
-          {isMobileView ? (
-            <div className="flex items-center space-x-4">
-              <Link
-                to="/dashboard"
-                className={`h-9 w-9 rounded-full flex items-center justify-center transition-colors duration-300 ${isDark ? dk.userCircle : "bg-orange-100"}`}
+            {/* Account Info Dropdown */}
+            <div className="relative z-50">
+              <button 
+                onClick={() => setIsAccountInfoOpen(!isAccountInfoOpen)} 
+                className={`flex items-center gap-1 px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+                  isDark 
+                    ? "bg-[#1A242B] text-gray-300" 
+                    : `${blueNav.accountBadge} hover:bg-[#1877F2]/20`
+                }`}
               >
-                <User className={`h-5 w-5 transition-colors duration-300 ${isDark ? "text-[#F7931A]" : "text-orange-400"}`} />
-              </Link>
+                {displayAccountType === "REAL" ? "Real Standard" : "Demo Standard"}
+                <ChevronDown size={14} className={isDark ? "" : blueNav.chevronColor} />
+              </button>
+
+              {isAccountInfoOpen && (
+                <div 
+                  className={`absolute mt-2 w-72 rounded-lg shadow-xl border z-50 p-4 transition-colors ${
+                    isDark 
+                      ? "bg-[#1A242B] border-[#2A3640]" 
+                      : `${blueNav.dropdownBg} ${blueNav.dropdownBorder}`
+                  }`}
+                >
+                  <div className="flex justify-between items-center mb-3">
+                    <h3 className={`font-bold ${isDark ? "text-white" : blueNav.textPrimary}`}>
+                      {displayAccountType === "REAL" ? "Real Standard" : "Demo Standard"}
+                    </h3>
+                    <span className={`text-xs ${isDark ? "text-green-400" : "text-green-600"}`}>1:2000</span>
+                  </div>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className={isDark ? "text-gray-400" : blueNav.labelMuted}>Balance</span>
+                      <span className={isDark ? "text-white" : blueNav.valueText}>{formattedBalance}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className={isDark ? "text-gray-400" : blueNav.labelMuted}>Equity</span>
+                      <span className={isDark ? "text-white" : blueNav.valueText}>{isBalanceHidden ? "•••••• USD" : `${equity.toFixed(2)} USD`}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className={isDark ? "text-gray-400" : blueNav.labelMuted}>Margin</span>
+                      <span className={isDark ? "text-white" : blueNav.valueText}>{isBalanceHidden ? "•••••• USD" : `${usedMargin.toFixed(2)} USD`}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className={isDark ? "text-gray-400" : blueNav.labelMuted}>Free margin</span>
+                      <span className={isDark ? "text-white" : blueNav.valueText}>{isBalanceHidden ? "•••••• USD" : `${freeMargin.toFixed(2)} USD`}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className={isDark ? "text-gray-400" : blueNav.labelMuted}>Margin level</span>
+                      <span className={isDark ? "text-white" : blueNav.valueText}>{isBalanceHidden ? "••••••%" : `${marginLevel.toFixed(2)}%`}</span>
+                    </div>
+                  </div>
+                  <div className="mt-4 grid grid-cols-2 gap-2 text-xs text-center">
+                    {/*  UPDATE: Added functions to buttons with blue theme */}
+                    <button 
+                      onClick={handleTopUp} 
+                      className={`py-2 rounded-md font-medium transition-colors ${
+                        isDark 
+                          ? "bg-green-900/40 text-green-400 hover:bg-green-900/60" 
+                          : `${blueNav.topUpBtnBg}`
+                      }`}
+                    >
+                      Top Up
+                    </button>
+                    <button 
+                      onClick={handleHideBalance} 
+                      className={`py-2 rounded-md font-medium transition-colors ${
+                        isDark 
+                          ? "bg-[#2A3640] text-gray-300 hover:bg-[#3A4650]" 
+                          : `${blueNav.switchBtnBg}`
+                      }`}
+                    >
+                      {isBalanceHidden ? "Show balance" : "Hide balance"}
+                    </button>
+                    <button 
+                      onClick={handleDownloadLogs} 
+                      className={`py-2 rounded-md font-medium transition-colors ${
+                        isDark 
+                          ? "bg-[#2A3640] text-gray-300 hover:bg-[#3A4650]" 
+                          : `${blueNav.switchBtnBg}`
+                      }`}
+                    >
+                      Download logs
+                    </button>
+                    <button 
+                      onClick={handleSwitchAccount} 
+                      className={`py-2 rounded-md font-medium transition-colors ${
+                        isDark 
+                          ? "bg-[#2A3640] text-gray-300 hover:bg-[#3A4650]" 
+                          : `${blueNav.switchBtnBg}`
+                      }`}
+                    >
+                      Switch account
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
-          ) : (
-            /* DESKTOP VIEW */
-            <nav className={`flex items-center space-x-10 font-medium transition-colors duration-300 ${isDark ? dk.value : "text-gray-700"}`}>
+          </div>
 
-              <AccountDetails />
+          {/* Right Section: Balance, Deposit, Grid, User */}
+          <div className="flex items-center gap-3">
+            {/* Balance Display */}
+            <span className={`font-semibold hidden md:block ${isDark ? "text-white" : blueNav.balanceText}`}>
+              {formattedBalance}
+            </span>
+            
+            {/*  UPDATE: Deposit button with blue theme */}
+            <Link to="/deposit" className="hidden md:block">
+              <button 
+                className={`px-5 py-1.5 rounded-md text-sm font-bold transition-colors ${
+                  isDark 
+                    ? "bg-green-600 text-white hover:bg-green-700" 
+                    : blueNav.depositBtn
+                }`}
+              >
+                Deposit
+              </button>
+            </Link>
 
-              <div className="pr-3">
-                {accountType === "LIVE" ? (
-                  <Link to="/deposit">
-                    <button className={`font-bold px-5 py-1.5 rounded-md transition-colors duration-200 ${isDark ? dk.depositBtn : "bg-green-50 text-green-700 hover:bg-green-200"}`}>
-                      Deposit
-                    </button>
-                  </Link>
-                ) : (
-                  <Link to="/dashboard">
-                    <button className={`font-bold px-5 py-1.5 rounded-md transition-colors duration-200 ${isDark ? dk.addFundBtn : "bg-blue-50 text-blue-700 hover:bg-blue-200"}`}>
-                      Add Fund
-                    </button>
-                  </Link>
-                )}
-              </div>
-            </nav>
-          )}
+            {/*  UPDATE: Grid Icon Dropdown with blue theme */}
+            <div className="relative z-50">
+              <button 
+                onClick={() => setIsGridMenuOpen(!isGridMenuOpen)} 
+                className={`p-2 rounded-full transition-colors ${
+                  isDark 
+                    ? "text-gray-300 hover:bg-[#2A3640]" 
+                    : `${blueNav.iconBg} ${blueNav.iconColor} hover:bg-[#1877F2]/20`
+                }`}
+              >
+                <LayoutGrid size={20} />
+              </button>
+              {isGridMenuOpen && (
+                 <div 
+                   className={`absolute right-0 mt-2 w-56 rounded-lg shadow-xl border z-50 p-2 transition-colors ${
+                     isDark 
+                       ? "bg-[#1A242B] border-[#2A3640]" 
+                       : `${blueNav.dropdownBg} ${blueNav.dropdownBorder}`
+                   }`}
+                 >
+                    {/*  UPDATE: Removed Deposit from grid menu */}
+                    <Link to="/profile" className="block">
+                      <div 
+                        className={`flex items-center gap-2.5 py-2.5 px-3 rounded-md cursor-pointer transition-colors ${
+                          isDark 
+                            ? "text-gray-300 hover:bg-[#2A3640]" 
+                            : `${blueNav.dropdownText} ${blueNav.dropdownHover}`
+                        }`}
+                      >
+                         <User size={15} /> Personal Area
+                      </div>
+                    </Link>
+                    <Link to="/login" className="block">
+                      <div 
+                        className={`flex items-center gap-2.5 py-2.5 px-3 rounded-md cursor-pointer transition-colors ${
+                          isDark 
+                            ? "text-gray-300 hover:bg-[#2A3640]" 
+                            : `${blueNav.dropdownText} ${blueNav.dropdownHover}`
+                        }`}
+                      >
+                         <Globe size={15} /> Public website
+                      </div>
+                    </Link>
+                    <Link to="/ib/dashboard" className="block">
+                      <div 
+                        className={`flex items-center gap-2.5 py-2.5 px-3 rounded-md cursor-pointer transition-colors ${
+                          isDark 
+                            ? "text-gray-300 hover:bg-[#2A3640]" 
+                            : `${blueNav.dropdownText} ${blueNav.dropdownHover}`
+                        }`}
+                      >
+                         <Users size={15} /> Partnership
+                      </div>
+                    </Link>
+                 </div>
+              )}
+            </div>
+
+            {/*  UPDATE: Removed Bell Icon entirely */}
+
+            {/*  UPDATE: User Icon Dropdown with blue theme */}
+            <div className="relative z-50">
+              <button 
+                onClick={() => setIsUserMenuOpen(!isUserMenuOpen)} 
+                className={`p-2 rounded-full transition-colors ${
+                  isDark 
+                    ? "bg-[#2A2A1A] text-[#F7931A] hover:bg-[#3A3A2A]" 
+                    : `${blueNav.iconBg} ${blueNav.iconColor} hover:bg-[#1877F2]/20`
+                }`}
+              >
+                <User size={18} />
+              </button>
+              {isUserMenuOpen && (
+                 <div 
+                   className={`absolute right-0 mt-2 w-64 rounded-lg shadow-xl border z-50 p-2 transition-colors ${
+                     isDark 
+                       ? "bg-[#1A242B] border-[#2A3640]" 
+                       : `${blueNav.dropdownBg} ${blueNav.dropdownBorder}`
+                   }`}
+                 >
+                    {/*  UPDATE: Cleaned up layout with blue theme */}
+                    <div className={`px-3 py-3 border-b mb-2 ${isDark ? "border-gray-700" : blueNav.dividerBorder}`}>
+                       <div className={`text-sm font-semibold ${isDark ? "text-white" : blueNav.textPrimary}`}>
+                         {displayAccountType === "REAL" ? "Real Standard" : "Demo Standard"}
+                       </div>
+                       <div className={`text-xs mt-0.5 ${isDark ? "text-gray-500" : blueNav.labelMuted}`}>
+                         {user?.email || "user@example.com"}
+                       </div>
+                       <div className={`text-xs mt-0.5 ${isDark ? "text-gray-500" : blueNav.labelMuted}`}>
+                         {formattedBalance}
+                       </div>
+                    </div>
+                    {/*  UPDATE: Support Link routes to Help.jsx */}
+                    <Link to="/help" className="block">
+                      <div 
+                        className={`flex items-center gap-2.5 py-2.5 px-3 rounded-md cursor-pointer transition-colors ${
+                          isDark 
+                            ? "text-gray-300 hover:bg-[#2A3640]" 
+                            : `${blueNav.dropdownText} ${blueNav.dropdownHover}`
+                        }`}
+                      >
+                         <LifeBuoy size={15} /> Support
+                      </div>
+                    </Link>
+                    <div 
+                      className={`flex items-center gap-2.5 py-2.5 px-3 rounded-md cursor-pointer transition-colors ${
+                        isDark 
+                          ? "text-gray-300 hover:bg-[#2A3640]" 
+                          : `${blueNav.dropdownText} ${blueNav.dropdownHover}`
+                      }`}
+                    >
+                      <MessageSquare size={15} /> Suggest a feature
+                    </div>
+                    <Link to="/login" className="block">
+                      <div className="flex items-center gap-2.5 py-2.5 px-3 rounded-md cursor-pointer text-red-500 hover:bg-red-500/10 transition-colors">
+                         <LogOut size={15} /> Sign Out
+                      </div>
+                    </Link>
+                 </div>
+              )}
+            </div>
+          </div>
         </div>
       </header>
 

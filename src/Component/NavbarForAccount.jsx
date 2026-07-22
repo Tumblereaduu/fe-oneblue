@@ -97,7 +97,7 @@ const NavbarForAccount = ({ isDark: isDarkProp }) => {
 
   return (
     <div>
-      <nav className={`fixed top-0 left-0 w-full shadow flex items-center justify-between px-4 py-3.5 border-b-4 md:px-6 z-50 transition-colors duration-300 ${isDark ? "bg-[#141D22] border-[#D1D5DB]/30" : "bg-white border-orange-300"}`}>
+      <nav className={`fixed top-0 left-0 w-full shadow flex items-center justify-between px-4 py-3.5 border-b-4 md:px-6 z-50 transition-colors duration-300 ${isDark ? "bg-[#141D22] border-[#D1D5DB]/30" : "bg-white border-gray-300"}`}>
         <div className="flex items-center space-x-2" onClick={() => navigate('/dashboard')}>
           <img
             src={isDark ? LogoYellow : LogoBlack}
@@ -131,7 +131,7 @@ const NavbarForAccount = ({ isDark: isDarkProp }) => {
           <div className={`flex space-x-6 font-medium transition-colors duration-300 ${isDark ? "text-[#E8EDF0]" : "text-gray-700"}`}>
             <div className='flex gap-2 items-center'>
               <img src={support} alt="" className={`w-5 h-5 transition-all duration-300 ${isDark ? "brightness-0 invert" : ""}`} />
-              <Link to="/help" className={`transition-colors duration-200 ${isDark ? "hover:text-[#F7931A]" : "hover:text-orange-600"}`}>
+              <Link to="/help" className={`transition-colors duration-200 ${isDark ? "hover:text-[#1a67f7]" : "hover:text-blue-600"}`}>
                 Get Support
               </Link>
             </div>

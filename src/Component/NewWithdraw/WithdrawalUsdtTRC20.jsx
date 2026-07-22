@@ -11,6 +11,7 @@ import { BACKEND_API_URL } from '../../api/config'
 import WitdrawaBalacne from '../History/WitdrawaBalacne'
 import MobileBottomNav from '../tradepage/MobileBottomNav'
 import { useTheme } from '../../context/ThemeContext'
+import { getDepositSource } from '../../utils/depositSource'
 
 
 const withdrawalUsdtTRC20 = () => {
@@ -29,6 +30,8 @@ const withdrawalUsdtTRC20 = () => {
   const [loading, setLoading] = useState(false);
   const paymentType = localStorage.getItem("withdraw_type");
   const { isDark } = useTheme();
+  // Get withdrawal source (website or mobile_app)
+  const withdrawalSource = getDepositSource();
 
   // Fixing Minimum Withdrawal,INR values and others  
   useEffect(() => {
@@ -118,6 +121,8 @@ const withdrawalUsdtTRC20 = () => {
 
       // Do NOT append any file field yet, just send NULL as string
       formData.append("qr_payment_screenshot", selectedFile);
+      // Append withdrawal source to track if from website or mobile app
+      formData.append("withdrawal_source", withdrawalSource);
 
       const { data } = await axios.post(
         `${BACKEND_API_URL}/withdrawal`,

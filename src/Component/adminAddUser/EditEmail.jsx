@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import AdminSidenav from "../Admin/AdminSidenav";
+import AdminLayout from "../Admin/AdminLayout";
 import "react-toastify/dist/ReactToastify.css"
 import { ToastContainer, Slide, toast } from "react-toastify";
 import axios from "axios";
@@ -58,15 +58,13 @@ const EditEmail = () => {
     }
 
     return (
-        <div className="flex min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
-            <AdminSidenav />
-
+        <AdminLayout>
             <ToastContainer position="top-right" autoClose={3000} hideProgressBar={false} pauseOnFocusLoss draggable transition={Slide} />
 
             {/* Main Content */}
-            <div className="flex-1 flex items-center justify-center p-6 relative overflow-hidden">
+            <div className="flex-1 flex items-center justify-center p-4 md:p-6 relative overflow-hidden">
 
-                <div className="bg-white/10 backdrop-blur-xl border border-white/20 p-8 rounded-3xl shadow-2xl w-full max-w-xl">
+                <div className="bg-white/10 backdrop-blur-xl border border-white/20 p-6 md:p-8 rounded-3xl shadow-2xl w-full max-w-xl">
                     <h1 className="text-2xl font-bold text-center mb-6 text-white/90">
                         Edit Contact Details
                     </h1>
@@ -125,10 +123,7 @@ const EditEmail = () => {
                 </div>
 
             </div>
-            {/* Glow Orbs */}
-                {/* <div className="absolute top-20 right-40 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl"></div>
-                <div className="absolute bottom-20 left-40 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl"></div> */}
-        </div>
+        </AdminLayout>
     );
 };
 

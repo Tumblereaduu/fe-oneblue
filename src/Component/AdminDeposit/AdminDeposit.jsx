@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
-import AdminSidenav from "../Admin/AdminSidenav";
-import AdminNavbar from "../Admin/AdminNavebar";
+import AdminLayout from "../Admin/AdminLayout";
 import axios from "axios";
 import { toast, ToastContainer, Slide } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -227,35 +226,23 @@ const AdminDeposit = () => {
   };
 
   if (loading)
-    return <p className="text-center mt-10 text-gray-600">Loading deposits...</p>;
+    return <AdminLayout><p className="text-center mt-10 text-gray-600">Loading deposits...</p></AdminLayout>;
   if (error)
-    return <p className="text-center mt-10 text-red-600">{error}</p>;
+    return <AdminLayout><p className="text-center mt-10 text-red-600">{error}</p></AdminLayout>;
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
+    <AdminLayout>
       <ToastContainer position="top-right" autoClose={2000} transition={Slide} />
 
-      {/* Sidebar */}
-      <aside className="fixed top-0 left-0 h-full w-50 bg-white shadow-lg border-r border-gray-200 hidden md:block">
-        <AdminSidenav />
-      </aside>
-
-      {/* Main Content */}
-      <div className="flex-1 md:ml-50 flex flex-col min-h-screen">
-        {/* Navbar */}
-        <header className="sticky top-0 z-10 bg-white shadow-md border-b border-gray-200">
-          <AdminNavbar />
-        </header>
-
         {/* Page Content */}
-        <main className="flex-1 p-5 bg-transparent mt-12">
-          <h1 className="text-3xl md:text-4xl font-extrabold text-white/90 mb-10 text-center">
+        <main className="flex-1 p-2 sm:p-3 md:p-5 bg-transparent">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white/90 mb-4 sm:mb-6 md:mb-10 text-center">
             Admin Deposit Management 
           </h1>
 
           {/* Search + Controls */}
-          <div className="flex flex-wrap justify-between items-center mb-3 bg-white/10 backdrop-blur-xl p-2 rounded-2xl shadow-xl border border-white/20">
-            <div className="flex items-center gap-3">
+          <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 sm:justify-between sm:items-center mb-2 sm:mb-3 bg-white/10 backdrop-blur-xl p-2 sm:p-3 rounded-2xl shadow-xl border border-white/20">
+            <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 w-full sm:w-auto">
               <select
                 value={itemsPerPage}
                 onChange={(e) =>
@@ -263,7 +250,7 @@ const AdminDeposit = () => {
                     e.target.value === "all" ? "all" : Number(e.target.value)
                   )
                 }
-                className="bg-white/10 border border-white/20 rounded-md px-2 py-1 text-sm text-white focus:ring-2 focus:ring-cyan-400"
+                className="bg-white/10 border border-white/20 rounded-md px-2 sm:px-3 py-1.5 text-xs sm:text-sm text-white focus:ring-2 focus:ring-cyan-400 w-full sm:w-auto"
               >
                 <option className="text-black" value={10}>10</option>
                 <option className="text-black"value={20}>20</option>
@@ -277,28 +264,28 @@ const AdminDeposit = () => {
               placeholder=" Search deposits..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="px-4 py-2 bg-white/10 border border-white/20 rounded-md focus:ring-2 focus:ring-cyan-400 outline-none w-64 text-sm text-white placeholder-white/40"
+              className="px-2 sm:px-4 py-2 bg-white/10 border border-white/20 rounded-md focus:ring-2 focus:ring-cyan-400 outline-none w-full text-xs sm:text-sm text-white placeholder-white/40"
             />
           </div>
 
           {/* Table */}
-          <div className="overflow-x-auto bg-white/10 backdrop-blur-xl shadow-2xl rounded-2xl border border-white/20">
-            <table className="w-full border-collapse text-xs text-center text-white/90">
-              <thead className="bg-white/10">
+          <div className="overflow-x-auto max-w-full bg-white/10 backdrop-blur-xl shadow-2xl rounded-2xl border border-white/20">
+            <table className="w-full border-collapse text-xs sm:text-sm text-center text-white/90">
+              <thead className="bg-white/10 sticky top-0">
                 <tr>
-                  <th className="px-4 py-3 border-b border-white/10">Deposit ID</th>
-                  <th className="px-4 py-3 border-b border-white/10">User ID</th>
-                  <th className="px-4 py-3 border-b border-white/10">UserName</th>
-                  <th className="px-4 py-3 border-b border-white/10">Email</th>
-                  <th className="px-4 py-3 border-b border-white/10">Payment Type</th>
-                  <th className="px-4 py-3 border-b border-white/10">Request Amount</th>
-                  <th className="px-4 py-3 border-b border-white/10">Receive Amount</th>
-                  <th className="px-4 py-3 border-b border-white/10">Currency</th>
-                  <th className="px-4 py-3 border-b border-white/10">Created At</th>
-                  <th className="px-4 py-3 border-b border-white/10">Status</th>
-                  {/* UPDATED: Action Taken By column header */}
-                  <th className="px-4 py-3 border-b border-white/10 min-w-[180px]">Action Taken By</th>
-                  <th className="px-4 py-3 border-b border-white/10 text-center">Action</th>
+                  <th className="px-2 sm:px-4 py-2 sm:py-3 border-b border-white/10 whitespace-nowrap">Deposit ID</th>
+                  <th className="px-2 sm:px-4 py-2 sm:py-3 border-b border-white/10 whitespace-nowrap">User ID</th>
+                  <th className="px-2 sm:px-4 py-2 sm:py-3 border-b border-white/10 whitespace-nowrap">UserName</th>
+                  <th className="px-2 sm:px-4 py-2 sm:py-3 border-b border-white/10 whitespace-nowrap">Email</th>
+                  <th className="px-2 sm:px-4 py-2 sm:py-3 border-b border-white/10 whitespace-nowrap">Payment Type</th>
+                  <th className="px-2 sm:px-4 py-2 sm:py-3 border-b border-white/10 whitespace-nowrap">Request Amount</th>
+                  <th className="px-2 sm:px-4 py-2 sm:py-3 border-b border-white/10 whitespace-nowrap">Receive Amount</th>
+                  <th className="px-2 sm:px-4 py-2 sm:py-3 border-b border-white/10 whitespace-nowrap">Currency</th>
+                  <th className="px-2 sm:px-4 py-2 sm:py-3 border-b border-white/10 whitespace-nowrap">Created At</th>
+                  <th className="px-2 sm:px-4 py-2 sm:py-3 border-b border-white/10 whitespace-nowrap">Status</th>
+                  <th className="px-2 sm:px-4 py-2 sm:py-3 border-b border-white/10 whitespace-nowrap">Source</th>
+                  <th className="px-2 sm:px-4 py-2 sm:py-3 border-b border-white/10 min-w-[120px] sm:min-w-[150px] md:min-w-[180px] whitespace-nowrap">Action Taken By</th>
+                  <th className="px-2 sm:px-4 py-2 sm:py-3 border-b border-white/10 text-center whitespace-nowrap">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -306,46 +293,55 @@ const AdminDeposit = () => {
                   paginatedDeposits.map((dep) => (
                     <tr
                       key={dep.deposit_id}
-                      className="hover:bg-white/10 even:bg-white/5 transition"
+                      className="hover:bg-white/10 even:bg-white/5 transition border-b border-white/10"
                     >
-                      <td className="px-4 py-3 border-b border-white/10">{dep.deposit_id}</td>
-                      <td className="px-4 py-3 border-b border-white/10 text-blue-400 cursor-pointer" onClick={() => navigate(`${adminRoutes}userdetails/${dep.user_id}`)}>
+                      <td className="px-2 sm:px-4 py-2 sm:py-3 whitespace-nowrap">{dep.deposit_id}</td>
+                      <td className="px-2 sm:px-4 py-2 sm:py-3 text-blue-400 cursor-pointer whitespace-nowrap" onClick={() => navigate(`${adminRoutes}userdetails/${dep.user_id}`)}>
                         {dep.user_id}
                       </td>
-                      <td className="px-4 py-3 border-b border-white/10">{dep.username}</td>
-                      <td className={`px-4 py-3 border-b border-white/10 ${dep.is_lp_added === 0 ? "text-red-500" : "text-white"}`}>
+                      <td className="px-2 sm:px-4 py-2 sm:py-3 whitespace-nowrap">{dep.username}</td>
+                      <td className={`px-2 sm:px-4 py-2 sm:py-3 whitespace-nowrap ${dep.is_lp_added === 0 ? "text-red-500" : "text-white"}`}>
                         {dep.email}
                       </td>
-                      <td className="px-4 py-3 border-b border-white/10">
+                      <td className="px-2 sm:px-4 py-2 sm:py-3 whitespace-nowrap">
                         {dep.payment_method}
                       </td>
-                      <td className="px-4 py-3 border-b border-white/10">
+                      <td className="px-2 sm:px-4 py-2 sm:py-3 whitespace-nowrap">
                         ${dep.requested_amount_usd}
                       </td>
-                      <td className="px-4 py-3 border-b border-white/10">
+                      <td className="px-2 sm:px-4 py-2 sm:py-3 whitespace-nowrap">
                         ${dep.transfer_amount_usd}
                       </td>
-                      <td className="px-4 py-3 border-b border-white/10">{dep.currency_name}</td>
-                      <td className="px-4 py-3 border-b border-white/10 ">
+                      <td className="px-2 sm:px-4 py-2 sm:py-3 whitespace-nowrap">{dep.currency_name}</td>
+                      <td className="px-2 sm:px-4 py-2 sm:py-3 whitespace-nowrap">
                         {new Date(dep.deposit_request_at).toLocaleString()}
                       </td>
-                      <td className="px-4 py-3 border-b border-white/10 font-semibold">
+                      <td className="px-2 sm:px-4 py-2 sm:py-3 font-semibold whitespace-nowrap">
                         {dep.deposit_status}
                       </td>
-                      {/* UPDATED: Action Taken By column with full details */}
                       <td className="px-4 py-3 border-b border-white/10">
+                        <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase border ${
+                          dep.deposit_source === 'mobile_app'
+                            ? "bg-purple-500/20 text-purple-400 border-purple-500/30"
+                            : "bg-cyan-500/20 text-cyan-400 border-cyan-500/30"
+                        }`}>
+                          {dep.deposit_source === 'mobile_app' ? "📱 Mobile App" : "🌐 Website"}
+                        </span>
+                      </td>
+                      {/* UPDATED: Action Taken By column with full details */}
+                      <td className="px-2 sm:px-4 py-2 sm:py-3">
                         <ActionTakenByCell
                           status={dep.deposit_status}
                           adminName={dep.verified_by_admin_name}
                           actionTime={dep.deposit_verified_at}
                         />
                       </td>
-                      <td className="px-4 py-3 border-b border-white/10 text-center">
+                      <td className="px-2 sm:px-4 py-2 sm:py-3 text-center whitespace-nowrap">
                         <button
                           onClick={() =>
                             navigate(`${adminRoutes}deposit/${dep.deposit_id}`)
                           }
-                          className="bg-blue-500 text-white px-3 py-1 rounded-lg text-sm hover:bg-blue-600 transition"
+                          className="bg-blue-500 text-white px-2 sm:px-3 py-1 rounded-lg text-xs sm:text-sm hover:bg-blue-600 transition"
                         >
                           View
                         </button>
@@ -355,7 +351,7 @@ const AdminDeposit = () => {
                 ) : (
                   <tr>
                     <td
-                      colSpan="12"
+                      colSpan="13"
                       className="text-center py-6 text-gray-500"
                     >
                       No deposits found
@@ -386,18 +382,18 @@ const AdminDeposit = () => {
 
           {/* Pagination */}
           {itemsPerPage !== "all" && totalPages > 1 && (
-            <div className="flex flex-wrap justify-center items-center mt-6 space-x-2">
+            <div className="flex flex-wrap justify-center items-center mt-4 sm:mt-6 space-x-1 sm:space-x-2 gap-1 sm:gap-0">
               <button
                 disabled={currentPage === 1}
                 onClick={() => setCurrentPage(1)}
-                className="px-3 py-1 border rounded disabled:opacity-50"
+                className="px-2 sm:px-3 py-1 text-xs sm:text-sm border rounded disabled:opacity-50"
               >
                 « First
               </button>
               <button
                 disabled={currentPage === 1}
                 onClick={() => setCurrentPage(currentPage - 1)}
-                className="px-3 py-1 border rounded disabled:opacity-50"
+                className="px-2 sm:px-3 py-1 text-xs sm:text-sm border rounded disabled:opacity-50"
               >
                 ‹ Prev
               </button>
@@ -414,10 +410,10 @@ const AdminDeposit = () => {
                   const showDots = prev && page - prev > 1;
                   return (
                     <React.Fragment key={page}>
-                      {showDots && <span className="px-2">...</span>}
+                      {showDots && <span className="px-1 text-xs">...</span>}
                       <button
                         onClick={() => setCurrentPage(page)}
-                        className={`px-3 py-1 border rounded ${currentPage === page
+                        className={`px-2 sm:px-3 py-1 text-xs sm:text-sm border rounded ${currentPage === page
                           ? "bg-blue-500 text-white"
                           : "hover:bg-white/10"
                           }`}
@@ -431,19 +427,19 @@ const AdminDeposit = () => {
               <button
                 disabled={currentPage === totalPages}
                 onClick={() => setCurrentPage(currentPage + 1)}
-                className="px-3 py-1 border rounded disabled:opacity-50"
+                className="px-2 sm:px-3 py-1 text-xs sm:text-sm border rounded disabled:opacity-50"
               >
                 Next ›
               </button>
               <button
                 disabled={currentPage === totalPages}
                 onClick={() => setCurrentPage(totalPages)}
-                className="px-3 py-1 border rounded disabled:opacity-50"
+                className="px-2 sm:px-3 py-1 text-xs sm:text-sm border rounded disabled:opacity-50"
               >
                 Last »
               </button>
 
-              <div className="flex items-center space-x-2 ml-4 mt-2">
+              <div className="flex items-center space-x-1 sm:space-x-2 ml-2 sm:ml-4 mt-2">
                 <input
                   type="number"
                   min="1"
@@ -460,9 +456,9 @@ const AdminDeposit = () => {
                       }
                     }
                   }}
-                  className="w-20 border rounded px-2 py-1 text-center"
+                  className="w-12 sm:w-20 border rounded px-2 py-1 text-center text-xs sm:text-sm"
                 />
-                <span className="text-white text-sm">/ {totalPages}</span>
+                <span className="text-white text-xs sm:text-sm">/ {totalPages}</span>
               </div>
             </div>
           )}
@@ -471,14 +467,13 @@ const AdminDeposit = () => {
           <div>
             <button
               onClick={() => copyTableData()}
-              className="mb-4 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-all cursor-pointer">
+              className="mb-4 px-2 sm:px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-all cursor-pointer text-xs sm:text-sm">
               Copy Table Data
             </button>
           </div>
 
         </main>
-      </div>
-    </div>
+    </AdminLayout>
   );
 };
 

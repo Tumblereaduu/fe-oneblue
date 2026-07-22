@@ -192,7 +192,7 @@ const filteredByDate = isDateSelected
       <DoinDashboardSidebar />
       <ToastContainer position="top-right" autoClose={3000} hideProgressBar={false} pauseOnFocusLoss draggable transition={Slide} />
 
-      <div className=" md:ml-60 lg:ml-65 xl:ml-64 2xl:ml-80">
+      <div className=" md:ml-60 lg:ml-65 xl:ml-64 ">
         {/* Mobile-only back icon */}
         <button
           type="button"
@@ -205,7 +205,7 @@ const filteredByDate = isDateSelected
         {/* Heading */}
         <div className="flex items-center justify-between mt-10 md:justify-start md:mt-20">
           <h1 className={`text-2xl font-semibold md:border-b-2 p-2 md:p-6 mt-3 flex-1 text-center md:text-left transition-colors duration-300 ${isDark ? "text-white border-[#2A3640]" : "text-gray-900 border-gray-300"}`}>
-            Deposit History 
+            Deposit History
           </h1>
         </div>
 
@@ -283,7 +283,7 @@ const filteredByDate = isDateSelected
                 <th className="py-3 text-center">Time</th>
                 <th className="py-3 text-center">Method</th>
                 <th className="py-3 text-center">Status</th>
-                <th className="py-3 text-center">Reason</th>
+                <th className="py-3 text-center">Details</th>
               </tr>
             </thead>
 

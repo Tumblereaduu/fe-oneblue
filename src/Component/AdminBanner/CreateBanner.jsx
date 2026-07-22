@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import AdminSidenav from '../Admin/AdminSidenav';
 import axios from 'axios';
 import toast from 'react-hot-toast';
 import { BACKEND_API_URL } from '../../api/config';
+import AdminLayout from "../Admin/AdminLayout";
 
 const CreateBanner = () => {
     const [image, setImage] = useState(null);
@@ -10,7 +10,7 @@ const CreateBanner = () => {
     const [selectedFile, setSelectedFile] = useState(null);
     const [status, setStatus] = useState("active");
     // New state for location to ensure strict separation
-    const [location, setLocation] = useState("dashboard"); 
+    const [location, setLocation] = useState("dashboard");
 
     const handleImageChange = (e) => {
         if (e.target.files && e.target.files[0]) {
@@ -59,22 +59,18 @@ const CreateBanner = () => {
     }
 
     return (
-        <div className="min-h-screen flex bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-hidden">
-            {/* Side Navigation on Right */}
-            <aside className="w-50 bg-white shadow-md border-l border-gray-200">
-                <AdminSidenav />
-            </aside>
+        <AdminLayout>
             {/* Main Content */}
-            <main className="flex-1 p-5 mt-12">
-                <h1 className="text-2xl font-bold mb-6 text-white/90">Create Banner</h1>
+            <div className="flex-1 p-4 md:p-5 lg:p-6 mt-12 md:mt-14">
+                <h1 className="text-xl md:text-2xl flex justify-center font-bold mb-6 text-white/90">Create Banner</h1>
 
-                <div className="bg-white/10 backdrop-blur-xl p-5 rounded-3xl shadow-2xl max-w-lg mx-auto border border-white/20">
+                <div className="bg-white/10 backdrop-blur-xl p-6 md:p-8 rounded-3xl shadow-2xl max-w-lg mx-auto border border-white/20">
                     <div className="flex flex-col items-center gap-4">
                         {/* Image Preview */}
                         {image ? (
-                            <img src={image} alt="Banner Preview" className="w-full h-64 object-cover rounded-lg" />
+                            <img src={image} alt="Banner Preview" className="w-full h-48 md:h-64 object-cover rounded-lg" />
                         ) : (
-                            <div className="w-full h-64 bg-white/10 border border-white/20 flex items-center justify-center rounded-xl text-white/50">
+                            <div className="w-full h-48 md:h-64 bg-white/10 border border-white/20 flex items-center justify-center rounded-xl text-white/50 text-sm">
                                 No Image Selected
                             </div>
                         )}
@@ -89,18 +85,18 @@ const CreateBanner = () => {
                         />
                         <label
                             htmlFor="bannerUpload"
-                            className="cursor-pointer bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 hover:opacity-90 text-white px-6 py-2 rounded-2xl font-semibold transition"
+                            className="cursor-pointer bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 hover:opacity-90 text-white px-6 py-2 rounded-2xl font-semibold transition text-sm md:text-base"
                         >
                             Upload Image
                         </label>
 
                         {/* Location Selector - Added for Strict Separation */}
-                        <div className="w-full flex items-center justify-between mt-4">
-                            <label className="font-medium text-white">Page Location:</label>
+                        <div className="w-full flex items-center justify-between mt-4 flex-wrap gap-2">
+                            <label className="font-medium text-white text-sm md:text-base">Page Location:</label>
                             <select
                                 value={location}
                                 onChange={(e) => setLocation(e.target.value)}
-                                className="bg-white/10 border border-white/20 rounded-xl px-3 py-1 text-white focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                                className="bg-white/10 border border-white/20 rounded-xl px-3 py-1 text-white focus:outline-none focus:ring-2 focus:ring-cyan-400 text-sm"
                             >
                                 <option className="bg-gray-600" value="dashboard">Main Dashboard</option>
                                 <option className="bg-gray-600" value="ib_dashboard">IB Dashboard</option>
@@ -108,12 +104,12 @@ const CreateBanner = () => {
                         </div>
 
                         {/* Status Selector */}
-                        <div className="w-full flex items-center justify-between mt-4">
-                            <label className="font-medium text-white">Status:</label>
+                        <div className="w-full flex items-center justify-between mt-4 flex-wrap gap-2">
+                            <label className="font-medium text-white text-sm md:text-base">Status:</label>
                             <select
                                 value={status}
                                 onChange={(e) => setStatus(e.target.value)}
-                                className="bg-white/10 border border-white/20 rounded-xl px-3 py-1 text-white focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                                className="bg-white/10 border border-white/20 rounded-xl px-3 py-1 text-white focus:outline-none focus:ring-2 focus:ring-cyan-400 text-sm"
                             >
                                 <option className="bg-gray-600"  value="active">Active</option>
                                 <option className="bg-gray-600"  value="inactive">Inactive</option>
@@ -121,15 +117,13 @@ const CreateBanner = () => {
                         </div>
 
                         {/* Submit Button */}
-                        <button className="mt-6 bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg" onClick={handleSubmit}>
+                        <button className="mt-6 bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg text-sm md:text-base" onClick={handleSubmit}>
                             Save Banner
                         </button>
                     </div>
                 </div>
-            </main>
-
-
-        </div>
+            </div>
+        </AdminLayout>
     );
 };
 

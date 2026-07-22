@@ -263,15 +263,15 @@
 
 
 import React, { useEffect, useState } from "react";
-import IBSidebar from "../IbSidebar";
-import IBNavbar from "../IbNavbar";
+import IBSidebar from "../IBSidebar";
+import IBNavbar from "../IBNavbar";
 import myclientIcon from "../../../assets/img/ib/clients/total_clients.svg";
 import monthclientIcon from "../../../assets/img/ib/clients/month.svg";
 import yesterdayIcon from "../../../assets/img/ib/clients/yesterday_client.svg";
 import clientIcon from "../../../assets/img/ib/clients/client.svg";
 import { useAuth } from "../../context/AuthContext";
 import { BACKEND_API_URL } from "../../../api/config";
-import axios from "axios";
+import axios from "../../../services/api";
 import useDashboardstats from "../../hooks/useDashboardStats";
 import { useTheme } from "../../../context/ThemeContext";
 
@@ -339,7 +339,7 @@ const IBMyClients = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
 
             {/* Total Clients */}
-            <div className={`border rounded-lg p-1 lg:p-5 flex items-center gap-1 lg:gap-4 h-28 md:h-36 transition-colors duration-300 ${isDark ? "bg-[#1A242B] border-[#4A5568]" : "bg-white border-[#FF7801]"}`}>
+            <div className={`border rounded-lg p-1 lg:p-5 flex items-center gap-1 lg:gap-4 h-28 md:h-36 transition-colors duration-300 ${isDark ? "bg-[#1A242B] border-[#4A5568]" : "bg-white border-blue-300"}`}>
               <img src={myclientIcon} alt="" className="lg:w-20" />
               <div>
                 <p className={`text-sm lg:text-2xl transition-colors duration-300 ${isDark ? "text-[#A0AEC0]" : "text-gray-700"}`}>Total Clients</p>
@@ -348,7 +348,7 @@ const IBMyClients = () => {
             </div>
 
             {/* This Month Clients */}
-            <div className={`border rounded-lg p-1 lg:p-5 flex items-center gap-1 lg:gap-4 h-28 md:h-36 transition-colors duration-300 ${isDark ? "bg-[#1A242B] border-[#4A5568]" : "bg-white border-[#FF7801]"}`}>
+            <div className={`border rounded-lg p-1 lg:p-5 flex items-center gap-1 lg:gap-4 h-28 md:h-36 transition-colors duration-300 ${isDark ? "bg-[#1A242B] border-[#4A5568]" : "bg-white border-blue-300"}`}>
               <img src={monthclientIcon} alt="" className="lg:w-20" />
               <div>
                 <p className={`text-sm lg:text-2xl transition-colors duration-300 ${isDark ? "text-[#A0AEC0]" : "text-gray-700"}`}>This Month Clients</p>
@@ -357,7 +357,7 @@ const IBMyClients = () => {
             </div>
 
             {/* Yesterday Clients */}
-            <div className={`border rounded-lg p-1 lg:p-5 flex items-center gap-1 lg:gap-4 h-28 md:h-36 transition-colors duration-300 ${isDark ? "bg-[#1A242B] border-[#4A5568]" : "bg-white border-[#FF7801]"}`}>
+            <div className={`border rounded-lg p-1 lg:p-5 flex items-center gap-1 lg:gap-4 h-28 md:h-36 transition-colors duration-300 ${isDark ? "bg-[#1A242B] border-[#4A5568]" : "bg-white border-blue-300"}`}>
               <img src={yesterdayIcon} alt="" className="lg:w-20" />
               <div>
                 <p className={`text-sm lg:text-2xl transition-colors duration-300 ${isDark ? "text-[#A0AEC0]" : "text-gray-700"}`}>Yesterday Clients</p>
@@ -368,7 +368,7 @@ const IBMyClients = () => {
           </div>
 
           {/* Client Data Table */}
-          <div className={`border rounded-lg p-6 transition-colors duration-300 ${isDark ? "bg-[#141D22] border-[#4A5568]" : "bg-white border-[#FF7801]"}`}>
+          <div className={`border rounded-lg p-6 transition-colors duration-300 ${isDark ? "bg-[#141D22] border-[#4A5568]" : "bg-white border-blue-300"}`}>
 
             <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
               <h2 className={`text-2xl font-semibold transition-colors duration-300 ${isDark ? "text-white" : ""}`}>Client’s Data</h2>
@@ -388,7 +388,7 @@ const IBMyClients = () => {
                   type="text"
                   placeholder="Search anything here..."
                   value={search} onChange={(e)=> setSearch(e.target.value)}
-                  className={`border rounded-md px-3 py-2 text-sm w-55 md:w-64 outline-none focus:ring-1 focus:ring-orange-400 transition-colors duration-300 ${isDark ? "bg-[#1A242B] border-[#4A5568] text-white" : ""}`}
+                  className={`border rounded-md px-3 py-2 text-sm w-55 md:w-64 outline-none focus:ring-1 focus:ring-blue-400 transition-colors duration-300 ${isDark ? "bg-[#1A242B] border-[#4A5568] text-white" : ""}`}
                 />
               </div>
             </div>
@@ -398,7 +398,7 @@ const IBMyClients = () => {
               <div className="hidden lg:block overflow-x-auto rounded-lg">
                 <table className="w-full border-collapse">
                   <thead>
-                    <tr className={`text-center text-xl transition-colors duration-300 ${isDark ? "bg-[#1A242B] text-white" : "bg-[#FFF6EE]"}`}>
+                    <tr className={`text-center text-xl transition-colors duration-300 ${isDark ? "bg-[#1A242B] text-white" : "bg-blue-100"}`}>
                       <th className="px-4 py-4">S.No</th>
                       <th className="px-4 py-4">Name</th>
                       <th className="px-4 py-4">Account ID</th>
@@ -416,7 +416,7 @@ const IBMyClients = () => {
                         displayedData.map((row, i) => (
                           <tr
                             key={i}
-                            className={`text-center transition-colors duration-300 ${isDark ? "bg-[#141D22] hover:bg-[#1A242B] text-white border-b border-[#4A5568]" : "bg-[#FFFBF7] hover:bg-[#fff4ead7]"}`}
+                            className={`text-center transition-colors duration-300 ${isDark ? "bg-[#141D22] hover:bg-[#1A242B] text-white border-b border-[#4A5568]" : "bg-[#f7fdff] hover:bg-blue-50"}`}
                           >
                             <td className="px-4 py-4">{i + 1}</td>
                             <td className="px-4 py-4">{row.username}</td>

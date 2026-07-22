@@ -111,7 +111,7 @@ export default function IBSidebar() {
 
   return (
     <div className={`hidden md:flex md:w-64 2xl:w-80 h-screen border-r flex-col fixed left-0 top-17 overflow-y-auto transition-colors duration-300 ${
-      isDark ? `${dk.bg} ${dk.border}` : "bg-white border-orange-300"
+      isDark ? `${dk.bg} ${dk.border}` : "bg-white border-gray-300"
     }`}>
       <nav className="px-3 mt-6 space-y-3">
         <SidebarItem to="/ib/dashboard" icon={<img src={myaccounticon} className={`w-6 h-6 ${isDark ? dk.iconFilter : ""}`} />} label="Dashboard" isDark={isDark} dk={dk} />
@@ -132,8 +132,8 @@ function SidebarItem({ to, icon, label, isDark, dk }) {
       className={({ isActive }) =>
         `flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium transition-colors duration-300 ${
           isActive
-            ? isDark ? dk.activeBg : "bg-orange-50 border border-orange-300 text-black"
-            : isDark ? `${dk.text} ${dk.hover}` : "text-gray-700 hover:bg-gray-50"
+            ? isDark ? dk.activeBg : "bg-gray-100 text-black"
+            : isDark ? `${dk.text} ${dk.hover}` : "text-gray-700 hover:bg-gray-100"
         }`
       }
     >

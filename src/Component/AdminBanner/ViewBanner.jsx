@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import AdminSidenav from '../Admin/AdminSidenav';
 import axios from 'axios';
 import { confirmAlert } from "react-confirm-alert";
 import "react-confirm-alert/src/react-confirm-alert.css";
 import { BACKEND_API_URL } from '../../api/config';
-import toast from 'react-hot-toast'; 
+import toast from 'react-hot-toast';
+import AdminLayout from "../Admin/AdminLayout";
 
 const ViewBanner = () => {
     const [banners, setBanners] = useState([]);
@@ -86,17 +86,10 @@ const ViewBanner = () => {
 
 
     return (
-        <div className="min-h-screen flex bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-hidden">
-            {/* Side Navigation on Right */}
-            <aside className="w-50">
-                <AdminSidenav />
-            </aside>
+        <AdminLayout>
+            <h1 className="text-2xl font-bold mb-6 text-white/90">View Banners</h1>
 
-            {/* Main Content */}
-            <main className="flex-1 p-5 mt-12">
-                <h1 className="text-2xl font-bold mb-6 text-white/90">View Banners</h1>
-
-                <div className="overflow-x-auto bg-white/10 backdrop-blur-xl rounded-3xl shadow-2xl p-4 border border-white/20">
+            <div className="overflow-x-auto max-w-full bg-white/10 backdrop-blur-xl rounded-3xl shadow-2xl p-4 border border-white/20">
                     <table className="min-w-full border border-white/20 text-white">
                         <thead className="bg-white/10">
                             <tr>
@@ -147,11 +140,7 @@ const ViewBanner = () => {
                         </tbody>
                     </table>
                 </div>
-            </main>
-             {/* Glow Orbs */}
-            {/* <div className="absolute top-20 right-40 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl"></div>
-            <div className="absolute bottom-20 left-40 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl"></div> */}
-        </div>
+        </AdminLayout>
     );
 };
 

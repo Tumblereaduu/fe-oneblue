@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
-import AdminSidenav from "../Admin/AdminSidenav";
+import AdminLayout from "../Admin/AdminLayout";
 import { useParams } from "react-router-dom";
 import axios from "axios";
 import "react-toastify/dist/ReactToastify.css"
 import { Slide, ToastContainer,toast } from "react-toastify";
 import { BACKEND_API_URL } from "../../api/config";
+import { LogOut, Loader } from "lucide-react";
 
 const Singleuser = () => {
     const { id } = useParams();
@@ -15,18 +16,8 @@ const Singleuser = () => {
     const [lpStatus, setLpStatus] = useState("");
     const [ibStatus, setIbStatus] = useState("");
     const [monitorStatus, setMonitorStatus] = useState("");
-
-    const normalizeStatus = (value) => {
-        if (value === null || value === undefined) return "";
-
-        const v = String(value).toLowerCase();
-
-        if (v === "1" || v === "active" || v === "approved") return "active";
-        if (v === "0" || v === "inactive" || v === "blocked" || v === "rejected") return "inactive";
-
-        return "";
-    };
-
+    const [showLogoutModal, setShowLogoutModal] = useState(false);
+    const [loggingOut, setLoggingOut] = useState(false);
 
     // Fetch data for single user
 
@@ -115,71 +106,100 @@ const Singleuser = () => {
         }
     };
 
+    // Force logout user
+    const handleForceLogout = async () => {
+        try {
+            setLoggingOut(true);
+            const response = await axios.post(
+                `${BACKEND_API_URL}/auth/manual-logout`,
+                { user_id: id }
+            );
+
+            if (response.data.status === "success" || response.status === 200) {
+                toast.success("User logged out successfully.");
+                setShowLogoutModal(false);
+            } else {
+                toast.error(response.data.message || "Failed to logout user");
+            }
+        } catch (error) {
+            console.error("Error logging out user:", error);
+            const msg =
+                error?.response?.data?.message ||
+                error?.message ||
+                "Failed to logout user";
+            toast.error(msg);
+        } finally {
+            setLoggingOut(false);
+        }
+    };
+
     if (loading) {
         return (
-            <div className="flex justify-center items-center h-screen text-lg text-gray-400">
-                Loading user details...
-            </div>
+            <AdminLayout>
+                <div className="flex justify-center items-center h-screen text-lg text-gray-400">
+                    Loading user details...
+                </div>
+            </AdminLayout>
         );
     }
 
     if (error) {
         return (
-            <div className="flex justify-center items-center h-screen text-red-500 font-semibold">
-                {error}
-            </div>
+            <AdminLayout>
+                <div className="flex justify-center items-center h-screen text-red-500 font-semibold">
+                    {error}
+                </div>
+            </AdminLayout>
         );
     }
 
     return (
-        <div className="min-h-screen flex bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-hidden">
-            {/* Sidebar */}
-            <AdminSidenav />
+        <AdminLayout>
             <ToastContainer position="top-right" autoClose={3000} transition={Slide} />
 
             {/* Main Content */}
-            <div className="flex-1 ml-64 px-10 py-10 mt-10">
+            <div className="flex-1 ml-0 px-2 sm:px-4 md:px-10 py-10 w-full">
                 <h3 className="text-3xl font-bold mb-8 text-center">
                     User Details
                 </h3>
 
-                <div className="bg-white/10 backdrop-blur-xl text-white rounded-3xl shadow-2xl p-8 max-w-2xl mx-auto border border-white/20">
+                <div className="bg-white/10 backdrop-blur-xl text-white rounded-3xl shadow-2xl p-4 sm:p-6 md:p-8 max-w-2xl mx-auto border border-white/20 w-full">
                     <div className="space-y-6">
                         <div>
-                            <h4 className="text-sm text-white/70 mb-1 font-semibold">Username</h4>
-                            <p className="bg-gray-700  px-4 py-2 rounded-lg shadow-sm border border-white/20">
+                            <h4 className="text-xs sm:text-sm text-white/70 mb-1 font-semibold">Username</h4>
+                            <p className="bg-gray-700  px-4 py-2 rounded-lg shadow-sm border border-white/20 text-sm">
                                 {user.username}
                             </p>
                         </div>
 
                         <div>
-                            <h4 className="text-sm text-white/70 mb-1 font-semibold">Email</h4>
-                            <p className="bg-gray-700  px-4 py-2 rounded-lg shadow-sm border border-white/20">
+                            <h4 className="text-xs sm:text-sm text-white/70 mb-1 font-semibold">Email</h4>
+                            <p className="bg-gray-700  px-4 py-2 rounded-lg shadow-sm border border-white/20 text-sm">
                                 {user.email}
                             </p>
                         </div>
 
                         {/* <div>
-                            <h4 className="text-sm text-white/70 mb-1 font-semibold">Mobile Number</h4>
+                            <h4 className="text-xs sm:text-sm text-white/70 mb-1 font-semibold">Mobile Number</h4>
                             <p className="bg-gray-700 px-4 py-2 rounded-lg shadow-sm border border-white/20">
                                 {user.mobile_number}
                             </p>
                         </div> */}
 
                         <div>
-                            <h4 className="text-sm text-white/70 mb-1 font-semibold">WhatsApp Number</h4>
-                            <p className="bg-gray-700  px-4 py-2 rounded-lg shadow-sm border border-white/20">
+                            <h4 className="text-xs sm:text-sm text-white/70 mb-1 font-semibold">WhatsApp Number</h4>
+                            <p className="bg-gray-700  px-4 py-2 rounded-lg shadow-sm border border-white/20 text-sm">
                                 {user.whatsapp_number}
                             </p>
                         </div>
 
                         {/* Status Dropdown */}
                         <div>
-                            <h4 className="text-sm text-white/70 mb-1 font-semibold">User Status</h4>
+                            <h4 className="text-xs sm:text-sm text-white/70 mb-1 font-semibold">User Status</h4>
                             <select
                                 value={status}
                                 onChange={(e) => setStatus(e.target.value)}
-                                className="bg-gray-700 px-4 py-2 rounded-lg shadow-sm border border-white/20 w-full"
+                                className="bg-gray-700 px-4 py-2 rounded-lg shadow-sm border border-white/20 w-full text-sm"
                             >
                                 <option value="">Select User Status</option> 
                                 <option value="active">Active</option>
@@ -188,11 +208,11 @@ const Singleuser = () => {
                         </div>
                         {/* LP Active */}
                         <div>
-                            <h4 className="text-sm text-white/70 mb-1 font-semibold">LP Status</h4>
+                            <h4 className="text-xs sm:text-sm text-white/70 mb-1 font-semibold">LP Status</h4>
                             <select
                                 value={lpStatus}
                                 onChange={(e) => setLpStatus(e.target.value)}
-                                className="bg-gray-700 px-4 py-2 rounded-lg shadow-sm border border-white/20 w-full"
+                                className="bg-gray-700 px-4 py-2 rounded-lg shadow-sm border border-white/20 w-full text-sm"
                             >
                                 <option value="">Select LP Status</option> 
                                 <option value="active">Active</option>
@@ -202,11 +222,11 @@ const Singleuser = () => {
 
                          {/* IB Active */}
                         <div>
-                            <h4 className="text-sm text-white/70 mb-1 font-semibold">IB Status</h4>
+                            <h4 className="text-xs sm:text-sm text-white/70 mb-1 font-semibold">IB Status</h4>
                             <select
                                 value={ibStatus}
                                 onChange={(e) => setIbStatus(e.target.value)}
-                                className="bg-gray-700 px-4 py-2 rounded-lg shadow-sm border border-white/20 w-full"
+                                className="bg-gray-700 px-4 py-2 rounded-lg shadow-sm border border-white/20 w-full text-sm"
                             >
                                 <option value="">Select IB Status</option> 
                                 <option value="active">Active</option>
@@ -216,11 +236,11 @@ const Singleuser = () => {
 
                         {/* monitor status */}
                         <div>
-                            <h4 className="text-sm text-white/70 mb-1 font-semibold">Monitor Status</h4>
+                            <h4 className="text-xs sm:text-sm text-white/70 mb-1 font-semibold">Monitor Status</h4>
                             <select
                                 value={monitorStatus}
                                 onChange={(e) => setMonitorStatus(e.target.value)}
-                                className="bg-gray-700 px-4 py-2 rounded-lg shadow-sm border border-white/20 w-full"
+                                className="bg-gray-700 px-4 py-2 rounded-lg shadow-sm border border-white/20 w-full text-sm"
                             >
                                 <option value="">Select Monitor Status</option> 
                                 <option value="active">Active</option>
@@ -228,19 +248,76 @@ const Singleuser = () => {
                             </select>
                         </div>
 
-                        <div className="text-center pt-6">
-                            <button onClick={handleUpdate} className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2 rounded-lg shadow-md transition-all duration-200">
+                        <div className="flex gap-3 pt-6 flex-col sm:flex-row">
+                            <button 
+                                onClick={handleUpdate} 
+                                className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 sm:px-6 py-2 rounded-lg shadow-md transition-all duration-200 flex-1 text-sm"
+                            >
                                 Submit
+                            </button>
+                            <button 
+                                onClick={() => setShowLogoutModal(true)}
+                                disabled={loggingOut}
+                                className="bg-red-600 hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold px-4 sm:px-6 py-2 rounded-lg shadow-md transition-all duration-200 flex-1 text-sm flex items-center justify-center gap-2"
+                            >
+                                {loggingOut ? (
+                                    <>
+                                        <Loader size={16} className="animate-spin" />
+                                        Logging out...
+                                    </>
+                                ) : (
+                                    <>
+                                        <LogOut size={16} />
+                                        Logout User
+                                    </>
+                                )}
                             </button>
                         </div>
                     </div>
                 </div>
             </div>
 
-               {/* Background glowing effects */}
-        {/* <div className="absolute top-20 right-40 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 left-40 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl"></div> */}
-        </div>
+            {/* Force Logout Confirmation Modal */}
+            {showLogoutModal && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/50 backdrop-blur-sm">
+                    <div className="bg-slate-800 rounded-2xl shadow-2xl p-6 max-w-sm w-full border border-slate-700">
+                        <div className="flex items-center justify-center w-12 h-12 rounded-full bg-red-500/20 mb-4 mx-auto">
+                            <LogOut size={24} className="text-red-400" />
+                        </div>
+                        <h3 className="text-xl font-bold text-white text-center mb-2">Force Logout User</h3>
+                        <p className="text-slate-300 text-center text-sm mb-6">
+                            Are you sure you want to force logout this user? If the user is currently logged in, their active session will be terminated and they will need to log in again.
+                        </p>
+                        <div className="flex gap-3">
+                            <button
+                                onClick={() => setShowLogoutModal(false)}
+                                disabled={loggingOut}
+                                className="flex-1 px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-semibold transition-all duration-200 disabled:opacity-50"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                onClick={handleForceLogout}
+                                disabled={loggingOut}
+                                className="flex-1 px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold transition-all duration-200 disabled:opacity-50 flex items-center justify-center gap-2"
+                            >
+                                {loggingOut ? (
+                                    <>
+                                        <Loader size={16} className="animate-spin" />
+                                        Logging out...
+                                    </>
+                                ) : (
+                                    <>
+                                        <LogOut size={16} />
+                                        Logout
+                                    </>
+                                )}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+        </AdminLayout>
     );
 };
 

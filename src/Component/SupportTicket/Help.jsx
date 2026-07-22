@@ -86,6 +86,15 @@ const Help = () => {
     return `${day}-${month}-${year}-${hours}-${minutes}`;
   };
 
+  // Helper to get source display
+  const getSourceDisplay = (source) => {
+    if (source === 'mobile_app') {
+      return { label: "📱 Mobile App", classes: "bg-purple-500/20 text-purple-400 border-purple-500/30" };
+    }
+    // Default to website (handles NULL and 'website')
+    return { label: "🌐 Website", classes: isDark ? "bg-cyan-500/20 text-cyan-400 border-cyan-500/30" : "bg-cyan-100 text-cyan-800 border-cyan-300" };
+  };
+
   /* ─── Sun / Moon icons (same as ProfilePage) ─── */
   const SunIcon = () => (
     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -348,77 +357,92 @@ const Help = () => {
                       <th className="px-4 py-3">Subject</th>
                       <th className="px-4 py-3">Ticket ID</th>
                       <th className="px-4 py-3">Status</th>
+                      {/* Source column header */}
+                      {/* <th className="px-4 py-3">Source</th> */}
                       <th className="px-4 py-3">Date Created</th>
                     </tr>
                   </thead>
 
                   {/* Table Body */}
                   <tbody>
-                    {filterTicket.map((tick, idx) => (
-                      <tr
-                        key={tick.ticket_id}
-                        className={`block sm:table-row border sm:border-none rounded-lg sm:rounded-none mb-4 sm:mb-0 shadow-sm sm:shadow-none transition-colors duration-300 ${
-                          isDark
-                            ? `${dk.tableRow} ${dk.border}`
-                            : "bg-white border-gray-200"
-                        }`}
-                      >
-                        {/* Subject */}
-                        <td className="block sm:table-cell px-4 py-2">
-                          <div className="flex justify-between sm:justify-center items-center w-full">
-                            <span className={`font-bold sm:hidden ${isDark ? dk.label : ""}`}>Subject:</span>
-                            <span className={`transition-colors duration-300 ${isDark ? dk.value : ""}`}>
-                              {tick.subject}
-                            </span>
-                          </div>
-                        </td>
+                    {filterTicket.map((tick, idx) => {
+                      const sourceDisplay = getSourceDisplay(tick.ticket_source);
+                      return (
+                        <tr
+                          key={tick.ticket_id}
+                          className={`block sm:table-row border sm:border-none rounded-lg sm:rounded-none mb-4 sm:mb-0 shadow-sm sm:shadow-none transition-colors duration-300 ${
+                            isDark
+                              ? `${dk.tableRow} ${dk.border}`
+                              : "bg-white border-gray-200"
+                          }`}
+                        >
+                          {/* Subject */}
+                          <td className="block sm:table-cell px-4 py-2">
+                            <div className="flex justify-between sm:justify-center items-center w-full">
+                              <span className={`font-bold sm:hidden ${isDark ? dk.label : ""}`}>Subject:</span>
+                              <span className={`transition-colors duration-300 ${isDark ? dk.value : ""}`}>
+                                {tick.subject}
+                              </span>
+                            </div>
+                          </td>
 
-                        {/* Ticket ID */}
-                        <td className="block sm:table-cell px-4 py-2">
-                          <div className="flex justify-between sm:justify-center items-center w-full">
-                            <span className={`font-bold sm:hidden ${isDark ? dk.label : ""}`}>Ticket ID:</span>
-                            <span className={`transition-colors duration-300 ${isDark ? dk.value : ""}`}>
-                              {String(tick.ticket_id).padStart(5, "0")}
-                            </span>
-                          </div>
-                        </td>
+                          {/* Ticket ID */}
+                          <td className="block sm:table-cell px-4 py-2">
+                            <div className="flex justify-between sm:justify-center items-center w-full">
+                              <span className={`font-bold sm:hidden ${isDark ? dk.label : ""}`}>Ticket ID:</span>
+                              <span className={`transition-colors duration-300 ${isDark ? dk.value : ""}`}>
+                                {String(tick.ticket_id).padStart(5, "0")}
+                              </span>
+                            </div>
+                          </td>
 
-                        {/* Status Badge */}
-                        <td className="block sm:table-cell px-4 py-2">
-                          <div className="flex justify-between sm:justify-center items-center w-full">
-                            <span className={`font-bold sm:hidden ${isDark ? dk.label : ""}`}>Status:</span>
-                            <span
-                              onClick={() =>
-                                navigate("/help/ticket", {
-                                  state: { ticketId: tick.ticket_id },
-                                })
-                              }
-                              className={`cursor-pointer px-3 py-1 rounded-md sm:w-auto text-white text-sm text-center transition-colors duration-200 ${
-                                tick.replied_message
-                                  ? isDark
-                                    ? dk.greenBadge
-                                    : "bg-green-400 hover:bg-green-500"
-                                  : isDark
-                                  ? dk.yellowBadge
-                                  : "bg-yellow-300 text-[#8D5000] hover:bg-yellow-400"
-                              }`}
-                            >
-                              {tick.replied_message ? "Closed" : "Open"}
-                            </span>
-                          </div>
-                        </td>
+                          {/* Status Badge */}
+                          <td className="block sm:table-cell px-4 py-2">
+                            <div className="flex justify-between sm:justify-center items-center w-full">
+                              <span className={`font-bold sm:hidden ${isDark ? dk.label : ""}`}>Status:</span>
+                              <span
+                                onClick={() =>
+                                  navigate("/help/ticket", {
+                                    state: { ticketId: tick.ticket_id },
+                                  })
+                                }
+                                className={`cursor-pointer px-3 py-1 rounded-md sm:w-auto text-white text-sm text-center transition-colors duration-200 ${
+                                  tick.replied_message
+                                    ? isDark
+                                      ? dk.greenBadge
+                                      : "bg-green-400 hover:bg-green-500"
+                                    : isDark
+                                    ? dk.yellowBadge
+                                    : "bg-yellow-300 text-[#8D5000] hover:bg-yellow-400"
+                                }`}
+                              >
+                                {tick.replied_message ? "Closed" : "Open"}
+                              </span>
+                            </div>
+                          </td>
 
-                        {/* Date */}
-                        <td className="block sm:table-cell px-4 py-2">
-                          <div className="flex justify-between sm:justify-center items-center w-full">
-                            <span className={`font-bold sm:hidden ${isDark ? dk.label : ""}`}>Date:</span>
-                            <span className={`transition-colors duration-300 ${isDark ? dk.value : ""}`}>
-                              {formData(tick.created_at)}
-                            </span>
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
+                          {/* Source column */}
+                          {/* <td className="block sm:table-cell px-4 py-2">
+                            <div className="flex justify-between sm:justify-center items-center w-full">
+                              <span className={`font-bold sm:hidden ${isDark ? dk.label : ""}`}>Source:</span>
+                              <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase border ${sourceDisplay.classes}`}>
+                                {sourceDisplay.label}
+                              </span>
+                            </div>
+                          </td> */}
+
+                          {/* Date */}
+                          <td className="block sm:table-cell px-4 py-2">
+                            <div className="flex justify-between sm:justify-center items-center w-full">
+                              <span className={`font-bold sm:hidden ${isDark ? dk.label : ""}`}>Date:</span>
+                              <span className={`transition-colors duration-300 ${isDark ? dk.value : ""}`}>
+                                {formData(tick.created_at)}
+                              </span>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import AdminSidenav from '../Admin/AdminSidenav';
+import AdminLayout from '../Admin/AdminLayout';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import { ChevronUp, ChevronDown } from 'lucide-react';
@@ -83,22 +83,13 @@ const PendingOrder = () => {
     window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
 
     return (
-        <div className="flex min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-auto">
-            {/* Sidebar */}
-            <AdminSidenav />
-
-            {/* Background gradient orbs */}
-            {/* <div className="absolute top-20 right-40 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl"></div>
-            <div className="absolute bottom-20 left-40 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl"></div> */}
-
-            {/* Main Content */}
-            <div className="flex-1 p-5 relative z-10 ml-50">
-                <h1 className="text-center text-3xl font-bold mb-5 mt-12 text-white/90">
-                    Pending Orders
-                </h1>
+        <AdminLayout>
+            <h1 className="text-center text-2xl sm:text-3xl font-bold mb-3 sm:mb-5 mt-12 text-white/90">
+                Pending Orders
+            </h1>
 
         {/* Search + Items per page */}
-        <div className="flex justify-between items-center mb-4 bg-white/10 p-2 rounded-xl border border-white/20">
+        <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 sm:justify-between sm:items-center mb-3 sm:mb-4 bg-white/10 p-2 sm:p-3 rounded-xl border border-white/20">
           <input
             type="text"
             placeholder="Search by Trade ID..."
@@ -107,7 +98,7 @@ const PendingOrder = () => {
               setSearchTerm(e.target.value);
               setCurrentPage(1);
             }}
-            className="px-3 py-2 rounded bg-black/30 border border-white/30 text-white placeholder-white/50"
+            className="px-2 sm:px-3 py-2 rounded bg-black/30 border border-white/30 text-white placeholder-white/50 text-sm sm:text-base w-full sm:w-auto"
           />
           <select
             value={itemsPerPage}
@@ -115,7 +106,7 @@ const PendingOrder = () => {
               setItemsPerPage(e.target.value === 'all' ? 'all' : Number(e.target.value));
               setCurrentPage(1);
             }}
-            className="px-3 py-2 rounded bg-black/30 border border-white/30 text-white"
+            className="px-2 sm:px-3 py-2 rounded bg-black/30 border border-white/30 text-white text-sm sm:text-base w-full sm:w-auto"
           >
             <option value={10}>10</option>
             <option value={20}>20</option>
@@ -125,23 +116,22 @@ const PendingOrder = () => {
         </div>
 
                 {/* Table */}
-                <div className="overflow-x-auto bg-white/10 backdrop-blur-xl border border-white/10 rounded-2xl shadow-lg">
-                    <table className="min-w-full text-xs text-white">
-                        <thead className="bg-white/10 text-gray-300">
+                <div className="overflow-x-auto max-w-full bg-white/10 backdrop-blur-xl border border-white/10 rounded-2xl shadow-lg">
+                    <table className="w-full text-xs sm:text-sm text-white">
+                        <thead className="bg-white/10 text-gray-300 sticky top-0">
                             <tr className="text-left font-semibold">
-                                <th className="py-3 px-4 border-b text-center border-gray-700">S.No</th>
-                                <th className="py-3 px-4 border-b text-center border-gray-700">Trade ID</th>
-                                <th className="py-3 px-4 border-b text-center border-gray-700">User ID</th>
-                                <th className="py-3 px-4 border-b text-center border-gray-700">Email</th>
-                                <th className="py-3 px-4 border-b text-center border-gray-700">Symbol</th>
-                                <th className="py-3 px-4 border-b text-center border-gray-700">Type</th>
-                                <th className="py-3 px-4 border-b text-center border-gray-700">Order Type</th>
-                                <th className="py-3 px-4 border-b text-center border-gray-700">Lot Size</th>
-                                <th className="py-3 px-4 border-b text-center border-gray-700">Entry Price</th>
-                                <th className="py-3 px-4 border-b text-center border-gray-700">Entry Time</th>
-                                <th className="py-3 px-4 border-b text-center border-gray-700">Order Status</th>
-                                {/* <th className="py-3 px-4 border-b text-center border-gray-700">Created At</th> */}
-                                <th className="py-3 px-4 border-b text-center border-gray-700">View</th>
+                                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b text-center border-gray-700 whitespace-nowrap">S.No</th>
+                                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b text-center border-gray-700 whitespace-nowrap">Trade ID</th>
+                                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b text-center border-gray-700 whitespace-nowrap">User ID</th>
+                                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b text-center border-gray-700 whitespace-nowrap">Email</th>
+                                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b text-center border-gray-700 whitespace-nowrap">Symbol</th>
+                                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b text-center border-gray-700 whitespace-nowrap">Type</th>
+                                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b text-center border-gray-700 whitespace-nowrap">Order Type</th>
+                                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b text-center border-gray-700 whitespace-nowrap">Lot Size</th>
+                                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b text-center border-gray-700 whitespace-nowrap">Entry Price</th>
+                                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b text-center border-gray-700 whitespace-nowrap">Entry Time</th>
+                                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b text-center border-gray-700 whitespace-nowrap">Order Status</th>
+                                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b text-center border-gray-700 whitespace-nowrap">View</th>
                             </tr>
                         </thead>
 
@@ -162,30 +152,29 @@ const PendingOrder = () => {
                             ) : (
                 paginatedOrders.map((order, index) => (
                           <tr 
-                     key={order.trade_id} className="hover:bg-white/5 transition-all duration-200">
-                       <td className="py-3 px-4 border-b text-center border-gray-800">
+                     key={order.trade_id} className="hover:bg-white/5 transition-all duration-200 text-xs sm:text-sm border-b border-gray-800">
+                       <td className="py-2 sm:py-3 px-2 sm:px-4 text-center whitespace-nowrap">
                       {(currentPage - 1) * itemsPerPage + index + 1}
                     </td>
-                                        <td className="py-3 px-4 border-b text-center border-gray-800">{order.trade_id}</td>
-                                        <td className="py-3 px-4 border-b text-center border-gray-800 text-blue-400 cursor-pointer" onClick={() => navigate(`${adminRoutes}userdetails/${order.user_id}`)}>
+                                        <td className="py-2 sm:py-3 px-2 sm:px-4 text-center whitespace-nowrap">{order.trade_id}</td>
+                                        <td className="py-2 sm:py-3 px-2 sm:px-4 text-center text-blue-400 cursor-pointer whitespace-nowrap" onClick={() => navigate(`${adminRoutes}userdetails/${order.user_id}`)}>
                                             {order.user_id}
                                         </td>
-                                        <td className="py-3 px-4 border-b text-center border-gray-800">{order.email}</td>
-                                        <td className="py-3 px-4 border-b text-center border-gray-800">{order.symbol}</td>
-                                        <td className="py-3 px-4 border-b text-center border-gray-800">{order.type}</td>
-                                        <td className="py-3 px-4 border-b text-center border-gray-800">{order.order_type}</td>
-                                        <td className="py-3 px-4 border-b text-center border-gray-800">{order.lot_size}</td>
-                                        <td className="py-3 px-4 border-b text-center border-gray-800">{order.entry_price}</td>
-                                        <td className="py-3 px-4 border-b text-center border-gray-800">
+                                        <td className="py-2 sm:py-3 px-2 sm:px-4 text-center whitespace-nowrap">{order.email}</td>
+                                        <td className="py-2 sm:py-3 px-2 sm:px-4 text-center whitespace-nowrap">{order.symbol}</td>
+                                        <td className="py-2 sm:py-3 px-2 sm:px-4 text-center whitespace-nowrap">{order.type}</td>
+                                        <td className="py-2 sm:py-3 px-2 sm:px-4 text-center whitespace-nowrap">{order.order_type}</td>
+                                        <td className="py-2 sm:py-3 px-2 sm:px-4 text-center whitespace-nowrap">{order.lot_size}</td>
+                                        <td className="py-2 sm:py-3 px-2 sm:px-4 text-center whitespace-nowrap">{order.entry_price}</td>
+                                        <td className="py-2 sm:py-3 px-2 sm:px-4 text-center whitespace-nowrap">
                                             {formatUTC(order.entry_time)}
                                         </td>
-                                        <td className="py-3 px-4 border-b border-gray-800 text-center text-yellow-300">
+                                        <td className="py-2 sm:py-3 px-2 sm:px-4 text-center text-yellow-300 whitespace-nowrap">
                                             {order.order_status}
                                         </td>
-                                        {/* <td className="py-3 px-4 border-b text-center border-gray-800">{new Date(order.created_at).toLocaleString()}</td> */}
-                                         <td className="py-3 px-4 border-b border-gray-800 text-center">
+                                         <td className="py-2 sm:py-3 px-2 sm:px-4 text-center whitespace-nowrap">
                                             <button
-                                                className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-3 py-1 rounded-lg shadow-md hover:scale-105 transition-all duration-200"
+                                                className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-2 sm:px-3 py-1 rounded-lg shadow-md hover:scale-105 transition-all duration-200 text-xs sm:text-sm"
                                                 onClick={() => window.open(`${adminRoutes}edit/${order.trade_id}`,'_blank')}
                                             >
                                             View
@@ -199,12 +188,12 @@ const PendingOrder = () => {
                 </div>
 
         {/* Pagination Buttons */}
-        <div className="flex justify-center mt-6 space-x-2">
+        <div className="flex flex-wrap justify-center mt-4 sm:mt-6 space-x-1 sm:space-x-2 gap-1 sm:gap-0">
           {[...Array(totalPages)].map((_, i) => (
             <button
               key={i + 1}
               onClick={() => setCurrentPage(i + 1)}
-              className={`px-3 py-1 rounded ${currentPage === i + 1
+              className={`px-2 sm:px-3 py-1 text-xs sm:text-sm rounded ${currentPage === i + 1
                   ? 'bg-cyan-500 text-white'
                   : 'bg-white/10 hover:bg-white/20'
                 }`}
@@ -225,8 +214,7 @@ const PendingOrder = () => {
             {scrollDirection === 'down' ? <ChevronDown size={20} /> : <ChevronUp size={20} />}
           </button>
         )}
-      </div>
-    </div>
+    </AdminLayout>
   );
 };
 

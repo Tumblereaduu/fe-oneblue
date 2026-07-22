@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
-import AdminSidenav from "../../Admin/AdminSidenav";
-import AdminNavbar from "../../Admin/AdminNavebar";
+import AdminLayout from "../../Admin/AdminLayout";
 import axios from "axios";
 import { toast, ToastContainer, Slide } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -156,28 +155,16 @@ const AdminIBDeposit = () => {
       : filteredDeposits.slice(startIndex, endIndex);
 
   if (loading)
-    return <p className="text-center mt-10 text-gray-600">Loading IB Transfer...</p>;
+    return <AdminLayout><p className="text-center mt-10 text-gray-600">Loading IB Transfer...</p></AdminLayout>;
   if (error)
-    return <p className="text-center mt-10 text-red-600">{error}</p>;
+    return <AdminLayout><p className="text-center mt-10 text-red-600">{error}</p></AdminLayout>;
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
+    <AdminLayout>
       <ToastContainer position="top-right" autoClose={2000} transition={Slide} />
 
-      {/* Sidebar */}
-      <aside className="fixed top-0 left-0 h-full w-50 bg-white shadow-lg border-r border-gray-200 hidden md:block">
-        <AdminSidenav />
-      </aside>
-
-      {/* Main Content */}
-      <div className="flex-1 md:ml-50 flex flex-col min-h-screen">
-        {/* Navbar */}
-        <header className="sticky top-0 z-10 bg-white shadow-md border-b border-gray-200">
-          <AdminNavbar />
-        </header>
-
         {/* Page Content */}
-        <main className="flex-1 p-5 bg-transparent mt-12">
+        <main className="flex-1 p-5 bg-transparent">
           <h1 className="text-3xl font-extrabold text-white/90 mb-5 text-center">
             Admin IB Transfer
           </h1>
@@ -387,8 +374,7 @@ const AdminIBDeposit = () => {
           </div>
 
         </main>
-      </div>
-    </div>
+    </AdminLayout>
   );
 };
 

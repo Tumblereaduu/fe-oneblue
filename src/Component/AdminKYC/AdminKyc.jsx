@@ -226,7 +226,7 @@
 
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import AdminSidenav from "../Admin/AdminSidenav";
+import AdminLayout from "../Admin/AdminLayout";
 import { useAuth } from '../context/AuthContext'
 import { useNavigate, useLocation } from "react-router-dom";
 import { BACKEND_API_URL } from "../../api/config";
@@ -345,33 +345,29 @@ const AdminKyc = () => {
     };
 
     return (
-        <div className="flex min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
-            <div className="hidden md:block md:w-64">
-                <AdminSidenav />
-            </div>
-
-            <div className="flex-1 p-6 md:p-10">
+        <AdminLayout>
+            <div className="w-full px-2 sm:px-4 md:px-6 py-4 sm:py-6">
                 {/*  show logged-in admin name */}
-                <div className="text-center mb-10">
-                    <h1 className="text-3xl md:text-4xl font-extrabold text-white/90 border-b-2 border-cyan-400 inline-block pb-2 mt-20">
+                <div className="text-center mb-6 sm:mb-10">
+                    <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white/90 border-b-2 border-cyan-400 inline-block pb-2 pt-12">
                         KYC VERIFICATION
                     </h1>
                 </div>
 
                    {/* Search & Rows Per Page */}
-                <div className="flex justify-between items-center mb-6">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
                 <input
                     type="text"
                     value={search}
                     onChange={handleSearchChange}
                     placeholder="Search by ID, username, or email..."
-                    className="w-64 px-4 py-2 rounded-lg bg-black/40 border border-white/20 text-white placeholder-white/40 focus:outline-none"
+                    className="w-full sm:w-64 px-4 py-2 rounded-lg bg-black/40 border border-white/20 text-white placeholder-white/40 focus:outline-none text-sm"
                 />
 
                 <select
                     value={rowsPerPage}
                     onChange={(e) => { setRowsPerPage(e.target.value === "All" ? "All" : Number(e.target.value)); setCurrentPage(1); }}
-                    className="px-4 py-2 rounded-lg bg-black/40 border border-white/20 text-white"
+                    className="w-full sm:w-auto px-4 py-2 rounded-lg bg-black/40 border border-white/20 text-white text-sm"
                 >
                     <option value={10}>10</option>
                     <option value={20}>20</option>
@@ -505,7 +501,7 @@ const AdminKyc = () => {
             {/* Background gradient orbs */}
                 <div className="absolute top-20 right-40 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl"></div>
                 <div className="absolute bottom-20 left-40 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl"></div>
-        </div>
+        </AdminLayout>
     );
 };
 

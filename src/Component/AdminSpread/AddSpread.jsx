@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import AdminSidenav from "../Admin/AdminSidenav";
 import axios from "axios";
 import { Slide,toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { BACKEND_API_URL } from "../../api/config";
+import AdminLayout from "../Admin/AdminLayout";
 
 const AddSpread = () => {
 
@@ -48,15 +48,12 @@ const AddSpread = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-hidden">
+    <AdminLayout>
       <ToastContainer position="top-right" autoClose={3000} hideProgressBar={false} pauseOnFocusLoss draggable transition={Slide} />
-      {/* Sidebar */}
-      <AdminSidenav />
-
       {/* Main Content */}
-      <div className="flex-1 flex items-center justify-center mt-10">
-        <div className="bg-gray-800/70 backdrop-blur-xl shadow-2xl rounded-xl p-5 w-full max-w-lg border border-gray-700">
-          <h1 className="text-2xl font-semibold mb-4 text-center text-white/90">Add Spread</h1>
+      <div className="flex-1 flex items-center justify-center p-4 md:p-6 lg:p-8 mt-12">
+        <div className="bg-gray-800/70 backdrop-blur-xl shadow-2xl rounded-xl p-6 md:p-8 w-full max-w-lg border border-gray-700">
+          <h1 className="text-xl md:text-2xl font-semibold mb-4 text-center text-white/90">Add Spread</h1>
 
           {/* Symbol Field */}
           <div className="mb-6">
@@ -65,7 +62,7 @@ const AddSpread = () => {
               type="text"
               value={symbol}
               onChange={(e) => setSymbol(e.target.value)}
-              className="w-full border border-gray-600 rounded-lg p-3 bg-gray-700/50 text-white placeholder-gray-400 outline-none focus:ring-2 focus:ring-blue-400 transition"
+              className="w-full border border-gray-600 rounded-lg p-3 bg-gray-700/50 text-white placeholder-gray-400 outline-none focus:ring-2 focus:ring-blue-400 transition text-sm"
               placeholder="Enter symbol"
             />
           </div>
@@ -77,7 +74,7 @@ const AddSpread = () => {
               type="text"
               value={spread}
               onChange={(e)=> setSpread(e.target.value)}
-              className="w-full border border-gray-600 rounded-lg p-3 bg-gray-700/50 text-white placeholder-gray-400 outline-none focus:ring-2 focus:ring-blue-400 transition"
+              className="w-full border border-gray-600 rounded-lg p-3 bg-gray-700/50 text-white placeholder-gray-400 outline-none focus:ring-2 focus:ring-blue-400 transition text-sm"
               placeholder="Enter spread value in pips"
             />
           </div> 
@@ -89,7 +86,7 @@ const AddSpread = () => {
               type="text"
               value={commission}
               onChange={(e)=> setCommission(e.target.value)}
-              className="w-full border border-gray-600 rounded-lg p-3 bg-gray-700/50 text-white placeholder-gray-400 outline-none focus:ring-2 focus:ring-blue-400 transition"
+              className="w-full border border-gray-600 rounded-lg p-3 bg-gray-700/50 text-white placeholder-gray-400 outline-none focus:ring-2 focus:ring-blue-400 transition text-sm"
               placeholder="Enter IB commission value in %"
             />
           </div>
@@ -98,14 +95,14 @@ const AddSpread = () => {
           <div className="mb-6">
             <label className="block text-sm font-medium mb-2 text-white/70">Category</label>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-3">
               {categories.map((c, i) => {
                 const isChecked = category.includes(c);
 
                 return (
                   <label
                     key={i}
-                    className={`flex items-center gap-2 cursor-pointer p-3 rounded-lg border
+                    className={`flex items-center gap-2 cursor-pointer p-2 md:p-3 rounded-lg border text-xs md:text-sm
                       ${
                         isChecked
                           ? "border-blue-400 bg-blue-500/20"
@@ -132,7 +129,7 @@ const AddSpread = () => {
                       )}
                     </span>
 
-                    <span className="text-sm">{c}</span>
+                    <span>{c}</span>
                   </label>
                 );
               })}
@@ -140,7 +137,7 @@ const AddSpread = () => {
           </div>
 
           {/* Submit Button */}
-          <button className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition" onClick={handleSubmit}>
+          <button className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition text-sm md:text-base" onClick={handleSubmit}>
             Submit
           </button>
         </div>
@@ -148,7 +145,7 @@ const AddSpread = () => {
         {/* <div className="absolute top-20 right-40 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl"></div>
         <div className="absolute bottom-20 left-40 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl"></div> */}
       </div>
-    </div>
+    </AdminLayout>
   );
 };
 

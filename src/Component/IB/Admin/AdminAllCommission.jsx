@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import AdminSidenav from "../../Admin/AdminSidenav";
+import AdminLayout from "../../Admin/AdminLayout";
 import { BACKEND_API_URL } from "../../../api/config";
 
 const AdminAllCommission = () => {
@@ -28,12 +28,8 @@ const AdminAllCommission = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
-      <div className="hidden md:block md:w-50">
-        <AdminSidenav />
-      </div>
-
-      <div className="flex-1 p-5">
+    <AdminLayout>
+      <div className="flex-1 p-3 sm:p-4 md:p-5 w-full">
         {/*  show logged-in admin name */}
         <div className="text-center mb-5">
           <h1 className="text-3xl font-extrabold text-white/90 border-b-2 border-cyan-400 inline-block pb-2 mt-12">
@@ -122,10 +118,7 @@ const AdminAllCommission = () => {
   </button>
 </div>
       </div>
-      {/* Background gradient orbs */}
-      {/* <div className="absolute top-20 right-40 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl"></div>
-            <div className="absolute bottom-20 left-40 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl"></div> */}
-    </div>
+    </AdminLayout>
   );
 };
 

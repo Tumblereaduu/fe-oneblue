@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
-import AdminNavbar from "./AdminNavebar";
-import AdminSidenav from "./AdminSidenav";
+import AdminLayout from "./AdminLayout";
 import AdminSidebar from "./AdminSidebar";
 import { BACKEND_API_URL } from "../../api/config";
 
@@ -114,38 +113,64 @@ const AdminDashboard = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-800 p-2 text-white">
+    <AdminLayout>
+        <div
+          className="transition-all duration-300 w-full px-3 py-4 sm:py-8 overflow-hidden"
+        >
+          <h1 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6">Admin Dashboard</h1>
 
-      <div>
-        <AdminNavbar />
-      </div>
+          <div className="p-5 bg-gray-700 rounded-3xl md:hidden">
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 md:hidden">
+              <h3 className="font-semibold text-lg sm:text-xl md:text-2xl text-white">Last Dashboard</h3>
 
-      <div className="mt-18">
+              <select
+                className="bg-gray-700 text-white border border-gray-500 rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-auto"
+                value={timeRange}
+                onChange={(e) => setTimeRange(e.target.value)}
+              >
+                <option value="24h">24 Hours</option>
+                <option value="week">1 Week</option>
+                <option value="15days">15 Days</option>
+                <option value="month">1 Month</option>
+              </select>
 
-        <AdminSidenav />
-        <div className="mx-10 ml-60">
-          <h1 className="text-3xl font-bold mb-6">Admin Dashboard</h1>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 md:gap-6 mt-6 sm:mt-10 md:mt-20 md:hidden">
+              {card.map((card, index) => (
+                <div
+                  key={index}
+                  className={`${card.color} text-white rounded-2xl shadow-md p-4 sm:p-5 md:p-6 transition-transform transform hover:scale-105`}
+                >
+                  <h2 className="text-sm sm:text-base md:text-lg font-semibold">{card.title}</h2>
+                  <p className="text-xl sm:text-2xl md:text-3xl font-bold mt-2">{card.value}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="border border-green-50 my-3 sm:my-4 md:hidden"></div>
 
           {/* Stats Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 mb-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 md:gap-5 mb-6 sm:mb-10">
             {cards.map((card, index) => (
               <div
                 key={index}
-                className={`${card.color} text-white rounded-2xl shadow-md p-6 transition-transform transform hover:scale-105`}
+                className={`${card.color} text-white rounded-2xl shadow-md p-4 sm:p-5 md:p-6 transition-transform transform hover:scale-105`}
               >
-                <h2 className="text-lg font-semibold">{card.title}</h2>
-                <p className="text-3xl font-bold mt-2">{card.value}</p>
+                <h2 className="text-sm sm:text-base md:text-lg font-semibold">{card.title}</h2>
+                <p className="text-xl sm:text-2xl md:text-3xl font-bold mt-2">{card.value}</p>
               </div>
             ))}
           </div>
 
-          <div className="border border-green-50 my-4"></div>
+          <div className="hidden md:block border border-green-50 my-3 sm:my-4"></div>
 
-          <div className="flex justify-between items-center mt-5">
-            <h3 className="font-semibold text-2xl text-white">Last Dashboard</h3>
+          <div className="hidden md:block">
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mt-3 sm:mt-5 gap-3 sm:gap-0">
+            <h3 className="font-semibold text-lg sm:text-xl md:text-2xl text-white">Last Dashboard</h3>
 
             <select
-              className="bg-gray-700 text-white border border-gray-500 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="bg-gray-700 text-white border border-gray-500 rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-auto"
               value={timeRange}
               onChange={(e) => setTimeRange(e.target.value)}
             >
@@ -158,16 +183,17 @@ const AdminDashboard = () => {
           </div>
 
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mt-20">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 md:gap-6 mt-6 sm:mt-10 md:mt-20">
             {card.map((card, index) => (
               <div
                 key={index}
-                className={`${card.color} text-white rounded-2xl shadow-md p-6 transition-transform transform hover:scale-105`}
+                className={`${card.color} text-white rounded-2xl shadow-md p-4 sm:p-5 md:p-6 transition-transform transform hover:scale-105`}
               >
-                <h2 className="text-lg font-semibold">{card.title}</h2>
-                <p className="text-3xl font-bold mt-2">{card.value}</p>
+                <h2 className="text-sm sm:text-base md:text-lg font-semibold">{card.title}</h2>
+                <p className="text-xl sm:text-2xl md:text-3xl font-bold mt-2">{card.value}</p>
               </div>
             ))}
+          </div>
           </div>
 
           {/* Recent Users Table */}
@@ -216,9 +242,7 @@ const AdminDashboard = () => {
         </div>
       </div> */}
         </div>
-
-      </div>
-    </div>
+    </AdminLayout>
   );
 };
 

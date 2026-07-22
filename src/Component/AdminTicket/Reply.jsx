@@ -1,7 +1,7 @@
 import axios from 'axios';
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { toast } from 'react-toastify';
-import { Paperclip, SendHorizontal, X, MessageCircle, Loader, Lock, LockOpen } from 'lucide-react';
+import { Paperclip, SendHorizontal, X, MessageCircle, Loader, Lock, LockOpen, CheckCheck } from 'lucide-react';
 import { BACKEND_API_URL } from '../../api/config';
 
 // Helper to get current admin info from token
@@ -49,6 +49,7 @@ const Reply = ({ ticket, setTickets, onclose }) => {
   const fileInputRef = useRef(null);
   const intervalRef = useRef(null);
   const messagesRef = useRef([]);
+  const textareaRef = useRef(null);
 
   useEffect(() => {
     if (!ticket?.ticket_id) return
@@ -68,6 +69,22 @@ const Reply = ({ ticket, setTickets, onclose }) => {
   useEffect(() => {
     messagesRef.current = messages
   }, [messages])
+
+  useEffect(() => {
+      if (!ticket?.ticket_id) return;
+
+      const markAsSeen = async () => {
+          try {
+              await axios.put(
+                  `${BACKEND_API_URL}/support/messages/seen/${ticket.ticket_id}`
+              );
+          } catch (err) {
+              console.error(err);
+          }
+      };
+
+      markAsSeen();
+  }, [ticket?.ticket_id]);
 
   const getMessageImageSrc = (src) => {
     if (!src) return null
@@ -104,32 +121,74 @@ const Reply = ({ ticket, setTickets, onclose }) => {
     }
   }
 
+  // const refreshMessages = async () => {
+  //   if (!ticket?.ticket_id) return
+
+  //   try {
+  //     const response = await axios.get(`${BACKEND_API_URL}/support/messages/${ticket.ticket_id}`)
+  //     const data = response.data
+
+  //     let fetchedMessages = []
+  //     if (Array.isArray(data)) {
+  //       fetchedMessages = data
+  //     } else if (Array.isArray(data.data)) {
+  //       fetchedMessages = data.data
+  //     } else if (Array.isArray(data.messages)) {
+  //       fetchedMessages = data.messages
+  //     }
+
+  //     fetchedMessages.sort((a, b) => new Date(a.created_at) - new Date(b.created_at))
+
+  //     if (fetchedMessages.length > messagesRef.current.length) {
+  //       setMessages(fetchedMessages)
+  //       setTimeout(scrollToBottom, 100)
+  //     }
+  //   } catch (error) {
+  //     console.error('Error refreshing messages:', error)
+  //   }
+  // }
+
   const refreshMessages = async () => {
-    if (!ticket?.ticket_id) return
+  if (!ticket?.ticket_id) return
 
-    try {
-      const response = await axios.get(`${BACKEND_API_URL}/support/messages/${ticket.ticket_id}`)
-      const data = response.data
+  try {
+    const response = await axios.get(`${BACKEND_API_URL}/support/messages/${ticket.ticket_id}`)
+    const data = response.data
 
-      let fetchedMessages = []
-      if (Array.isArray(data)) {
-        fetchedMessages = data
-      } else if (Array.isArray(data.data)) {
-        fetchedMessages = data.data
-      } else if (Array.isArray(data.messages)) {
-        fetchedMessages = data.messages
-      }
+    let fetchedMessages = []
+    if (Array.isArray(data)) {
+      fetchedMessages = data
+    } else if (Array.isArray(data.data)) {
+      fetchedMessages = data.data
+    } else if (Array.isArray(data.messages)) {
+      fetchedMessages = data.messages
+    }
 
-      fetchedMessages.sort((a, b) => new Date(a.created_at) - new Date(b.created_at))
+    fetchedMessages.sort((a, b) => new Date(a.created_at) - new Date(b.created_at))
 
-      if (fetchedMessages.length > messagesRef.current.length) {
-        setMessages(fetchedMessages)
+    // Check if there are new messages (only then auto-scroll)
+    const hasNewMessages = fetchedMessages.length > messagesRef.current.length
+    
+    // Check if any existing message has changed (including is_seen)
+    const hasChangedMessages = fetchedMessages.length === messagesRef.current.length &&
+      fetchedMessages.some((msg, idx) => {
+        const oldMsg = messagesRef.current[idx]
+        return JSON.stringify(msg) !== JSON.stringify(oldMsg)
+      })
+
+    // Update state if there are new messages or if any message has changed
+    if (hasNewMessages || hasChangedMessages) {
+      setMessages(fetchedMessages)
+      // Only auto-scroll if there are new messages, not if only is_seen changed
+      if (hasNewMessages) {
         setTimeout(scrollToBottom, 100)
       }
-    } catch (error) {
-      console.error('Error refreshing messages:', error)
     }
+  } catch (error) {
+    console.error('Error refreshing messages:', error)
   }
+}
+
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -190,6 +249,12 @@ const Reply = ({ ticket, setTickets, onclose }) => {
 
     setMessages((prev) => [...prev, optimisticMessage])
     setNewMessage('')
+
+    // Reset textarea height
+    if (textareaRef.current) {
+      textareaRef.current.style.height = 'auto';
+    }
+
     clearFileSelection()
     scrollToBottom()
 
@@ -375,6 +440,15 @@ const Reply = ({ ticket, setTickets, onclose }) => {
     return ticket?.user_id || ticket?.userId || ticket?.sender_id || ''
   }
 
+  const handleTextareaResize = () => {
+    const textarea = textareaRef.current;
+    if (textarea) {
+      textarea.style.height = 'auto';
+      const newHeight = Math.min(textarea.scrollHeight, 160);
+      textarea.style.height = `${newHeight}px`;
+    }
+  };
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center px-4 py-6 bg-black/30 backdrop-blur-xs">
       <div className="relative w-full h-[90vh] max-w-5xl rounded-3xl bg-slate-900 shadow-2xl text-white overflow-hidden flex flex-col">
@@ -398,6 +472,17 @@ const Reply = ({ ticket, setTickets, onclose }) => {
                     <span className="text-white/50">Account ID:</span> <span className="text-white/70">#{getTicketUserId()}</span>
                   </p>
                 </div>
+              </div>
+              <div className={`px-3 py-1 rounded-full border ${
+                ticket?.ticket_source === 'mobile_app'
+                  ? "bg-purple-500/20 border-purple-500/50"
+                  : "bg-cyan-500/20 border-cyan-500/50"
+              }`}>
+                <span className={`text-xs font-semibold ${
+                  ticket?.ticket_source === 'mobile_app' ? "text-purple-400" : "text-cyan-300"
+                }`}>
+                  {ticket?.ticket_source === 'mobile_app' ? "📱 Mobile App" : "🌐 Website"}
+                </span>
               </div>
               <div className={`px-3 py-1 rounded-full ${getStatusBadgeStyles()}`}>
                 <span className="text-xs font-semibold">{getStatusBadgeText()}</span>
@@ -538,21 +623,21 @@ const Reply = ({ ticket, setTickets, onclose }) => {
                       )}
                       <div className={`flex ${isAdmin ? 'justify-end' : 'justify-start'}`}>
                         <div
-                          className={`max-w-[70%] rounded-2xl px-4 py-3 shadow-lg transition-all duration-200 hover:shadow-xl ${
+                          className={`max-w-[70%] rounded-2xl px-3 py-2 shadow-lg transition-all duration-200 hover:shadow-xl ${
                             isAdmin
-                              ? 'bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-br-none'
+                              ? 'bg-gradient-to-r from-blue-900 to-cyan-900 text-white rounded-br-none'
                               : 'bg-slate-700 text-slate-100 rounded-bl-none'
                           }`}
                         >
                           {/* UPDATED: Show admin name on admin messages */}
                           {isAdmin && (
-                            <span className="block text-[10px] font-semibold text-cyan-200/80 mb-1">
+                            <span className="block text-[10px] font-semibold text-cyan-200/70 mb-1">
                               {ticket?.closed_by_admin_name || 'Admin'}
                             </span>
                           )}
 
                           {msg.message && (
-                            <p className="text-sm leading-6 break-words whitespace-pre-wrap">
+                            <p className="text-sm p-1 leading-6 break-words whitespace-pre-wrap">
                               {msg.message}
                             </p>
                           )}
@@ -571,9 +656,16 @@ const Reply = ({ ticket, setTickets, onclose }) => {
                             </button>
                           )}
 
-                          <span className="mt-2 block text-xs opacity-75">
+                          <span className="flex gap-1.5 mt-1 text-[9px] opacity-80 italic text-slate-300 items-center justify-end">
                             {formatTime(msg.created_at)}
+                           {isAdmin && (
+                                  <CheckCheck
+                                    size={15}
+                                    className={msg.is_seen ? "text-sky-400" : "text-gray-400"}
+                                />
+                          )}
                           </span>
+
                         </div>
                       </div>
                     </div>
@@ -639,12 +731,21 @@ const Reply = ({ ticket, setTickets, onclose }) => {
               </button>
 
               <textarea
-                value={newMessage}
-                onChange={(e) => setNewMessage(e.target.value)}
-                onKeyPress={handleKeyPress}
-                rows={1}
-                placeholder="Type your reply..."
-                className="flex-1 min-h-[44px] max-h-[120px] resize-none bg-transparent text-sm text-white placeholder:text-slate-500 focus:outline-none"
+              ref={textareaRef}
+              value={newMessage}
+              onChange={(e) => {
+                setNewMessage(e.target.value);
+                handleTextareaResize();
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                  e.preventDefault();
+                  handleSendMessage();
+                }
+              }}
+              rows={1}
+              placeholder="Type your reply..."
+              className="flex-1 min-h-[44px] max-h-[160px] resize-none bg-transparent text-sm text-white placeholder:text-slate-500 focus:outline-none overflow-y-auto"
               />
 
               <button

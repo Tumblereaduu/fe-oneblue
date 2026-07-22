@@ -364,6 +364,12 @@ const Ticketsummary = () => {
         }
     }
 
+//     useEffect(() => {
+//     axios.put(
+//         `${BACKEND_API_URL}/support/messages/seen/${ticket.ticket_id}`
+//     );
+// }, [ticket.ticket_id]);
+
 
     return (
         <div className='bg-gray-50 min-h-screen'>
@@ -413,7 +419,7 @@ const Ticketsummary = () => {
                         <div className='bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden w-full flex flex-col' style={{ height: 'clamp(400px, 58vh, 700px)' }}>
                             
                             {/* Chat Header */}
-                            <div className='bg-orange-400 text-white px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between sticky top-0 z-10'>
+                            <div className='bg-blue-500 text-white px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between sticky top-0 z-10'>
                                 <div className='flex items-center gap-3'>
                                     <MessageCircle size={26} className='flex-shrink-0' />
                                     <div>
@@ -464,13 +470,13 @@ const Ticketsummary = () => {
                                                 <div
                                                     className={`max-w-xs sm:max-w-sm md:max-w-md px-4 py-3 rounded-2xl group transition-all ${
                                                         isUser
-                                                            ? 'bg-gradient-to-r from-[#F7931A] to-[#FF9F43] text-white rounded-br-none shadow-md hover:shadow-lg'
+                                                            ? 'bg-gradient-to-r from-[#2e61ec] to-[#3c87f7] text-white rounded-br-none shadow-md hover:shadow-lg'
                                                             : 'bg-white text-gray-800 rounded-bl-none shadow-sm border border-gray-200 hover:shadow-md'
                                                     }`}
                                                 >
                                                     {/* CHANGED: Show user name only on user's own messages - NOT on admin messages */}
                                                     {isUser && (
-                                                        <span className="block text-[10px] font-semibold text-orange-100/80 mb-1">You</span>
+                                                        <span className="block text-[10px] font-semibold text-blue-100/80 mb-1">You</span>
                                                     )}
                                                     <p className='text-xs sm:text-sm break-words leading-relaxed'>{msg.message}</p>
                                                     
@@ -485,9 +491,9 @@ const Ticketsummary = () => {
                                                         </div>
                                                     )}
                                                     
-                                                    <span className={`text-xs block mt-2 opacity-75 ${isUser ? 'text-orange-100' : 'text-gray-500'}`}>
+                                                    {/* <span className={`text-xs block mt-2 opacity-75 ${isUser ? 'text-orange-100' : 'text-gray-500'}`}>
                                                         {formatTime(msg.created_at)}
-                                                    </span>
+                                                    </span> */}
                                                 </div>
                                             </div>
                                         )
@@ -551,12 +557,12 @@ const Ticketsummary = () => {
                                         onChange={(e) => setNewMessage(e.target.value)}
                                         onKeyPress={handleKeyPress}
                                         placeholder='Type a message...'
-                                        className='flex-1 border border-gray-300 rounded-full px-3 sm:px-4 py-2 sm:py-3 focus:outline-none focus:ring-2 focus:ring-[#F7931A] focus:border-transparent text-xs sm:text-sm bg-gray-50 transition-all'
+                                        className='flex-1 border border-gray-300 rounded-full px-3 sm:px-4 py-2 sm:py-3 focus:outline-none focus:ring-2 focus:ring-[#1264df] focus:border-transparent text-xs sm:text-sm bg-gray-50 transition-all'
                                     />
                                     <button
                                         onClick={handleSendMessage}
                                         disabled={loading || (!newMessage.trim() && !file)}
-                                        className='bg-gradient-to-r from-[#F7931A] to-[#E68A15] text-white p-2 sm:p-3 rounded-full hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-95 hover:scale-105 duration-200 flex-shrink-0 flex items-center justify-center'
+                                        className='bg-gradient-to-r from-[#1f64fa] to-[#1d71f0] text-white p-2 sm:p-3 rounded-full hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-95 hover:scale-105 duration-200 flex-shrink-0 flex items-center justify-center'
                                         title={loading ? 'Sending...' : 'Send message'}
                                     >
                                         {loading ? (
@@ -580,7 +586,7 @@ const Ticketsummary = () => {
                     {/* Back Button */}
                     <div className='flex flex-col sm:flex-row items-start sm:items-center gap-3 mt-6'>
                         <button
-                            className='bg-gradient-to-r from-[#F7931A] to-[#E68A15] text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg hover:shadow-lg transition-all font-medium text-xs sm:text-sm active:scale-95 flex items-center gap-2'
+                            className='bg-gradient-to-r from-[#1a7af7] to-[#195cee] text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg hover:shadow-lg transition-all font-medium text-xs sm:text-sm active:scale-95 flex items-center gap-2'
                             onClick={() => navigate('/help')}
                         >
                             <ChevronLeft size={18} />

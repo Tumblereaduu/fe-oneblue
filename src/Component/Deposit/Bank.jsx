@@ -9,11 +9,14 @@ import { useAuth } from '../context/AuthContext'
 import { Slide, toast, ToastContainer } from 'react-toastify'
 import { FaSpinner } from "react-icons/fa";
 import { BACKEND_API_URL } from '../../api/config'
+import { getDepositSource } from '../../utils/depositSource'
 
 const Bank = () => {
   const navigate = useNavigate()
   const location = useLocation()
   const paymentType = location.state?.payment_type
+  // Get deposit source (website or mobile_app)
+  const depositSource = getDepositSource();
 
   const [balance, setBalance] = useState(0)
   const [copied, setCopied] = useState("");
@@ -109,6 +112,8 @@ const Bank = () => {
       formData.append("enter_amount", amount)
       formData.append("transaction_id", transcation)
       formData.append("payment_screenshot", selectedFile)
+      // Append deposit source to track if from website or mobile app
+      formData.append("deposit_source", depositSource)
 
 
       //  Append bank details only for Bank Transfer

@@ -273,7 +273,7 @@
 
 
 import React, { useEffect, useState } from "react";
-import AdminSidenav from "../Admin/AdminSidenav";
+import AdminLayout from "../Admin/AdminLayout";
 import axios from "axios";
 import { useNavigate, useLocation } from "react-router-dom";  // ← ADD useLocation
 import { toast, ToastContainer, Slide } from "react-toastify";
@@ -290,7 +290,6 @@ const AdminWithdraw = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [itemsPerPage, setItemsPerPage] = useState(10);
   const [currentPage, setCurrentPage] = useState(1);
-
   const navigate = useNavigate();
   const location = useLocation();  // ← ADD THIS
 
@@ -385,27 +384,22 @@ const AdminWithdraw = () => {
     return <p className="text-center mt-10 text-red-600">{error}</p>;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-auto">
+    <AdminLayout>
       <ToastContainer position="top-right" autoClose={2500} transition={Slide} />
 
-      {/* Sidebar */}
-      <div className="hidden md:block  bg-white shadow-lg">
-        <AdminSidenav />
-      </div>
-
       {/* Main Content */}
-      <div className="flex-1 p-5 mt-12 md:p-5 md:ml-50">
-        <h1 className="text-3xl md:text-4xl font-extrabold text-white mb-10 text-center">
+      <div className="flex-1 p-2 sm:p-3 md:p-5">
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mb-4 sm:mb-6 md:mb-10 text-center">
           Admin Withdrawal Management
         </h1>
 
-        <div className="bg-white/10 shadow-xl rounded-2xl p-5 border border-white/20 backdrop-blur-xl">
-          <div className="flex flex-wrap justify-between items-center mb-3 gap-4">
-            <h2 className="text-xl font-bold text-white">
+        <div className="bg-white/10 shadow-xl rounded-2xl p-3 sm:p-4 md:p-5 border border-white/20 backdrop-blur-xl">
+          <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 sm:justify-between sm:items-center mb-2 sm:mb-3">
+            <h2 className="text-lg sm:text-xl font-bold text-white">
               All Withdrawal Requests
             </h2>
 
-            <div className="flex flex-wrap items-center gap-3 relative z-50">
+            <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 relative z-50 w-full sm:w-auto">
               <select
                 value={itemsPerPage}
                 onChange={(e) => {
@@ -414,7 +408,7 @@ const AdminWithdraw = () => {
                   );
                   setCurrentPage(1);
                 }}
-                className="border border-white/40 rounded-md px-3 py-1 text-sm text-white bg-black/20 focus:ring-1 focus:ring-cyan-400"
+                className="border border-white/40 rounded-md px-2 sm:px-3 py-1 sm:py-2 text-xs sm:text-sm text-white bg-black/20 focus:ring-1 focus:ring-cyan-400 w-full sm:w-auto"
               >
                 <option value={10}>10</option>
                 <option value={20}>20</option>
@@ -430,28 +424,29 @@ const AdminWithdraw = () => {
                   setSearchTerm(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="px-3 py-2 border border-white/40 rounded-md outline-none focus:ring-1 focus:ring-cyan-400 text-sm bg-black/20 text-white placeholder-white/50"
+                className="px-2 sm:px-3 py-1 sm:py-2 border border-white/40 rounded-md outline-none focus:ring-1 focus:ring-cyan-400 text-xs sm:text-sm bg-black/20 text-white placeholder-white/50 w-full sm:w-auto"
               />
             </div>
           </div>
 
           {/* Table */}
-          <div className="overflow-auto rounded-xl border border-white/20">
-            <table className="w-full border-collapse text-left text-xs text-white">
+          <div className="overflow-x-auto max-w-full rounded-xl border border-white/20">
+            <table className="w-full border-collapse text-left text-xs sm:text-sm text-white">
               <thead className="bg-white/20 sticky top-0">
                 <tr>
-                  <th className="px-4 py-3 text-center border-b">Withdraw ID</th>
-                  <th className="px-4 py-3 text-center border-b">User ID</th>
-                  <th className="px-4 py-3 text-center border-b">UserName</th>
-                  <th className="px-4 py-3 text-center border-b">Email</th>
-                  <th className="px-4 py-3 text-center border-b">Payment Type</th>
-                  <th className="px-4 py-3 text-center border-b">Request Amount</th>
-                  <th className="px-4 py-3 text-center border-b">Receive Amount</th>
-                  <th className="px-4 py-3 text-center border-b">Created At</th>
-                  <th className="px-4 py-3 text-center border-b">Status</th>
+                  <th className="px-2 sm:px-4 py-2 sm:py-3 text-center border-b whitespace-nowrap">Withdraw ID</th>
+                  <th className="px-2 sm:px-4 py-2 sm:py-3 text-center border-b whitespace-nowrap">User ID</th>
+                  <th className="px-2 sm:px-4 py-2 sm:py-3 text-center border-b whitespace-nowrap">UserName</th>
+                  <th className="px-2 sm:px-4 py-2 sm:py-3 text-center border-b whitespace-nowrap">Email</th>
+                  <th className="px-2 sm:px-4 py-2 sm:py-3 text-center border-b whitespace-nowrap">Payment Type</th>
+                  <th className="px-2 sm:px-4 py-2 sm:py-3 text-center border-b whitespace-nowrap">Request Amount</th>
+                  <th className="px-2 sm:px-4 py-2 sm:py-3 text-center border-b whitespace-nowrap">Receive Amount</th>
+                  <th className="px-2 sm:px-4 py-2 sm:py-3 text-center border-b whitespace-nowrap">Created At</th>
+                  <th className="px-2 sm:px-4 py-2 sm:py-3 text-center border-b whitespace-nowrap">Status</th>
+                  <th className="px-2 sm:px-4 py-2 sm:py-3 text-center border-b whitespace-nowrap">Source</th>
                   {/* UPDATED: min-width for Action Taken By */}
-                  <th className="px-4 py-3 text-center border-b min-w-[180px]">Action Taken By</th>
-                  <th className="px-4 py-3 text-center border-b">Action</th>
+                  <th className="px-2 sm:px-4 py-2 sm:py-3 text-center border-b min-w-[120px] sm:min-w-[150px] md:min-w-[180px] whitespace-nowrap">Action Taken By</th>
+                  <th className="px-2 sm:px-4 py-2 sm:py-3 text-center border-b whitespace-nowrap">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -459,33 +454,41 @@ const AdminWithdraw = () => {
                   paginatedWithdraws.map((wid) => (
                     <tr
                       key={wid.withdrawal_id}
-                      className= "hover:bg-white/10 transition-colors even:bg-white/5 text-center overflow-auto"
+                      className= "hover:bg-white/10 transition-colors even:bg-white/5 text-center overflow-auto text-xs sm:text-sm border-b"
                     >
-                      <td className="px-4 py-3 border-b">{wid.withdrawal_id}</td>
-                      <td className="px-4 py-3 border-b border-white text-blue-400 cursor-pointer" onClick={() => navigate(`${adminRoutes}userdetails/${wid.user_id}`)}>{wid.user_id}</td>
-                      <td className="px-4 py-3 border-b">{wid.username}</td>
-                      <td className={`px-4 py-3 border-b border-white ${wid.is_lp_added === 0 ? "text-red-500" : "text-white"}`}>{wid.email}</td>
-                      <td className="px-4 py-3 border-b">{wid.payment_method}</td>
-                      <td className="px-4 py-3 border-b">${wid.requested_amount_usd}</td>
-                      <td className="px-4 py-3 border-b">${wid.transfer_amount_usd}</td>
-                      <td className="px-4 py-3 border-b">
+                      <td className="px-2 sm:px-4 py-2 sm:py-3 whitespace-nowrap">{wid.withdrawal_id}</td>
+                      <td className="px-2 sm:px-4 py-2 sm:py-3 border-white text-blue-400 cursor-pointer whitespace-nowrap" onClick={() => navigate(`${adminRoutes}userdetails/${wid.user_id}`)}>{wid.user_id}</td>
+                      <td className="px-2 sm:px-4 py-2 sm:py-3 whitespace-nowrap">{wid.username}</td>
+                      <td className={`px-2 sm:px-4 py-2 sm:py-3 border-white whitespace-nowrap ${wid.is_lp_added === 0 ? "text-red-500" : "text-white"}`}>{wid.email}</td>
+                      <td className="px-2 sm:px-4 py-2 sm:py-3 whitespace-nowrap">{wid.payment_method}</td>
+                      <td className="px-2 sm:px-4 py-2 sm:py-3 whitespace-nowrap">${wid.requested_amount_usd}</td>
+                      <td className="px-2 sm:px-4 py-2 sm:py-3 whitespace-nowrap">${wid.transfer_amount_usd}</td>
+                      <td className="px-2 sm:px-4 py-2 sm:py-3 whitespace-nowrap">
                         {new Date(wid.withdrawal_request_at).toLocaleString()}
                       </td>
-                      <td className="px-4 py-3 border-b">{wid.withdrawal_status}</td>
-                      {/* UPDATED: Action Taken By column with full details */}
+                      <td className="px-2 sm:px-4 py-2 sm:py-3 whitespace-nowrap">{wid.withdrawal_status}</td>
                       <td className="px-4 py-3 border-b">
+                        <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase border ${
+                          wid.withdrawal_source === 'mobile_app'
+                            ? "bg-purple-500/20 text-purple-400 border-purple-500/30"
+                            : "bg-cyan-500/20 text-cyan-400 border-cyan-500/30"
+                        }`}>
+                          {wid.withdrawal_source === 'mobile_app' ? "📱 Mobile App" : "🌐 Website"}
+                        </span>
+                      </td>
+                      <td className="px-2 sm:px-4 py-2 sm:py-3">
                         <WithdrawActionCell
                           status={wid.withdrawal_status}
                           adminName={wid.verified_by_admin_name}
                           actionTime={wid.withdrawal_verified_at}
                         />
                       </td>
-                      <td className="px-4 py-3 border-b">
+                      <td className="px-2 sm:px-4 py-2 sm:py-3 whitespace-nowrap">
                         <button
                           onClick={() =>
                             navigate(`${adminRoutes}withdraw/${wid.withdrawal_id}`)
                           }
-                          className="bg-cyan-600 hover:bg-cyan-700 text-white px-3 py-1 rounded-md text-sm font-semibold"
+                          className="bg-cyan-600 hover:bg-cyan-700 text-white px-2 sm:px-3 py-1 rounded-md text-xs sm:text-sm font-semibold"
                         >
                           View
                         </button>
@@ -495,7 +498,7 @@ const AdminWithdraw = () => {
                 ) : (
                   <tr>
                     <td
-                      colSpan="11"
+                      colSpan="12"
                       className="text-center py-6 text-white/70 font-medium"
                     >
                       No withdrawal records found.
@@ -508,18 +511,18 @@ const AdminWithdraw = () => {
 
           {/* Pagination */}
           {itemsPerPage !== "all" && totalPages > 1 && (
-            <div className="flex flex-wrap justify-center items-center mt-6 space-x-2">
+            <div className="flex flex-wrap justify-center items-center mt-4 sm:mt-6 space-x-1 sm:space-x-2 gap-1 sm:gap-0">
               <button
                 disabled={currentPage === 1}
                 onClick={() => setCurrentPage(1)}
-                className="px-3 py-1 border rounded disabled:opacity-50"
+                className="px-2 sm:px-3 py-1 text-xs sm:text-sm border rounded disabled:opacity-50"
               >
                 « First
               </button>
               <button
                 disabled={currentPage === 1}
                 onClick={() => setCurrentPage(currentPage - 1)}
-                className="px-3 py-1 border rounded disabled:opacity-50"
+                className="px-2 sm:px-3 py-1 text-xs sm:text-sm border rounded disabled:opacity-50"
               >
                 ‹ Prev
               </button>
@@ -536,10 +539,10 @@ const AdminWithdraw = () => {
                   const showDots = prevPage && page - prevPage > 1;
                   return (
                     <React.Fragment key={page}>
-                      {showDots && <span className="px-2">...</span>}
+                      {showDots && <span className="px-1 text-xs">...</span>}
                       <button
                         onClick={() => setCurrentPage(page)}
-                        className={`px-3 py-1 border rounded ${
+                        className={`px-2 sm:px-3 py-1 text-xs sm:text-sm border rounded ${
                           currentPage === page
                             ? "bg-cyan-500 text-white"
                             : "hover:bg-white/10"
@@ -554,20 +557,20 @@ const AdminWithdraw = () => {
               <button
                 disabled={currentPage === totalPages}
                 onClick={() => setCurrentPage(currentPage + 1)}
-                className="px-3 py-1 border rounded disabled:opacity-50"
+                className="px-2 sm:px-3 py-1 text-xs sm:text-sm border rounded disabled:opacity-50"
               >
                 Next ›
               </button>
               <button
                 disabled={currentPage === totalPages}
                 onClick={() => setCurrentPage(totalPages)}
-                className="px-3 py-1 border rounded disabled:opacity-50"
+                className="px-2 sm:px-3 py-1 text-xs sm:text-sm border rounded disabled:opacity-50"
               >
                 Last » 
               </button>
 
               {/* Go To Page */}
-              <div className="flex items-center space-x-2 ml-4 mt-2">
+              <div className="flex items-center space-x-1 sm:space-x-2 ml-2 sm:ml-4 mt-2">
                 <input
                   type="number"
                   min="1"
@@ -584,19 +587,15 @@ const AdminWithdraw = () => {
                       }
                     }
                   }}
-                  className="w-20 border rounded px-2 py-1 text-center bg-black/20 text-white border-white/40"
+                  className="w-12 sm:w-20 border rounded px-2 py-1 text-center bg-black/20 text-white border-white/40 text-xs sm:text-sm"
                 />
-                <span className="text-white/70 text-sm">/ {totalPages}</span>
+                <span className="text-white/70 text-xs sm:text-sm">/ {totalPages}</span>
               </div>
             </div>
           )}
         </div>
       </div>
-
-      {/* Background gradient orbs */}
-        {/* <div className="absolute pointer-events-none top-20 right-40 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl"></div>
-        <div className="absolute pointer-events-none bottom-20 left-40 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl"></div> */}
-    </div>
+    </AdminLayout>
   );
 };
 
