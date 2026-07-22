@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import AdminSidenav from "../../Admin/AdminSidenav";
+import AdminLayout from "../../Admin/AdminLayout";
 import { useParams } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import axios from "axios";
@@ -79,12 +79,8 @@ const AdminIBKYCView = () => {
   if (!userData) return <p className="text-center mt-10 text-red-500">No data found.</p>;
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
+    <AdminLayout>
       <ToastContainer position="top-right" autoClose={3000} transition={Slide} pauseOnFocusLoss draggable />
-      {/* Sidebar */}
-      <div className="hidden md:block md:w-50 bg-white shadow-lg">
-        <AdminSidenav />
-      </div>
 
       {/* Main Content */}
       <div className="flex-1 p-5">
@@ -259,7 +255,7 @@ const AdminIBKYCView = () => {
           </div>
         </div>
       )}
-    </div>
+    </AdminLayout>
   );
 };
 

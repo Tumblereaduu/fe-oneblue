@@ -1,10 +1,10 @@
 import React, { useRef,useState } from "react";
 import axios from "axios";
-import AdminSidenav from "../Admin/AdminSidenav";
 import { IoEyeSharp, IoEyeOffSharp } from "react-icons/io5"
 import "react-toastify/dist/ReactToastify.css"
 import { ToastContainer, Slide, toast } from "react-toastify";
 import { BACKEND_API_URL } from "../../api/config";
+import AdminLayout from "../Admin/AdminLayout";
 
 const AddAdmin = () => {
   const formRef = useRef(null);
@@ -69,15 +69,10 @@ const AddAdmin = () => {
 
   return (
 
-    <div className="flex min-h-screen bg-gradient-to-br from-purple-100 via-teal-100 to-blue-200">
+    <AdminLayout>
       <ToastContainer position="top-right" autoClose={3000} transition={Slide} />
 
-      {/* Sidebar */}
-      <div className="w-50 bg-white shadow-md border-r border-gray-200">
-        <AdminSidenav />
-      </div>
-      {/* Main Content */}
-      <div className="flex-1 px-2 mt-18">
+      <div className="px-2 mt-18 md:ml-0">
         <h2 className="text-3xl font-bold text-gray-800 mb-4">
           Add New Admin
         </h2>
@@ -203,7 +198,7 @@ const AddAdmin = () => {
         </form>
 
       </div>
-    </div>
+    </AdminLayout>
   );
 };
 

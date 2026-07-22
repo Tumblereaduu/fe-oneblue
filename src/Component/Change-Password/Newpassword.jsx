@@ -2,7 +2,7 @@ import { useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import axios from "axios";
+import axios from "../../services/api";
 import { BACKEND_API_URL } from "../../api/config";
 import DoinDashboardSidebar from "../DoinDashboardSidebar";
 import NavbarForAccount from "../NavbarForAccount";
@@ -20,7 +20,7 @@ export default function NewPassword() {
   const { isDark } = useTheme();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [showNewPassword, setShowNewPassword] = useState();
+  const [showNewPassword, setShowNewPassword] = useState(false);
   const [oldPassword, setOldPassword] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -98,6 +98,7 @@ export default function NewPassword() {
       const response = await axios.post(
         `${BACKEND_API_URL}/auth/change-password`,
         {
+          user_id: user?.user_id,
           oldPassword,
           newPassword: password,
           confirmPassword,
@@ -112,7 +113,13 @@ export default function NewPassword() {
       toast.success(response.data.message || "Password changed ");
       setTimeout(() => navigate("/"), 2000);
     } catch (err) {
-      setError(err.response?.data?.message || "Something went wrong");
+      const msg =
+        err.response?.data?.message ||
+        err.response?.data?.error ||
+        err.response?.data?.msg ||
+        err.message ||
+        "Something went wrong";
+      setError(msg);
     }
   };
 
@@ -133,7 +140,7 @@ export default function NewPassword() {
           </h2>
 
           <div className="flex flex-col md:flex-row items-center gap-10 w-full max-w-5xl mt-10">
-            <div className="w-full mt-20 justify-center items-center-safe mx-10 lg:mx-32 xl:mx-48 2xl:mx-44">
+            <div className="w-full justify-center items-center-safe mx-10 lg:mx-32 xl:mx-48 2xl:mx-44">
               <h3 className={`text-lg md:text-xl font-semibold mb-4 text-center md:text-center transition-colors duration-300 ${isDark ? dk.subHeading : "text-gray-800"}`}>
                 Set New Password 
               </h3>
@@ -219,7 +226,7 @@ export default function NewPassword() {
 
               <button
                 onClick={handleConfirm}
-                className="w-full bg-[#F7931A] text-white px-6 py-4 mt-10 rounded-md font-medium hover:bg-[#E8860F] transition-colors duration-200"
+                className="w-full bg-blue-500 text-white px-6 py-4 mt-10 rounded-md font-medium hover:bg-blue-400 transition-colors duration-200"
               >
                 Confirm
               </button>

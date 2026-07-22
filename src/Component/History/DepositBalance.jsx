@@ -34,7 +34,7 @@ const DepositBalance = () => {
 
   return (
     <div>
-      <div className="bg-[#F7931A0F] px-6 py-4">
+      <div className="bg-[#1a81f70f] px-6 py-4">
         <div className="-mx-3 flex items-center justify-between md:mx-10">
 
           {/* Left: Balance */}

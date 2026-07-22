@@ -146,8 +146,8 @@ const IBNavbar = () => {
 
   return (
     <div>
-      <nav className={`fixed top-0 left-0 w-full shadow flex items-center justify-between px-4 py-3.5 border-b-4 md:px-6 z-50 transition-colors duration-300 ${
-        isDark ? `${dk.bg} ${dk.border}` : "bg-white border-orange-300"
+      <nav className={`fixed top-0 left-0 w-full shadow flex items-center justify-between px-4 py-3.5 border-b-3 md:px-6 z-50 transition-colors duration-300 ${
+        isDark ? `${dk.bg} ${dk.border}` : "bg-white border-gray-300"
       }`}>
         <div className="flex items-center space-x-2" onClick={() => navigate("/dashboard")}>
           <img
@@ -176,13 +176,13 @@ const IBNavbar = () => {
           <div className={`flex space-x-6 font-medium transition-colors duration-300 ${isDark ? dk.text : "text-gray-700"}`}>
             <div className="flex gap-2 items-center">
               <img src={myaccounticon} alt="" className={`w-5 h-5 ${isDark ? "brightness-0 invert" : ""}`} />
-              <Link to="/dashboard" className={`transition-colors duration-200 ${isDark ? "hover:text-[#F7931A]" : "hover:text-orange-600"}`}>
+              <Link to="/dashboard" className={`transition-colors duration-200 ${isDark ? "hover:text-blue-500" : "hover:text-blue-600"}`}>
                 My Account
               </Link>
             </div>
             <div className="flex gap-2 items-center">
               <img src={tradingicon} alt="" className={`w-5 h-5 ${isDark ? "brightness-0 invert" : ""}`} />
-              <Link to="/trading" className={`transition-colors duration-200 ${isDark ? "hover:text-[#F7931A]" : "hover:text-orange-600"}`}>
+              <Link to="/trading" className={`transition-colors duration-200 ${isDark ? "hover:text-blue-500" : "hover:text-blue-600"}`}>
                 Trading
               </Link>
             </div>

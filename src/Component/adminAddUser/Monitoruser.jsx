@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import AdminSidenav from "../Admin/AdminSidenav";
+import AdminLayout from "../Admin/AdminLayout";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { BACKEND_API_URL } from "../../api/config";
@@ -66,23 +66,23 @@ const MonitorUsers = () => {
 
     if (loading) {
         return (
-            <p className="text-center mt-10 text-gray-400">
-                Loading monitor users...
-            </p>
+            <AdminLayout>
+                <p className="text-center mt-10 text-gray-400">
+                    Loading monitor users...
+                </p>
+            </AdminLayout>
         );
     }
 
     return (
-        <div className="min-h-screen flex bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
-            <AdminSidenav />
-
-            <div className="flex-1 ml-50 px-5 py-10">
+        <AdminLayout>
+            <div className="flex-1 px-2 sm:px-4 md:px-5 py-10 ml-0">
                 <h3 className="text-3xl font-bold text-center mb-6 mt-10">
                     Monitor Users
                 </h3>
 
                 {/* Controls */}
-                <div className="flex justify-between mb-4">
+                <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 items-center justify-between mb-4">
                     <select
                         value={itemsPerPage}
                         onChange={(e) => {
@@ -94,7 +94,7 @@ const MonitorUsers = () => {
 
                             setCurrentPage(1);
                         }}
-                        className="px-3 py-2 bg-gray-800 border rounded"
+                        className="px-3 py-2 bg-gray-800 border rounded text-sm w-full sm:w-auto"
                     >
                         <option value={10}>10</option>
                         <option value={20}>20</option>
@@ -109,12 +109,12 @@ const MonitorUsers = () => {
                         onChange={(e) =>
                             setSearchTerm(e.target.value)
                         }
-                        className="px-4 py-2 border border-white/20 rounded-md bg-white/10 text-white placeholder-white/50 focus:ring-2 focus:ring-cyan-400 outline-none w-64"
+                        className="px-4 py-2 border border-white/20 rounded-md bg-white/10 text-white placeholder-white/50 focus:ring-2 focus:ring-cyan-400 outline-none w-full sm:w-64 text-sm"
                     />
                 </div>
 
                 {/* Table */}
-                <div className="overflow-x-auto bg-white/10 rounded-xl p-4">
+                <div className="overflow-x-auto max-w-full bg-white/10 rounded-xl p-2 sm:p-4">
                     <table className="min-w-full text-center text-sm border border-white/20">
                         <thead className="bg-white/10">
                             <tr>
@@ -238,7 +238,7 @@ const MonitorUsers = () => {
                         </div>
                     )}
             </div>
-        </div>
+        </AdminLayout>
     );
 };
 

@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect } from 'react';
-import AdminSidenav from '../Admin/AdminSidenav';
 import { toast, ToastContainer } from 'react-toastify';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
@@ -7,6 +6,7 @@ import { confirmAlert } from "react-confirm-alert";
 import "react-confirm-alert/src/react-confirm-alert.css";
 import { BACKEND_API_URL } from '../../api/config';
 import { adminRoutes } from '../../App';
+import AdminLayout from "../Admin/AdminLayout";
 
 const AddBank = () => {
   const [bankList, setBankList] = useState([]);
@@ -75,53 +75,47 @@ const AddBank = () => {
 };
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-hidden">
+    <AdminLayout>
       <ToastContainer position="top-right" autoClose={3000} />
-
-      <aside className="hidden md:block fixed top-0 left-0 h-full w-60 bg-gray-900 text-white z-10">
-        <AdminSidenav />
-      </aside>
-
-      <main className="relative z-20 flex-1 md:ml-60 p-6 mt-24">
-        <div className="max-w-6xl mx-auto bg-white/10 backdrop-blur-xl rounded-3xl shadow-2xl p-8 border border-white/20">
-          <h2 className="text-2xl font-bold mb-6 text-white/90 border-b border-white/20 pb-2 flex justify-between">
+        <div className="max-w-6xl mx-auto bg-white/10 backdrop-blur-xl rounded-3xl shadow-2xl p-6 md:p-8 border border-white/20">
+          <h2 className="text-xl md:text-2xl font-bold mb-6 text-white/90 border-b border-white/20 pb-2 flex justify-between flex-wrap gap-2">
             Bank Accounts
             <h2
-              className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 px-3 py-1 rounded-xl cursor-pointer text-white"
+              className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 px-3 py-1 rounded-xl cursor-pointer text-white text-sm md:text-base"
               onClick={() => navigate(`${adminRoutes}banktransfer`)}
             >
               Add Bank
             </h2>
           </h2>
 
-          <div className="overflow-x-auto">
-            <table className="w-full border border-white/20 rounded-xl text-white">
+          <div className="overflow-x-auto max-w-full">
+            <table className="w-full border border-white/20 rounded-xl text-white text-sm">
               <thead className="bg-white/10">
                 <tr className="text-center text-white/70">
-                  <th className="py-3 px-4 border-b border-white/20">ID</th>
-                  <th className="py-3 px-4 border-b border-white/20">Country</th>
-                  <th className="py-3 px-4 border-b border-white/20">Account Number</th>
-                  <th className="py-3 px-4 border-b border-white/20">IFSC Code</th>
-                  <th className="py-3 px-4 border-b border-white/20">Account Name</th>
-                  <th className="py-3 px-4 border-b border-white/20">Bank Name</th>
-                  <th className="py-3 px-4 border-b border-white/20 text-center">Status</th>
-                  <th className="py-3 px-4 border-b border-white/20 text-center">Action</th>
+                  <th className="py-2 md:py-3 px-2 md:px-4 border-b border-white/20">ID</th>
+                  <th className="py-2 md:py-3 px-2 md:px-4 border-b border-white/20">Country</th>
+                  <th className="py-2 md:py-3 px-2 md:px-4 border-b border-white/20">Account Number</th>
+                  <th className="py-2 md:py-3 px-2 md:px-4 border-b border-white/20">IFSC Code</th>
+                  <th className="py-2 md:py-3 px-2 md:px-4 border-b border-white/20">Account Name</th>
+                  <th className="py-2 md:py-3 px-2 md:px-4 border-b border-white/20">Bank Name</th>
+                  <th className="py-2 md:py-3 px-2 md:px-4 border-b border-white/20 text-center">Status</th>
+                  <th className="py-2 md:py-3 px-2 md:px-4 border-b border-white/20 text-center">Action</th>
                 </tr>
               </thead>
 
               <tbody>
                 {bankList.length > 0 ? (
                   bankList.map((bank, index) => (
-                    <tr key={bank.id} className="text-center hover:bg-white/5 transition">
-                      <td className="py-3 px-4 border-b border-white/10">{index + 1}</td>
-                      <td className="py-3 px-4 border-b border-white/10">{bank.country}</td>
-                      <td className="py-3 px-4 border-b border-white/10">{bank.bank_account_number}</td>
-                      <td className="py-3 px-4 border-b border-white/10">{bank.bank_ifsc_code}</td>
-                      <td className="py-3 px-4 border-b border-white/10">{bank.bank_account_name}</td>
-                      <td className="py-3 px-4 border-b border-white/10">{bank.bank_name}</td>
-                      <td className="py-3 px-4 border-b text-center border-white/10">
+                    <tr key={bank.id} className="text-center hover:bg-white/5 transition text-xs md:text-sm">
+                      <td className="py-2 md:py-3 px-2 md:px-4 border-b border-white/10">{index + 1}</td>
+                      <td className="py-2 md:py-3 px-2 md:px-4 border-b border-white/10">{bank.country}</td>
+                      <td className="py-2 md:py-3 px-2 md:px-4 border-b border-white/10">{bank.bank_account_number}</td>
+                      <td className="py-2 md:py-3 px-2 md:px-4 border-b border-white/10">{bank.bank_ifsc_code}</td>
+                      <td className="py-2 md:py-3 px-2 md:px-4 border-b border-white/10">{bank.bank_account_name}</td>
+                      <td className="py-2 md:py-3 px-2 md:px-4 border-b border-white/10">{bank.bank_name}</td>
+                      <td className="py-2 md:py-3 px-2 md:px-4 border-b text-center border-white/10">
                         <button
-                          className={`px-3 py-1 text-sm rounded-xl transition ${
+                          className={`px-2 md:px-3 py-1 text-xs rounded-xl transition ${
                             bank.is_used === "active"
                               ? "bg-green-500/80 hover:bg-green-600"
                               : "bg-red-500/80 hover:bg-red-600"
@@ -131,9 +125,9 @@ const AddBank = () => {
                           {bank.is_used || "inactive"}
                         </button>
                       </td>
-                      <td className="py-3 px-4 border-b border-white/10">
+                      <td className="py-2 md:py-3 px-2 md:px-4 border-b border-white/10">
                         <button
-                          className="px-3 py-1 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                          className="px-2 md:px-3 py-1 text-xs bg-blue-600 text-white rounded-lg hover:bg-blue-700"
                           onClick={() => navigate(`${adminRoutes}banktransfer/${bank.id}`)}
                         >
                           View
@@ -152,12 +146,8 @@ const AddBank = () => {
             </table>
           </div>
         </div>
-      </main>
-      {/* Glow Orbs */}
-      {/* <div className="absolute top-20 right-40 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-20 left-40 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl"></div> */}
-    </div>
-  );
-};
+      </AdminLayout>
+    );
+  };
 
-export default AddBank;
+  export default AddBank;

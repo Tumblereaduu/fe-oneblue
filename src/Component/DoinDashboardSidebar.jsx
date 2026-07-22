@@ -181,8 +181,8 @@ export default function DoinDashboardSidebar() {
 
   return (
     <>
-      <div className={`hidden mt-18 md:flex md:w-60 lg:w-64 xl:w-64 h-screen pb-13 border-r flex-col fixed left-0 -top-1 overflow-y-auto transition-colors duration-300 ${
-        isDark ? `${dk.bg} ${dk.border}` : "bg-white border-orange-300"
+      <div className={`hidden mt-17 md:flex md:w-60 lg:w-64 xl:w-64 h-screen pb-13 border-r flex-col fixed left-0 -top-1 overflow-y-auto transition-colors duration-300 ${
+        isDark ? `${dk.bg} ${dk.border}` : "bg-white border-gray-300"
       }`}>
         <div>
           <nav className="px-3 mt-4 space-y-3">
@@ -246,8 +246,8 @@ function SidebarItem({ to, icon, label, isDark, dk }) {
       className={({ isActive }) =>
         `flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium transition-colors duration-300 ${
           isActive
-            ? isDark ? dk.activeBg : "bg-orange-50 border border-orange-300 text-black"
-            : isDark ? `${dk.inactiveText} ${dk.hover}` : "text-gray-700 hover:bg-gray-50"
+            ? isDark ? dk.activeBg : "bg-gray-100 text-black"
+            : isDark ? `${dk.inactiveText} ${dk.hover}` : "text-gray-700 hover:bg-gray-100 hover:"
         }`
       }
     >

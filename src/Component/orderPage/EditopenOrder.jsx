@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import AdminSidenav from "../Admin/AdminSidenav";
+import AdminLayout from "../Admin/AdminLayout";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import "react-toastify/dist/ReactToastify.css"
@@ -124,15 +124,10 @@ console.log("PnL:", pnl);
   if (loading) return <div className="text-white text-center mt-20">Loading...</div>;
 
   return (
-    <div className="flex ml-60 min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-hidden">
-      <AdminSidenav />
+    <AdminLayout>
       <ToastContainer position="top-right" autoClose={3000} hideProgressBar={false} pauseOnFocusLoss draggable transition={Slide} />
 
-      {/* Background gradient orbs */}
-      {/* <div className="absolute top-20 right-40 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-20 left-40 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl"></div> */}
-
-      <div className="flex-1 p-10 relative z-10">
+      <div className="flex-1 px-2 sm:px-4 md:px-6 lg:px-8 py-4 md:py-6 relative z-10">
         <h2 className="text-3xl font-bold text-center mb-8 mt-20 text-white/90">
           Update Order - {order.trade_id}
         </h2>
@@ -246,7 +241,7 @@ console.log("PnL:", pnl);
           </form>
         </div>
       </div>
-    </div>
+    </AdminLayout>
   );
 };
 

@@ -4,9 +4,9 @@ import { BACKEND_API_URL } from '../../api/config';
 import { useNavigate, useParams } from 'react-router-dom';
 import "react-toastify/dist/ReactToastify.css"
 import { ToastContainer, Slide, toast } from "react-toastify";
-import AdminSidenav from '../Admin/AdminSidenav';
-import AdminNavbar from '../Admin/AdminNavebar';
+import AdminLayout from '../Admin/AdminLayout';
 import { ChevronUp, ChevronDown } from "lucide-react";
+import { adminRoutes } from "../../App";
 
 
 const AdminLP = () => {
@@ -19,8 +19,72 @@ const AdminLP = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [showScrollBtn, setShowScrollBtn] = useState(false);
   const [scrollDirection, setScrollDirection] = useState("down");
+  const [sortOption, setSortOption] = useState("");
 
   const navigate = useNavigate();
+
+    const sortedLP = React.useMemo(() => {
+    const data = [...filteredLP];
+
+    const getNumber = (value) => {
+      const num = Number(value);
+      return isNaN(num) ? 0 : num;
+    };
+
+    const getDate = (value) => {
+      const date = new Date(value);
+      return isNaN(date.getTime()) ? 0 : date.getTime();
+    };
+
+    switch (sortOption) {
+      case "pnl_high_low":
+        return data.sort((a, b) => getNumber(b.total_pnl) - getNumber(a.total_pnl));
+
+      case "pnl_low_high":
+        return data.sort((a, b) => getNumber(a.total_pnl) - getNumber(b.total_pnl));
+
+      case "deposit_high_low":
+        return data.sort((a, b) => getNumber(b.total_deposit) - getNumber(a.total_deposit));
+
+      case "deposit_low_high":
+        return data.sort((a, b) => getNumber(a.total_deposit) - getNumber(b.total_deposit));
+
+      case "withdrawal_high_low":
+        return data.sort((a, b) => getNumber(b.total_withdrawal) - getNumber(a.total_withdrawal));
+
+      case "withdrawal_low_high":
+        return data.sort((a, b) => getNumber(a.total_withdrawal) - getNumber(b.total_withdrawal));
+
+      case "final_high_low":
+        return data.sort((a, b) => getNumber(b.totalFinalBalance) - getNumber(a.totalFinalBalance));
+
+      case "final_low_high":
+        return data.sort((a, b) => getNumber(a.totalFinalBalance) - getNumber(b.totalFinalBalance));
+
+      case "wallet_high_low":
+        return data.sort((a, b) => getNumber(b.wallet) - getNumber(a.wallet));
+
+      case "wallet_low_high":
+        return data.sort((a, b) => getNumber(a.wallet) - getNumber(b.wallet));
+
+      case "date_new_old":
+        return data.sort(
+          (a, b) =>
+            getDate(b.created_at || b.account_created_at || b.date) -
+            getDate(a.created_at || a.account_created_at || a.date)
+        );
+
+      case "date_old_new":
+        return data.sort(
+          (a, b) =>
+            getDate(a.created_at || a.account_created_at || a.date) -
+            getDate(b.created_at || b.account_created_at || b.date)
+        );
+
+      default:
+        return data;
+    }
+  }, [filteredLP, sortOption]);
 
   useEffect(() => {
     const fetchLP = async () => {
@@ -199,61 +263,77 @@ const AdminLP = () => {
   const totalPages =
     itemsPerPage === "all"
       ? 1
-      : Math.ceil(filteredLP.length / itemsPerPage);
+      : Math.ceil(sortedLP.length / itemsPerPage);
   const startIndex =
     itemsPerPage === "all" ? 0 : (currentPage - 1) * itemsPerPage;
   const endIndex =
     itemsPerPage === "all"
-      ? filteredLP.length
+      ? sortedLP.length
       : startIndex + itemsPerPage;
   const paginatedDeposits =
     itemsPerPage === "all"
-      ? filteredLP
-      : filteredLP.slice(startIndex, endIndex);
+      ? sortedLP
+      : sortedLP.slice(startIndex, endIndex);
 
   if (loading)
-    return <p className="text-center mt-10 text-gray-600">Loading LP Status...</p>;
+    return <AdminLayout><p className="text-center mt-10 text-gray-600">Loading LP Status...</p></AdminLayout>;
   if (error)
-    return <p className="text-center mt-10 text-red-600">{error}</p>;
+    return <AdminLayout><p className="text-center mt-10 text-red-600">{error}</p></AdminLayout>;
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
+    <AdminLayout>
       <ToastContainer position="top-right" autoClose={2000} transition={Slide} />
 
-      {/* Sidebar */}
-      <aside className="fixed top-0 left-0 h-full w-50 bg-white shadow-lg border-r border-gray-200 hidden md:block">
-        <AdminSidenav />
-      </aside>
-
-      {/* Main Content */}
-      <div className="flex-1 md:ml-50 flex flex-col min-h-screen">
-        {/* Navbar */}
-        <header className="sticky top-0 z-10 bg-white shadow-md border-b border-gray-200">
-          <AdminNavbar />
-        </header>
-
         {/* Page Content */}
-        <main className="flex-1 p-5 bg-transparent mt-15">
-          <h1 className="text-3xl md:text-4xl font-extrabold text-white/90 mb-5 text-center">
+        <main className="flex-1 p-2 sm:p-3 md:p-5 bg-transparent">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white/90 mb-3 sm:mb-5 text-center">
             LP PNL  
           </h1>
 
           {/* Search + Controls */}
-          <div className="flex flex-wrap justify-between items-center mb-3 bg-white/10 backdrop-blur-xl p-3 rounded-2xl shadow-xl border border-white/20">
-            <div className="flex items-center gap-3">
+          <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 items-start sm:items-center justify-between mb-3 bg-white/10 backdrop-blur-xl p-2 sm:p-3 rounded-2xl shadow-xl border border-white/20">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3 w-full sm:w-auto">
               <select
                 value={itemsPerPage}
-                onChange={(e) =>
+                onChange={(e) => {
                   setItemsPerPage(
                     e.target.value === "all" ? "all" : Number(e.target.value)
-                  )
-                }
-                className="bg-white/10 border border-white/20 rounded-md px-3 py-1 text-sm text-white focus:ring-2 focus:ring-cyan-400"
+                  );
+                  setCurrentPage(1);
+                }}
+                className="bg-white/10 border border-white/20 rounded-md px-2 sm:px-3 py-1 text-xs sm:text-sm text-white focus:ring-2 focus:ring-cyan-400"
               >
                 <option className="text-black" value={10}>10</option>
-                <option className="text-black"value={20}>20</option>
-                <option className="text-black"value={50}>50</option>
-                <option className="text-black"value="all">All</option>
+                <option className="text-black" value={20}>20</option>
+                <option className="text-black" value={50}>50</option>
+                <option className="text-black" value="all">All</option>
+              </select>
+
+              <select
+                value={sortOption}
+                onChange={(e) => {
+                  setSortOption(e.target.value);
+                  setCurrentPage(1);
+                }}
+                className="bg-white/10 border border-white/20 rounded-md px-2 sm:px-3 py-1 text-xs sm:text-sm text-white focus:ring-2 focus:ring-cyan-400"
+              >
+                <option className="text-black" value="">Sort By</option>
+
+                <option className="text-black" value="pnl_high_low">Total PNL: High to Low</option>
+                <option className="text-black" value="pnl_low_high">Total PNL: Low to High</option>
+
+                <option className="text-black" value="deposit_high_low">Deposit: High to Low</option>
+                <option className="text-black" value="deposit_low_high">Deposit: Low to High</option>
+
+                <option className="text-black" value="withdrawal_high_low">Withdrawal: High to Low</option>
+                <option className="text-black" value="withdrawal_low_high">Withdrawal: Low to High</option>
+
+                <option className="text-black" value="final_high_low">Final Balance: High to Low</option>
+                <option className="text-black" value="final_low_high">Final Balance: Low to High</option>
+
+                <option className="text-black" value="wallet_high_low">Wallet Balance: High to Low</option>
+                <option className="text-black" value="wallet_low_high">Wallet Balance: Low to High</option>
+
               </select>
             </div>
 
@@ -262,39 +342,39 @@ const AdminLP = () => {
               placeholder=" Search LP Status..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="px-4 py-2 bg-white/10 border border-white/20 rounded-md focus:ring-2 focus:ring-cyan-400 outline-none w-64 text-sm text-white placeholder-white/40"
+              className="px-3 sm:px-4 py-1 sm:py-2 bg-white/10 border border-white/20 rounded-md focus:ring-2 focus:ring-cyan-400 outline-none w-full sm:w-64 text-xs sm:text-sm text-white placeholder-white/40"
             />
           </div>
 
           {/* Total Summary Cards */}
-          <div className="mt-3 mb-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-4 text-center">
-            <div className='bg-white/10 backdrop-blur-xl p-4 rounded-xl border border-white/20 shadow-lg'>
-              <h3 className='text-gray-300 text-xs sm:text-sm mb-1'>Total LP Users</h3>
-              <p className='text-lg sm:text-xl font-bold text-cyan-400'>{filteredLP.length}</p>
+          <div className="mt-2 sm:mt-3 mb-3 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 gap-2 sm:gap-3 text-center">
+            <div className='bg-white/10 backdrop-blur-xl p-2 sm:p-3 md:p-4 rounded-xl border border-white/20 shadow-lg'>
+              <h3 className='text-gray-300 text-xs mb-1'>Total LP Users</h3>
+              <p className='text-sm sm:text-lg font-bold text-cyan-400'>{filteredLP.length}</p>
             </div>
-            <div className='bg-white/10 backdrop-blur-xl p-4 rounded-xl border border-white/20 shadow-lg'>
-              <h3 className='text-gray-300 text-xs sm:text-sm mb-1'>Total Deposit</h3>
-              <p className='text-lg sm:text-xl font-bold text-blue-400'>$ {totals.deposit.toFixed(2)}</p>
+            <div className='bg-white/10 backdrop-blur-xl p-2 sm:p-3 md:p-4 rounded-xl border border-white/20 shadow-lg'>
+              <h3 className='text-gray-300 text-xs mb-1'>Total Deposit</h3>
+              <p className='text-sm sm:text-lg font-bold text-blue-400'>$ {totals.deposit.toFixed(2)}</p>
             </div>
-            <div className='bg-white/10 backdrop-blur-xl p-4 rounded-xl border border-white/20 shadow-lg'>
-              <h3 className='text-gray-300 text-xs sm:text-sm mb-1'>Total Withdrawal</h3>
-              <p className='text-lg sm:text-xl font-bold text-orange-400'>$ {totals.withdraw.toFixed(2)}</p>
+            <div className='bg-white/10 backdrop-blur-xl p-2 sm:p-3 md:p-4 rounded-xl border border-white/20 shadow-lg'>
+              <h3 className='text-gray-300 text-xs mb-1'>Total Withdrawal</h3>
+              <p className='text-sm sm:text-lg font-bold text-orange-400'>$ {totals.withdraw.toFixed(2)}</p>
             </div>
-            <div className='bg-white/10 backdrop-blur-xl p-4 rounded-xl border border-white/20 shadow-lg'>
-              <h3 className='text-gray-300 text-xs sm:text-sm mb-1'>Total Profit PNL</h3>
-              <p className='text-lg sm:text-xl font-bold text-emerald-400'>$ {totals.profitPnl.toFixed(2)}</p>
+            <div className='bg-white/10 backdrop-blur-xl p-2 sm:p-3 md:p-4 rounded-xl border border-white/20 shadow-lg'>
+              <h3 className='text-gray-300 text-xs mb-1'>Total Profit PNL</h3>
+              <p className='text-sm sm:text-lg font-bold text-emerald-400'>$ {totals.profitPnl.toFixed(2)}</p>
             </div>
-            <div className='bg-white/10 backdrop-blur-xl p-4 rounded-xl border border-white/20 shadow-lg'>
-              <h3 className='text-gray-300 text-xs sm:text-sm mb-1'>Total Loss PNL</h3>
-              <p className='text-lg sm:text-xl font-bold text-rose-400'>$ {totals.lossPnl.toFixed(2)}</p>
+            <div className='bg-white/10 backdrop-blur-xl p-2 sm:p-3 md:p-4 rounded-xl border border-white/20 shadow-lg'>
+              <h3 className='text-gray-300 text-xs mb-1'>Total Loss PNL</h3>
+              <p className='text-sm sm:text-lg font-bold text-rose-400'>$ {totals.lossPnl.toFixed(2)}</p>
             </div>
-                 <div className='bg-white/10 backdrop-blur-xl p-4 rounded-xl border border-white/20 shadow-lg'>
-              <h3 className='text-gray-300 text-xs sm:text-sm mb-1'>Total PNL</h3>
-              <p className={`text-lg sm:text-xl font-bold ${totals.pnl >= 0 ? "text-green-400" : "text-red-400"}`}>$ {totals.pnl.toFixed(2)}</p>
+                 <div className='bg-white/10 backdrop-blur-xl p-2 sm:p-3 md:p-4 rounded-xl border border-white/20 shadow-lg'>
+              <h3 className='text-gray-300 text-xs mb-1'>Total PNL</h3>
+              <p className={`text-sm sm:text-lg font-bold ${totals.pnl >= 0 ? "text-green-400" : "text-red-400"}`}>$ {totals.pnl.toFixed(2)}</p>
             </div>
-            <div className='bg-white/10 backdrop-blur-xl p-4 rounded-xl border border-white/20 shadow-lg'>
-              <h3 className='text-gray-300 text-xs sm:text-sm mb-1'>Total Final Balance</h3>
-              <p className='text-lg sm:text-xl font-bold text-purple-400'>$ {totals.finalBalance.toFixed(2)}</p>
+            <div className='bg-white/10 backdrop-blur-xl p-2 sm:p-3 md:p-4 rounded-xl border border-white/20 shadow-lg'>
+              <h3 className='text-gray-300 text-xs mb-1'>Total Final Balance</h3>
+              <p className='text-sm sm:text-lg font-bold text-purple-400'>$ {totals.finalBalance.toFixed(2)}</p>
             </div>
             {/* <div className='bg-white/10 backdrop-blur-xl p-4 rounded-xl border border-white/20 shadow-lg'>
               <h3 className='text-gray-300 text-xs sm:text-sm mb-1'>Total Wallet Balance</h3>
@@ -303,20 +383,20 @@ const AdminLP = () => {
           </div>
 
           {/* Table */}
-          <div className="overflow-x-auto bg-white/10 backdrop-blur-xl shadow-2xl rounded-3xl p-4 border border-white/20">
-            <table className="w-full border-collapse text-sm text-center text-white/90">
+          <div className="overflow-x-auto max-w-full bg-white/10 backdrop-blur-xl shadow-2xl rounded-3xl p-2 sm:p-3 md:p-4 border border-white/20">
+            <table className="w-full border-collapse text-xs sm:text-sm text-center text-white/90">
               <thead className="bg-white/10">
                 <tr>
-                  <th className="px-4 py-3 border-b border-white/10">S.NO</th>
-                  <th className="px-4 py-3 border-b border-white/10">User ID</th>
-                  <th className="px-4 py-3 border-b border-white/10">Username</th>
-                  <th className="px-4 py-3 border-b border-white/10">Email</th>
-                  <th className="px-4 py-3 border-b border-white/10">Deposit</th>
-                  <th className="px-4 py-3 border-b border-white/10">Withdrawal</th>
-                  <th className="px-4 py-3 border-b border-white/10">Total PNL</th>
-                  <th className="px-4 py-3 border-b border-white/10">Final Balance</th>
-                  <th className="px-4 py-3 border-b border-white/10">Wallet Balance</th>
-                  <th className="px-4 py-3 border-b border-white/10">Status</th>
+                  <th className="px-2 sm:px-3 md:px-4 py-2 border-b border-white/10 text-xs">S.NO</th>
+                  <th className="px-2 sm:px-3 md:px-4 py-2 border-b border-white/10 text-xs">User ID</th>
+                  <th className="px-2 sm:px-3 md:px-4 py-2 border-b border-white/10 text-xs">Username</th>
+                  <th className="px-2 sm:px-3 md:px-4 py-2 border-b border-white/10 text-xs">Email</th>
+                  <th className="px-2 sm:px-3 md:px-4 py-2 border-b border-white/10 text-xs">Deposit</th>
+                  <th className="px-2 sm:px-3 md:px-4 py-2 border-b border-white/10 text-xs">Withdrawal</th>
+                  <th className="px-2 sm:px-3 md:px-4 py-2 border-b border-white/10 text-xs">Total PNL</th>
+                  <th className="px-2 sm:px-3 md:px-4 py-2 border-b border-white/10 text-xs">Final Balance</th>
+                  <th className="px-2 sm:px-3 md:px-4 py-2 border-b border-white/10 text-xs">Wallet Balance</th>
+                  <th className="px-2 sm:px-3 md:px-4 py-2 border-b border-white/10 text-xs">Status</th>
                 </tr>
               </thead>
               <tbody>
@@ -324,18 +404,20 @@ const AdminLP = () => {
                   paginatedDeposits.map((lp,index) => (
                     <tr
                       key={lp.user_id}
-                      className="hover:bg-white/10 even:bg-white/5 transition"
+                      className="hover:bg-white/10 even:bg-white/5 transition text-xs"
                     >
-                     <td className='px-4 py-3 border-b border-white/10'>{index + 1}</td>
-                     <td className='px-4 py-3 border-b border-white/10'>{lp.user_id}</td>
-                     <td className='px-4 py-3 border-b border-white/10'>{lp.username}</td>
-                     <td className='px-4 py-3 border-b border-white/10'>{lp.email}</td>
-                     <td className='px-4 py-3 border-b border-white/10'>{lp.total_deposit}</td>
-                     <td className={`px-4 py-3 border-b border-white/10`}>{lp.total_withdrawal}</td>
-                     <td className={`px-4 py-3 border-b border-white/10 ${lp.total_pnl >=0 ? "text-green-500" : "text-red-500" }`}>{lp.total_pnl}</td>
-                     <td className='px-4 py-3 border-b border-white/10'>{lp.totalFinalBalance}</td>
-                     <td className='px-4 py-3 border-b border-white/10'>{Number(lp.wallet ?? 0).toFixed(2)}</td>
-                     <td className={`px-4 py-3 border-b border-white/10 ${lp.user_status === "active" ? "text-green-500" : "text-red-600"}`}>{lp.user_status}</td>
+                     <td className='px-2 sm:px-3 md:px-4 py-2 border-b border-white/10'>{index + 1}</td>
+                     <td className="px-2 sm:px-3 md:px-4 py-2 border-b border-white/10 text-blue-400 cursor-pointer" onClick={() => navigate(`${adminRoutes}userdetails/${lp.user_id}`)}>
+                        {lp.user_id}
+                      </td>
+                     <td className='px-2 sm:px-3 md:px-4 py-2 border-b border-white/10'>{lp.username}</td>
+                     <td className='px-2 sm:px-3 md:px-4 py-2 border-b border-white/10 truncate'>{lp.email}</td>
+                     <td className='px-2 sm:px-3 md:px-4 py-2 border-b border-white/10'>{lp.total_deposit}</td>
+                     <td className={`px-2 sm:px-3 md:px-4 py-2 border-b border-white/10`}>{lp.total_withdrawal}</td>
+                     <td className={`px-2 sm:px-3 md:px-4 py-2 border-b border-white/10 ${lp.total_pnl >=0 ? "text-green-500" : "text-red-500" }`}>{lp.total_pnl}</td>
+                     <td className='px-2 sm:px-3 md:px-4 py-2 border-b border-white/10'>{lp.totalFinalBalance}</td>
+                     <td className='px-2 sm:px-3 md:px-4 py-2 border-b border-white/10'>{Number(lp.wallet ?? 0).toFixed(2)}</td>
+                     <td className={`px-2 sm:px-3 md:px-4 py-2 border-b border-white/10 ${lp.user_status === "active" ? "text-green-500" : "text-red-600"}`}>{lp.user_status}</td>
                     </tr>
                   ))
                 ) : (
@@ -482,8 +564,7 @@ const AdminLP = () => {
           </div> */}
 
         </main>
-      </div>
-    </div>
+    </AdminLayout>
   );
 };
 

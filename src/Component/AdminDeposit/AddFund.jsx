@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
-import AdminSidenav from "../Admin/AdminSidenav";
+import AdminLayout from "../Admin/AdminLayout";
 import { Slide, toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import AdminNavbar from "../Admin/AdminNavebar";
 import { BACKEND_API_URL } from "../../api/config";
+import { useNavigate } from "react-router-dom";
+import { adminRoutes } from "../../App";
 
 const AddFund = () => {
   const [userId, setUserId] = useState("");
@@ -15,6 +16,7 @@ const AddFund = () => {
   const [itemsPerPage, setItemsPerPage] = useState(10);
   const [currentPage, setCurrentPage] = useState(1);
   const [confirmAddFund,setConfirmAddFund] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchHistoryFund();
@@ -102,28 +104,12 @@ const AddFund = () => {
       : filteredHistory.slice(startIndex, endIndex);
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-hidden">
+    <AdminLayout>
       <ToastContainer position="top-right" autoClose={2000} transition={Slide} />
-
-      {/* Background gradient orbs */}
-      {/* <div className="absolute top-20 right-40 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-20 left-40 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl"></div> */}
-
-      {/* Sidebar */}
-      <aside className="fixed top-0 left-0 h-full bg-white shadow-lg border-r border-gray-200 hidden md:block ">
-        <AdminSidenav />
-      </aside>
-
-      {/* Main Content Area */}
-      <div className="flex-1 md:ml-50 flex flex-col min-h-screen">
-        {/* Navbar */}
-        <header className="sticky top-0 z-10 bg-white shadow-md border-b border-gray-200">
-          <AdminNavbar />
-        </header>
 
         {/* Page Content */}
         <main className="flex-1 p-5">
-          <h1 className="text-3xl md:text-4xl font-extrabold mt-12 text-white/90 mb-7 text-center">
+          <h1 className="text-3xl md:text-4xl font-extrabold text-white/90 mb-7 text-center">
              Admin Fund Management
           </h1>
 
@@ -195,7 +181,7 @@ const AddFund = () => {
             </div>
 
             {/* Table */}
-            <div className="overflow-x-auto rounded-xl border border-white/20">
+            <div className="overflow-x-auto max-w-full rounded-xl border border-white/20">
               <table className="w-full border-collapse text-center text-xs text-white">
                 <thead className="bg-white/10 sticky top-0">
                   <tr>
@@ -320,7 +306,6 @@ const AddFund = () => {
             )}
           </div>
         </main>
-      </div>
 
           {confirmAddFund && (
       <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex justify-center items-center z-50">
@@ -329,8 +314,8 @@ const AddFund = () => {
             Confirm Add Fund
           </h2>
 
-          <p className="text-gray-700 mb-6">
-            Are you sure you want to add <b>${amount}</b> to <b>{username || "-"} ({email || "-"})</b>?
+          <p className="text-gray-700 mb-6" onClick={() => navigate(`${adminRoutes}userdetails/${userId}`)}>
+            Are you sure you want to add <b>${amount}</b> to <b><b className="underline cursor-pointer">{userId||"Unknown User"}</b> {username || "-"} ({email || "-"})</b>?
           </p>
 
           <div className="flex justify-end gap-3">
@@ -355,7 +340,7 @@ const AddFund = () => {
       </div>
            )}
 
-    </div>
+    </AdminLayout>
   );
 };
 

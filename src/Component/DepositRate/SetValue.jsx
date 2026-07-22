@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
-import AdminSidenav from "../Admin/AdminSidenav";
 import axios from "axios";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { BACKEND_API_URL } from "../../api/config";
+import AdminLayout from "../Admin/AdminLayout";
 
 const SetValue = () => {
     const [formData, setFormData] = useState({
@@ -73,14 +73,12 @@ const SetValue = () => {
     };
 
     return (
-        <div className="flex min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
-            <AdminSidenav />
-
+        <AdminLayout>
             <ToastContainer position="top-right" autoClose={3000} theme="dark" />
-            <div className="flex-1 flex flex-col justify-center items-center mt-10 relative overflow-hidden">
+            <div className="flex-1 flex flex-col justify-center items-center p-4 md:p-6 mt-6 md:mt-10 relative overflow-hidden">
                 <form
                     onSubmit={handleSubmit}
-                    className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl shadow-2xl p-6 w-full max-w-3xl animate-fade-in"
+                    className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl shadow-2xl p-6 md:p-8 w-full max-w-3xl animate-fade-in"
                 >
                     <h1 className="text-3xl font-semibold text-center mb-5 tracking-wide text-white/90">
                         Payment Configuration
@@ -194,7 +192,7 @@ const SetValue = () => {
                 {/* <div className="absolute top-20 right-40 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl"></div>
                 <div className="absolute bottom-20 left-40 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl"></div> */}
             </div>
-        </div>
+        </AdminLayout>
     );
 };
 

@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
-import AdminSidenav from "../Admin/AdminSidenav";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { Slide, ToastContainer } from "react-toastify";
 import { BACKEND_API_URL } from "../../api/config";
 import { adminRoutes } from "../../App";
+import AdminLayout from "../Admin/AdminLayout";
 
 const Spread = () => {
 
@@ -49,15 +49,10 @@ const Spread = () => {
   }
 
   return (
-    <div className="md:ml-50 min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-auto">
+    <AdminLayout>
       <ToastContainer position="top-right" autoClose={3000} hideProgressBar={false} pauseOnFocusLoss draggable transition={Slide} />
-      {/* Side Navigation */}
-      <aside className="w-50 bg-gray-800/80 shadow-md border-r border-gray-700">
-        <AdminSidenav />
-      </aside>
-
       {/* Main Content */}
-      <main className="flex-1 p-5 mt-12">
+      <div className="flex-1 p-5 mt-12 md:ml-0">
         <h1 className="text-2xl font-bold mb-6 text-white/90 text-center">Spread List</h1>
 
       {/* Search function */}
@@ -74,7 +69,7 @@ const Spread = () => {
       </div>
 
 
-        <div className="bg-gray-800/70 p-5 rounded-xl shadow-md overflow-x-auto border border-gray-700">
+        <div className="bg-gray-800/70 p-5 rounded-xl shadow-md overflow-x-auto max-w-full border border-gray-700">
           <table className="min-w-full border border-gray-600 text-white text-sm">
             <thead className="bg-gray-700">
               <tr>
@@ -145,8 +140,8 @@ const Spread = () => {
          {/* Optional Background Gradient Orbs */}
         {/* <div className="absolute top-20 right-40 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl"></div>
         <div className="absolute bottom-20 left-40 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl"></div> */}
-      </main>
-    </div>
+      </div>
+    </AdminLayout>
   );
 };
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import AdminSidenav from "../Admin/AdminSidenav";
+import AdminLayout from "../Admin/AdminLayout";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { ChevronUp, ChevronDown } from "lucide-react";
@@ -85,21 +85,13 @@ const SellOrder = () => {
     window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-auto">
-      <AdminSidenav />
-
-      {/* Background glowing orbs */}
-      {/* <div className="absolute top-20 right-40 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-20 left-40 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl"></div> */}
-
-      {/* Main Content */}
-      <div className="flex-1 p-5 relative z-10 ml-50">
-        <h3 className="text-center text-3xl font-bold mb-5 mt-12 text-white/90">
+    <AdminLayout>
+        <h3 className="text-center text-2xl sm:text-3xl font-bold mb-3 sm:mb-5 mt-12 text-white/90">
           SELL Order History
         </h3>
 
         {/* Search & Items Per Page */}
-        <div className="flex justify-between items-center mb-4 bg-white/10 p-2 rounded-xl border border-white/20">
+        <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 sm:justify-between sm:items-center mb-3 sm:mb-4 bg-white/10 p-2 sm:p-3 rounded-xl border border-white/20">
           <input
             type="text"
             placeholder="Search by Trade ID..."
@@ -108,7 +100,7 @@ const SellOrder = () => {
               setSearchTerm(e.target.value);
               setCurrentPage(1);
             }}
-            className="px-3 py-2 rounded bg-black/30 border border-white/30 text-white placeholder-white/50"
+            className="px-2 sm:px-3 py-2 rounded bg-black/30 border border-white/30 text-white placeholder-white/50 text-sm sm:text-base w-full sm:w-auto"
           />
 
           <select
@@ -119,7 +111,7 @@ const SellOrder = () => {
               );
               setCurrentPage(1);
             }}
-            className="px-3 py-2 rounded bg-black/30 border border-white/30 text-white"
+            className="px-2 sm:px-3 py-2 rounded bg-black/30 border border-white/30 text-white text-sm sm:text-base w-full sm:w-auto"
           >
             <option value={10}>10</option>
             <option value={20}>20</option>
@@ -129,26 +121,30 @@ const SellOrder = () => {
         </div>
 
         {/* Table */}
-        <div className="overflow-x-auto">
-          <table className="min-w-full border border-white/20 rounded-lg backdrop-blur-xl bg-white/10 shadow-lg">
-            <thead className="bg-white/10 border-b border-white/20 ">
+        <div className="overflow-x-auto max-w-full">
+          <table className="w-full border border-white/20 rounded-lg backdrop-blur-xl bg-white/10 shadow-lg text-xs sm:text-sm">
+            <thead className="bg-white/10 border-b border-white/20 sticky top-0">
               <tr className=" text-xs font-semibold text-white/80 text-center">
-                <th className="py-3 px-4 border-b border-white/20 ">S.No</th>
-                <th className="py-3 px-4 border-b border-white/20">Order ID</th>
-                <th className="py-3 px-4 border-b border-white/20">User ID</th>
-                <th className="py-3 px-4 border-b border-white/20">Email</th>
-                <th className="py-3 px-4 border-b border-white/20">Symbol</th>
-                <th className="py-3 px-4 border-b border-white/20">Order Type</th>
-                <th className="py-3 px-4 border-b border-white/20">Lot Size</th>
-                <th className="py-3 px-4 border-b border-white/20">Entry Price</th>
-                <th className="py-3 px-4 border-b border-white/20">SL</th>
-                <th className="py-3 px-4 border-b border-white/20">TP</th>
-                <th className="py-3 px-4 border-b border-white/20">Exit Price</th>
-                <th className="py-3 px-4 border-b border-white/20">Open Time</th>
-                <th className="py-3 px-4 border-b border-white/20">Close Time</th>
-                <th className="py-3 px-4 border-b border-white/20">Profit</th>
-                <th className="py-3 px-4 border-b border-white/20">Status</th>
-                <th className="py-3 px-4 border-b border-white/20 text-center">
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 whitespace-nowrap">S.No</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 whitespace-nowrap">Order ID</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 whitespace-nowrap">User ID</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 whitespace-nowrap">Email</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 whitespace-nowrap">Symbol</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 whitespace-nowrap">Order Type</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 whitespace-nowrap">Lot Size</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 whitespace-nowrap">Entry Price</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 whitespace-nowrap">SL</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 whitespace-nowrap">TP</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 whitespace-nowrap">Exit Price</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 whitespace-nowrap">Open Time</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 whitespace-nowrap">Close Time</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 whitespace-nowrap">Profit</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 whitespace-nowrap">Status</th>
+                {/* Source column added */}
+                {/* <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 whitespace-nowrap">Source</th> */}
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 whitespace-nowrap">Open Source</th>
+<th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 whitespace-nowrap">Close Source</th>
+                <th className="py-2 sm:py-3 px-2 sm:px-4 border-b border-white/20 text-center whitespace-nowrap">
                   Action
                 </th>
               </tr>
@@ -157,43 +153,66 @@ const SellOrder = () => {
             <tbody className="text-xs text-white/70">
               {loading ? (
                 <tr>
-                  <td colSpan="15" className="text-center py-6 text-white/50">
+                  <td colSpan="17" className="text-center py-6 text-white/50">
                     Loading SELL orders...
                   </td>
                 </tr>
               ) : paginatedOrders.length === 0 ? (
                 <tr>
-                  <td colSpan="15" className="text-center py-6 text-white/50">
+                  <td colSpan="17" className="text-center py-6 text-white/50">
                     No SELL orders found.
                   </td>
                 </tr>
               ) : (
                 paginatedOrders.map((order, index) => (
-                  <tr key={order.trade_id} className="hover:bg-white/10 transition text-center">
-                    <td className="py-3 px-4 border-b border-white/10">{startIndex + index + 1}</td>
-                    <td className="py-3 px-4 border-b border-white/10">{order.trade_id}</td>
-                    <td className="py-3 px-4 border-b border-white/10 text-blue-400 cursor-pointer" onClick={() => navigate(`${adminRoutes}userdetails/${order.user_id}`)}>
+                  <tr key={order.trade_id} className="hover:bg-white/10 transition text-center text-xs sm:text-sm border-b border-white/10">
+                    <td className="py-2 sm:py-3 px-2 sm:px-4 whitespace-nowrap">{startIndex + index + 1}</td>
+                    <td className="py-2 sm:py-3 px-2 sm:px-4 whitespace-nowrap">{order.trade_id}</td>
+                    <td className="py-2 sm:py-3 px-2 sm:px-4 text-blue-400 cursor-pointer whitespace-nowrap" onClick={() => navigate(`${adminRoutes}userdetails/${order.user_id}`)}>
                       {order.user_id}
                     </td>
-                    <td className={`px-4 py-3 border-b border-white/10 ${order.is_lp_added === 0 ? "text-red-500" : "text-white"}`}>{order.email}</td>
-                    <td className="py-3 px-4 border-b border-white/10">{order.symbol}</td>
-                    <td className="py-3 px-4 border-b border-white/10">{order.order_type}</td>
-                    <td className="py-3 px-4 border-b border-white/10">{order.lot_size}</td>
-                    <td className="py-3 px-4 border-b border-white/10">{order.entry_price}</td>
-                    <td className="py-3 px-4 border-b border-white/10">{order.stop_loss}</td>
-                    <td className="py-3 px-4 border-b border-white/10">{order.take_profit}</td>
-                    <td className="py-3 px-4 border-b border-white/10">{order.exit_price}</td>
-                    <td className="py-3 px-4 border-b border-white/10">
+                    <td className={`py-2 sm:py-3 px-2 sm:px-4 whitespace-nowrap ${order.is_lp_added === 0 ? "text-red-500" : "text-white"}`}>{order.email}</td>
+                    <td className="py-2 sm:py-3 px-2 sm:px-4 whitespace-nowrap">{order.symbol}</td>
+                    <td className="py-2 sm:py-3 px-2 sm:px-4 whitespace-nowrap">{order.order_type}</td>
+                    <td className="py-2 sm:py-3 px-2 sm:px-4 whitespace-nowrap">{order.lot_size}</td>
+                    <td className="py-2 sm:py-3 px-2 sm:px-4 whitespace-nowrap">{order.entry_price}</td>
+                    <td className="py-2 sm:py-3 px-2 sm:px-4 whitespace-nowrap">{order.stop_loss}</td>
+                    <td className="py-2 sm:py-3 px-2 sm:px-4 whitespace-nowrap">{order.take_profit}</td>
+                    <td className="py-2 sm:py-3 px-2 sm:px-4 whitespace-nowrap">{order.exit_price}</td>
+                    <td className="py-2 sm:py-3 px-2 sm:px-4 whitespace-nowrap">
                       {order.entry_time ? formatUTC(order.entry_time) : "-"}
                     </td>
-                    <td className="py-3 px-4 border-b border-white/10">
+                    <td className="py-2 sm:py-3 px-2 sm:px-4 whitespace-nowrap">
                       {order.exit_time ? formatUTC(order.exit_time) : "-"}
                     </td>
-                    <td className="py-3 px-4 border-b border-white/10">{order.pnl}</td>
-                    <td className="py-3 px-4 border-b border-white/10">{order.order_status}</td>
-                    <td className="py-3 px-4 border-b border-white/10 text-center">
+                    <td className="py-2 sm:py-3 px-2 sm:px-4 whitespace-nowrap">{order.pnl}</td>
+                    <td className="py-2 sm:py-3 px-2 sm:px-4 whitespace-nowrap">{order.order_status}</td>
+                    {/* Source column added */}
+                  <td className="py-2 sm:py-3 px-2 sm:px-4 text-center whitespace-nowrap">
+  <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase border ${
+    order.trade_source === 'mobile_app'
+      ? "bg-purple-500/20 text-purple-400 border-purple-500/30"
+      : "bg-cyan-500/20 text-cyan-400 border-cyan-500/30"
+  }`}>
+    {order.trade_source === 'mobile_app' ? "📱 Mobile App" : "🌐 Website"}
+  </span>
+</td>
+<td className="py-2 sm:py-3 px-2 sm:px-4 text-center whitespace-nowrap">
+  {order.close_source ? (
+    <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase border ${
+      order.close_source === 'mobile_app'
+        ? "bg-purple-500/20 text-purple-400 border-purple-500/30"
+        : "bg-cyan-500/20 text-cyan-400 border-cyan-500/30"
+    }`}>
+      {order.close_source === 'mobile_app' ? "📱 Mobile App" : "🌐 Website"}
+    </span>
+  ) : (
+    <span className="text-white/30 text-[10px]">—</span>
+  )}
+</td>
+                    <td className="py-2 sm:py-3 px-2 sm:px-4 text-center whitespace-nowrap">
                       <button
-                        className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-3 py-1 rounded-lg shadow-md hover:scale-105 transition-all duration-200"
+                        className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-2 sm:px-3 py-1 rounded-lg shadow-md hover:scale-105 transition-all duration-200 text-xs sm:text-sm"
                         onClick={() => window.open(`${adminRoutes}buysell/edit/${order.trade_id}`,'_blank')}
                       >
                         View
@@ -208,9 +227,9 @@ const SellOrder = () => {
 
         {/* Pagination */}
       {itemsPerPage !== "all" && totalPages > 1 && (
-        <div className="flex flex-wrap justify-center items-center mt-6 space-x-2">
-             <button disabled={currentPage === 1}  onClick={() => setCurrentPage(1)} className="px-3 py-1 border rounded disabled:opacity-50">« First</button>
-             <button disabled={currentPage === 1} onClick={() => setCurrentPage(currentPage - 1)} className="px-3 py-1 border rounded disabled:opacity-50">‹ Prev</button>
+        <div className="flex flex-wrap justify-center items-center mt-4 sm:mt-6 space-x-1 sm:space-x-2">
+             <button disabled={currentPage === 1}  onClick={() => setCurrentPage(1)} className="px-2 sm:px-3 py-1 text-xs sm:text-sm border rounded disabled:opacity-50">« First</button>
+             <button disabled={currentPage === 1} onClick={() => setCurrentPage(currentPage - 1)} className="px-2 sm:px-3 py-1 text-xs sm:text-sm border rounded disabled:opacity-50">‹ Prev</button>
     
                   {Array.from({ length: totalPages }, (_, i) => i + 1).filter( (page) => page === 1 || page === totalPages || (page >= currentPage - 2 && page <= currentPage + 2))
                     .map((page, index, array) => {
@@ -218,18 +237,18 @@ const SellOrder = () => {
                       const showDots = prev && page - prev > 1;
                       return (
                         <React.Fragment key={page}>
-                          {showDots && <span className="px-2">...</span>}
-                          <button onClick={() => setCurrentPage(page)} className={`px-3 py-1 border rounded ${currentPage === page ? "bg-blue-500 text-white" : "hover:bg-white/10" }`}>
+                          {showDots && <span className="px-1 text-xs">...</span>}
+                          <button onClick={() => setCurrentPage(page)} className={`px-2 sm:px-3 py-1 text-xs sm:text-sm border rounded ${currentPage === page ? "bg-blue-500 text-white" : "hover:bg-white/10" }`}>
                             {page}
                           </button>
                         </React.Fragment>
                       );
                     })}
     
-                  <button disabled={currentPage === totalPages} onClick={() => setCurrentPage(currentPage + 1)} className="px-3 py-1 border rounded disabled:opacity-50">Next ›</button>
-                  <button disabled={currentPage === totalPages} onClick={() => setCurrentPage(totalPages)} className="px-3 py-1 border rounded disabled:opacity-50">Last »</button>
+                  <button disabled={currentPage === totalPages} onClick={() => setCurrentPage(currentPage + 1)} className="px-2 sm:px-3 py-1 text-xs sm:text-sm border rounded disabled:opacity-50">Next ›</button>
+                  <button disabled={currentPage === totalPages} onClick={() => setCurrentPage(totalPages)} className="px-2 sm:px-3 py-1 text-xs sm:text-sm border rounded disabled:opacity-50">Last »</button>
     
-                  <div className="flex items-center space-x-2 ml-4 mt-2">
+                  <div className="flex items-center space-x-1 sm:space-x-2 ml-2 sm:ml-4 mt-2">
                     <input type="number" min="1" max={totalPages} placeholder="Go to..." onKeyDown={(e) => {
                         if (e.key === "Enter") {
                           const page = Number(e.target.value);
@@ -241,9 +260,9 @@ const SellOrder = () => {
                           }
                         }
                       }}
-                      className="w-20 border rounded px-2 py-1 text-center"
+                      className="w-12 sm:w-20 border rounded px-2 py-1 text-center text-xs sm:text-sm"
                     />
-                    <span className="text-white text-sm">/ {totalPages}</span>
+                    <span className="text-white text-xs sm:text-sm">/ {totalPages}</span>
                   </div>
                 </div>
        )}
@@ -263,8 +282,7 @@ const SellOrder = () => {
             )}
           </button>
         )}
-      </div>
-    </div>
+    </AdminLayout>
   );
 };
 

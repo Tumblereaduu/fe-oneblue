@@ -13,9 +13,7 @@ const AdminSidebar = () => {
     };
 
     return (
-        <div className="h-screen w-6 bg-gray-900 text-gray-300 flex flex-col fixed left-0 top-12 border-r border-gray-800">
-
-            <AdminNavbar />
+        <div className="h-screen w-64 bg-gray-900 text-gray-300 flex flex-col fixed left-0 top-12 border-r border-gray-800">
 
             {/* Sidebar Header */}
             <div className="p-4 text-center text-lg font-semibold text-white border-b border-gray-700">

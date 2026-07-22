@@ -2,8 +2,8 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { BACKEND_API_URL } from "../../api/config";
 import { useNavigate } from "react-router-dom";
-import AdminSidenav from "../Admin/AdminSidenav";
 import { adminRoutes } from "../../App";
+import AdminLayout from "../Admin/AdminLayout";
 
 
 const ViewAdmin = () => {
@@ -32,19 +32,16 @@ const ViewAdmin = () => {
 
 
     return (
-        <div className="flex min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
-            <AdminSidenav />
+        <AdminLayout>
+            <div className="flex justify-between items-center mt-15">
+                <h1 className="text-2xl font-semibold text-white/90">Admin Users</h1>
+                <button className="px-4 py-2 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 text-white text-sm rounded-lg hover:opacity-90 transition" onClick={()=> navigate(`${adminRoutes}add`)}>
+                    + Add Admin
+                </button>
+            </div>
 
-            <div className="flex-1 min-h-screen p-4 ml-50 bg-transparent">
-                <div className="flex justify-between items-center mt-15">
-                    <h1 className="text-2xl font-semibold text-white/90">Admin Users</h1>
-                    <button className="px-4 py-2 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 text-white text-sm rounded-lg hover:opacity-90 transition" onClick={()=> navigate(`${adminRoutes}add`)}>
-                        + Add Admin
-                    </button>
-                </div>
-
-                <div className="mt-5 bg-white/10 backdrop-blur-xl shadow-2xl rounded-2xl overflow-hidden border border-white/20">
-                    <table className="w-full text-left border-collapse text-white">
+            <div className="overflow-x-auto max-w-full bg-white/10 backdrop-blur-xl shadow-2xl rounded-2xl overflow-hidden border border-white/20">
+                <table className="w-full text-left border-collapse text-white">
 
                         <thead className="bg-white/10 text-white/70 font-semibold border-white/20">
                             <tr>
@@ -95,8 +92,7 @@ const ViewAdmin = () => {
                         </tbody>
                     </table>
                 </div>
-            </div>
-        </div>
+        </AdminLayout>
     );
 };
 

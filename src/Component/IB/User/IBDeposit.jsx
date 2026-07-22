@@ -319,7 +319,7 @@ import currentImg from '../../../assets/img/ib/transfer/current-image.svg'
 import tranferIcon from '../../../assets/img/ib/transfer/transfericon.svg'
 import transferredImg from '../../../assets/img/ib/transfer/transferimg.svg'
 import { useAuth } from '../../context/AuthContext'
-import axios from 'axios'
+import axios from '../../../services/api'
 import { BACKEND_API_URL } from '../../../api/config'
 import { toast } from 'react-toastify'
 import useDashboardstats from '../../hooks/useDashboardStats';
@@ -432,7 +432,7 @@ const IBDeposit = () => {
           </div>
 
           {/* Earnings & Bonus */}
-          <div className={`flex flex-col lg:flex-row justify-between gap-10 px-5 md:px-10 border py-5 transition-colors duration-300 ${isDark ? "bg-[#1A242B] border-[#4A5568]" : "bg-[#FAFAFA] border-[#FF7801]"}`}>
+          <div className={`flex flex-col lg:flex-row justify-between gap-10 px-5 md:px-10 border py-5 transition-colors duration-300 ${isDark ? "bg-[#1A242B] border-[#4A5568]" : "bg-[#FAFAFA] border-blue-300"}`}>
             <div className="flex items-center gap-5">
               <img src={currentImg} alt="Current" className="w-25 md:w-30 lg:w-35" />
               <div>
@@ -457,12 +457,12 @@ const IBDeposit = () => {
             <div className="flex flex-col gap-5 w-full max-w-md">
               <div className="flex flex-col gap-2">
                 <h2 className={`text-xl md:text-2xl lg:text-4xl font-medium transition-colors duration-300 ${isDark ? "text-white" : ""}`}>Transfer to</h2>
-                <input type="text" value={userId} readOnly className={`border px-10 py-2.5 lg:py-5 outline-none transition-colors duration-300 ${isDark ? "bg-[#1A242B] border-[#4A5568] text-white" : "border-[#FF7902] bg-[#FAFAFA]"}`} />
+                <input type="text" value={userId} readOnly className={`border px-10 py-2.5 lg:py-5 outline-none transition-colors duration-300 ${isDark ? "bg-[#1A242B] border-[#4A5568] text-white" : "border-blue-300 bg-[#FAFAFA]"}`} />
               </div>
 
               <div className="flex flex-col gap-2" >
                 <h2 className={`text-xl md:text-2xl lg:text-4xl font-medium transition-colors duration-300 ${isDark ? "text-white" : ""}`}>Enter Amount in USD</h2>
-                <input type="text" value={amount} onChange={(e) => setAmount(e.target.value)} className={`border px-10 py-2.5 lg:py-5 outline-none transition-colors duration-300 ${isDark ? "bg-[#1A242B] border-[#4A5568] text-white" : "border-[#FF7902] bg-[#FAFAFA]"}`} />
+                <input type="text" value={amount} onChange={(e) => setAmount(e.target.value)} className={`border px-10 py-2.5 lg:py-5 outline-none transition-colors duration-300 ${isDark ? "bg-[#1A242B] border-[#4A5568] text-white" : "border-blue-300 bg-[#FAFAFA]"}`} />
               </div>
 
               <span className="text-[#DB0000]">
@@ -470,7 +470,7 @@ const IBDeposit = () => {
               </span>
 
               <button
-                className="bg-[#F7931A] text-26+xl text-white px-5 py-2 flex items-center justify-center lg:py-4 cursor-pointer" onClick={handleIBDeposit}>
+                className="bg-blue-500 text-26+xl text-white px-5 py-2 flex items-center justify-center lg:py-4 cursor-pointer" onClick={handleIBDeposit}>
                 {
                   loading && <FaSpinner className='animate-spin text-white text-lg' />
                 }
@@ -478,13 +478,13 @@ const IBDeposit = () => {
               </button>
             </div>
 
-            <div className={`hidden md:flex border-2 rounded-lg flex items-center justify-center text-[32px] w-105 font-bold transition-colors duration-300 ${isDark ? "border-[#4A5568] bg-[#1A242B] text-white" : "border-[#FFB200] bg-[#FAFAFA] text-black"}`}>
+            <div className={`hidden md:flex border-2 rounded-lg flex items-center justify-center text-[32px] w-105 font-bold transition-colors duration-300 ${isDark ? "border-[#4A5568] bg-[#1A242B] text-white" : "border-blue-300 bg-[#f7fdff] text-black"}`}>
               <img src={banners[1]?.image} alt="N/A" />
             </div>
           </div>
 
           {/* IB Transfer History */}
-          <div className={`mt-10 border-2 rounded-xl p-6 transition-colors duration-300 ${isDark ? "border-[#4A5568] bg-[#141D22]" : "border-[#FFB200] bg-white"}`}>
+          <div className={`mt-10 border-2 rounded-xl p-6 transition-colors duration-300 ${isDark ? "border-[#4A5568] bg-[#141D22]" : "border-blue-300 bg-white"}`}>
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
               <h2 className={`text-2xl font-semibold transition-colors duration-300 ${isDark ? "text-white" : "text-black"}`}>
@@ -503,7 +503,7 @@ const IBDeposit = () => {
                 <input
                   type="text"
                   placeholder="Search anything here..." value={search} onChange={(e) => setSearch(e.target.value)}
-                  className={`w-60 border rounded-md px-3 py-2 text-sm outline-none focus:ring-1 focus:ring-orange-400 transition-colors duration-300 ${isDark ? "bg-[#1A242B] border-[#4A5568] text-white" : "border-gray-300"}`}
+                  className={`w-60 border rounded-md px-3 py-2 text-sm outline-none focus:ring-1 focus:ring-blue-400 transition-colors duration-300 ${isDark ? "bg-[#1A242B] border-[#4A5568] text-white" : "border-gray-300"}`}
                 />
               </div>
               </div>
@@ -513,7 +513,7 @@ const IBDeposit = () => {
             <div className="hidden lg:block overflow-x-auto">
               <table className="w-full border-collapse text-center text-lg">
                 <thead>
-                  <tr className={`font-medium transition-colors duration-300 ${isDark ? "bg-[#1A242B] text-white" : "bg-[#FFF9F2] text-black"}`}>
+                  <tr className={`font-medium transition-colors duration-300 ${isDark ? "bg-[#1A242B] text-white" : "bg-blue-100 text-black"}`}>
                     <th className="py-4">IBTr.ID</th>
                     <th className="py-4">Account ID</th>
                     <th className="py-4">Date and Time</th>
@@ -532,7 +532,7 @@ const IBDeposit = () => {
                       displayedData.map((ib) => (
                         <tr
                           key={ib.ib_id}
-                          className={`border-b transition-colors duration-300 ${isDark ? "bg-[#141D22] border-[#4A5568] hover:bg-[#1A242B] text-white" : "bg-[#FFFBF7] border-[#EFEFEF] hover:bg-[#fff4ead7]"}`}>
+                          className={`border-b transition-colors duration-300 ${isDark ? "bg-[#141D22] border-[#4A5568] hover:bg-[#1A242B] text-white" : "bg-[#f7fdff] border-[#EFEFEF] hover:bg-blue-50"}`}>
                           <td className="py-6">{ib.ib_id}</td>
                           <td className="py-6">{ib.user_id}</td>
                           <td className="py-6">

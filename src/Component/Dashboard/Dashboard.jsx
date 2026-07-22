@@ -5,7 +5,7 @@ import { FaMoon } from "react-icons/fa";
 import LogoBlack from "../../assets/img/logo/Doin FX (2).svg";
 import LogoYellow from "../../assets/img/logo/Doin FX.svg";
 import support from "../../assets/img/navbar/Customer service.svg";
-import axios from "axios";
+import axios from "../../services/api";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer, Slide, toast } from "react-toastify";
 import { useMarginStore } from "../tradepage/marginStore";
@@ -210,7 +210,7 @@ export default function Dashboard() {
       <ToastContainer position="top-right" autoClose={3000} hideProgressBar={false} pauseOnFocusLoss draggable transition={Slide} theme="dark" />
 
       {/* ─── Navbar ─── */}
-      <nav className={`w-full shadow flex items-center justify-between px-4 py-3.5 border-b-4 md:px-6 z-50 fixed transition-colors duration-300 ${isDark ? `${dk.headerBg} ${dk.headerBorder}` : "bg-white border-orange-300"}`}>
+      <nav className={`w-full flex items-center justify-between px-4 py-3.5 border-b-2 md:px-6 z-50 fixed transition-colors duration-300 ${isDark ? `${dk.headerBg} ${dk.headerBorder}` : "bg-white border-gray-300"}`}>
         <div className="flex items-center space-x-2">
           <img
             src={isDark ? LogoYellow : LogoBlack}
@@ -239,7 +239,7 @@ export default function Dashboard() {
 
         <div className="hidden md:flex items-center space-x-6">
           <div className={`flex space-x-6 font-medium transition-colors duration-300 ${isDark ? dk.value : "text-gray-700"}`}>
-            <Link to="/help" className={`flex gap-2 text-xl items-center transition-colors duration-200 ${isDark ? "hover:text-[#F7931A]" : "hover:text-orange-600"}`}>
+            <Link to="/help" className={`flex gap-2 text-xl items-center transition-colors duration-200 ${isDark ? "hover:text-[#2368e9]" : "hover:text-blue-600"}`}>
               <img src={support} alt="" className={`w-5 h-5 transition-all duration-300 ${isDark ? "brightness-0 invert" : ""}`} />
               <span>Get Support</span>
             </Link>
@@ -374,10 +374,10 @@ export default function Dashboard() {
         <div className="hidden md:block"><DoinDashboardSidebar /></div>
         <div className="lg:col-span-3 space-y-7 mt-16">
           {/* User Details Card */}
-          <div className={`rounded-xl p-6 mt-10 md:p-12 shadow md:mt-0 transition-colors duration-300 ${isDark ? dk.card : "bg-orange-50"}`}>
+          <div className={`rounded-xl p-6 mt-10 md:p-12  md:mt-0 transition-colors duration-300 ${isDark ? dk.card : "bg-orange-0"}`}>
             <div className="flex flex-col space-y-6 md:space-y-0 md:flex-col lg:flex-row md:items-center md:justify-between">
               <div>
-                <h2 className={`text-2xl md:text-3xl font-bold transition-colors duration-300 ${isDark ? dk.heading : "text-gray-900"}`}>{user.username || "Loading..."}</h2>
+                {/* <h2 className={`text-2xl md:text-3xl font-bold transition-colors duration-300 ${isDark ? dk.heading : "text-gray-900"}`}>{user.username || "Loading..."}</h2> */}
                 <p className={`text-xl mt-6 transition-colors duration-300 ${isDark ? dk.value : "text-gray-800"}`}>Account ID: <span className="ml-2 font-semibold">{user.user_id || "Loading"}</span></p>
                 <div className="flex text-xl items-center mt-6">
                   <label className={`mr-3 pr-7 transition-colors duration-300 ${isDark ? dk.value : "text-gray-800"}`}>Account:</label>
@@ -418,7 +418,7 @@ export default function Dashboard() {
           </div>
 
           {/* Account Details Bar */}
-          <div className={`w-full md:px-5 md:py-5 flex flex-col lg:flex-row md:items-center md:space-x-6 text-lg md:text-xl rounded-md shadow-md gap-2 md:gap-15 p-3 transition-colors duration-300 ${isDark ? dk.accountDetails : "bg-orange-50"}`}>
+          <div className={`w-full md:px-5 md:py-5 flex flex-col lg:flex-row md:items-center md:space-x-6 text-lg md:text-xl rounded-md shadow-m gap-2 md:gap-15 p-3 transition-colors duration-300 ${isDark ? dk.accountDetails : "bg-gray-100"}`}>
             <div className={`flex items-center space-x-1 font-semibold transition-colors duration-300 ${isDark ? dk.accountDetailsTitle : "text-black"}`}><span>Account Details</span><span className={isDark ? dk.muted : "text-gray-600"}>›</span></div>
             <div className="flex flex-col lg:flex-row lg:items-center space-x-3 lg:space-x-4 space-y-2 lg:space-y-0 mt-1.5 md:mt-0">
               <p className={`transition-colors duration-300 ${isDark ? dk.accountDetailsLabel : "text-gray-700"}`}>Account Type: <span className={`font-bold transition-colors duration-300 ${isDark ? dk.accountDetailsValue : "text-black"}`}>SPREAD</span></p>

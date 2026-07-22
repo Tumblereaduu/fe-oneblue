@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import AdminSidenav from '../Admin/AdminSidenav';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
 import { Slide, ToastContainer,toast } from 'react-toastify';
 import "react-toastify/dist/ReactToastify.css"
 import { BACKEND_API_URL } from '../../api/config';
+import AdminLayout from "../Admin/AdminLayout";
 
 
 const EditSpread = () => {
@@ -98,53 +98,50 @@ const EditSpread = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
+    <AdminLayout>
       <ToastContainer position="top-right" autoClose={3000} hideProgressBar={false} pauseOnFocusLoss draggable transition={Slide} />
-      {/* Sidebar */}
-      <AdminSidenav />
-
-      <div className="flex-1 flex items-center justify-center p-10">
-        <div className="bg-gray-800/90 shadow-2xl rounded-xl p-5 w-full max-w-lg border border-gray-700">
-          <h1 className="text-2xl font-semibold mb-5 text-center">Edit Spread : {symbol}</h1>
+      {/* Main Content */}
+      <div className="flex-1 flex items-center justify-center p-4 md:p-6 lg:p-8 mt-12">
+        <div className="bg-gray-800/90 shadow-2xl rounded-xl p-6 md:p-8 w-full max-w-lg border border-gray-700">
+          <h1 className="text-xl md:text-2xl font-semibold mb-5 text-center">Edit Spread : {symbol}</h1>
 
           {/* Symbol */}
-
             <div className='flex flex-col gap-3'>
-                <h1> Symbol: </h1>
-                <input value={symbol} onChange={(e) => setSymbol(e.target.value)} className="w-full mb-4 p-3 rounded bg-gray-700 border border-gray-600" />
+                <h1 className="text-sm md:text-base"> Symbol: </h1>
+                <input value={symbol} onChange={(e) => setSymbol(e.target.value)} className="w-full mb-4 p-2 md:p-3 rounded bg-gray-700 border border-gray-600 text-sm" />
             </div> 
 
           {/* Spread */}
           <div className='flex flex-col gap-3'>
-            <h1>Spread:</h1>
-            <input value={spread} onChange={(e) => setSpread(e.target.value)} className="w-full mb-4 p-3 rounded bg-gray-700 border border-gray-600"/>
+            <h1 className="text-sm md:text-base">Spread:</h1>
+            <input value={spread} onChange={(e) => setSpread(e.target.value)} className="w-full mb-4 p-2 md:p-3 rounded bg-gray-700 border border-gray-600 text-sm"/>
           </div>
 
             {/* IB Commission */}
             <div className='flex flex-col gap-2'>
-              <h1>IB Commission (%) </h1>
-              <input value={ibCommission} onChange={(e) => setIbCommission(e.target.value)} className="w-full mb-4 p-3 rounded bg-gray-700 border border-gray-600"/>
+              <h1 className="text-sm md:text-base">IB Commission (%) </h1>
+              <input value={ibCommission} onChange={(e) => setIbCommission(e.target.value)} className="w-full mb-4 p-2 md:p-3 rounded bg-gray-700 border border-gray-600 text-sm"/>
             </div>
            
 
           {/* Status */}
           <div className='flex flex-col gap-2'>
-            <h1>Status:</h1>
-          <select value={status}  onChange={(e) => setStatus(e.target.value)} className="w-full mb-6 p-3 rounded bg-gray-700 border border-gray-600">
+            <h1 className="text-sm md:text-base">Status:</h1>
+          <select value={status}  onChange={(e) => setStatus(e.target.value)} className="w-full mb-6 p-2 md:p-3 rounded bg-gray-700 border border-gray-600 text-sm">
             <option value="active">Active</option>
             <option value="inactive">Inactive</option>
           </select>
           </div>   
 
           {/* Category (MULTI) */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-3 mb-6">
             {categories.map((c, i) => {
               const isChecked = category.includes(c);
 
               return (
                 <label
                   key={i}
-                  className={`flex items-center gap-2 cursor-pointer p-3 rounded-lg border
+                  className={`flex items-center gap-2 cursor-pointer p-2 md:p-3 rounded-lg border text-xs md:text-sm
                     ${
                       isChecked
                         ? "border-blue-400 bg-blue-500/20"
@@ -164,7 +161,7 @@ const EditSpread = () => {
                     )}
                   </span>
 
-                  <span className="text-sm">{c}</span>
+                  <span>{c}</span>
                 </label>
               );
             })}
@@ -172,13 +169,13 @@ const EditSpread = () => {
 
           <button
             onClick={handleUpdate}
-            className="w-full bg-blue-600 py-3 rounded-lg hover:bg-blue-700"
+            className="w-full bg-blue-600 py-3 rounded-lg hover:bg-blue-700 text-sm md:text-base"
           >
             Update
           </button>
         </div>
       </div>
-    </div>
+    </AdminLayout>
   );
 };
 

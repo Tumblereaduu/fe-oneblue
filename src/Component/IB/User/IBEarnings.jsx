@@ -284,10 +284,10 @@ import myclientIcon from "../../../assets/img/ib/Earnings/total_earnings.svg";
 import monthclientIcon from "../../../assets/img/ib/Earnings/month.svg";
 import yesterdayIcon from "../../../assets/img/ib/Earnings/Income.svg";
 import earningIcon from "../../../assets/img/ib/Earnings/earnings.svg";
-import axios from "axios";
+import axios from "../../../services/api";
 import { useAuth } from "../../context/AuthContext";
-import IBNavbar from "../IbNavbar";
-import IBSidebar from "../IbSidebar";
+import IBNavbar from "../IBNavbar";
+import IBSidebar from "../IBSidebar";
 import { BACKEND_API_URL } from "../../../api/config";
 import useDashboardstats from "../../hooks/useDashboardStats";
 import { useTheme } from "../../../context/ThemeContext";
@@ -355,7 +355,7 @@ const IBEarnings = () => {
           {/* Summary Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {/* Card */}
-            <div className={`border rounded-lg p-4 sm:p-5 flex items-center gap-4 h-28 md:h-36 transition-colors duration-300 ${isDark ? "border-[#4A5568] bg-[#1A242B]" : "border-[#FF7801]"}`}>
+            <div className={`border rounded-lg p-4 sm:p-5 flex items-center gap-4 h-28 md:h-36 transition-colors duration-300 ${isDark ? "border-[#4A5568] bg-[#1A242B]" : "border-blue-300"}`}>
               <img src={myclientIcon} className="lg:w-20" />
               <div>
                 <p className={`text-sm lg:text-2xl transition-colors duration-300 ${isDark ? "text-[#A0AEC0]" : "text-gray-500"}`}>
@@ -367,7 +367,7 @@ const IBEarnings = () => {
               </div>
             </div>
 
-            <div className={`border rounded-lg p-4 sm:p-5 flex items-center gap-4 h-28 md:h-36 transition-colors duration-300 ${isDark ? "border-[#4A5568] bg-[#1A242B]" : "border-[#FF7801]"}`}>
+            <div className={`border rounded-lg p-4 sm:p-5 flex items-center gap-4 h-28 md:h-36 transition-colors duration-300 ${isDark ? "border-[#4A5568] bg-[#1A242B]" : "border-blue-300"}`}>
               <img src={monthclientIcon} className="lg:w-20" />
               <div>
                 <p className={`text-sm lg:text-2xl transition-colors duration-300 ${isDark ? "text-[#A0AEC0]" : "text-gray-500"}`}>
@@ -379,7 +379,7 @@ const IBEarnings = () => {
               </div>
             </div>
 
-            <div className={`border rounded-lg p-4 sm:p-5 flex items-center gap-4 h-28 md:h-36 transition-colors duration-300 ${isDark ? "border-[#4A5568] bg-[#1A242B]" : "border-[#FF7801]"}`}>
+            <div className={`border rounded-lg p-4 sm:p-5 flex items-center gap-4 h-28 md:h-36 transition-colors duration-300 ${isDark ? "border-[#4A5568] bg-[#1A242B]" : "border-blue-300"}`}>
               <img src={yesterdayIcon} className="lg:w-20" />
               <div>
                 <p className={`text-sm lg:text-2xl transition-colors duration-300 ${isDark ? "text-[#A0AEC0]" : "text-gray-500"}`}>
@@ -393,7 +393,7 @@ const IBEarnings = () => {
           </div>
 
           {/* Client Data Section */}
-          <div className={`border rounded-lg p-4 sm:p-6 transition-colors duration-300 ${isDark ? "border-[#4A5568] bg-[#141D22]" : "border-[#FF7801] bg-white"}`}>
+          <div className={`border rounded-lg p-4 sm:p-6 transition-colors duration-300 ${isDark ? "border-[#4A5568] bg-[#141D22]" : "border-blue-300 bg-white"}`}>
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
               <h2 className={`text-2xl font-semibold transition-colors duration-300 ${isDark ? "text-white" : "text-black"}`}>
@@ -414,7 +414,7 @@ const IBEarnings = () => {
                   type="text" 
                   value={search}
                   placeholder="Search anything here..."
-                  className={`border rounded-md px-3 py-2 text-sm w-full sm:w-64 outline-none focus:ring-1 focus:ring-orange-400 transition-colors duration-300 ${isDark ? "bg-[#1A242B] border-[#4A5568] text-white" : ""}`} 
+                  className={`border rounded-md px-3 py-2 text-sm w-full sm:w-64 outline-none focus:ring-1 focus:ring-blue-400 transition-colors duration-300 ${isDark ? "bg-[#1A242B] border-[#4A5568] text-white" : ""}`} 
                   onChange={(e)=> setSearch(e.target.value)}
                 />
               </div>
@@ -425,7 +425,7 @@ const IBEarnings = () => {
               {/* ================= Desktop Table ================= */}
               <div className="hidden lg:block max-h-[420px] overflow-y-auto overflow-x-auto rounded-lg">
                 <table className="w-full border-collapse">
-                  <thead className={`sticky top-0 z-10 text-xl font-semibold text-center transition-colors duration-300 ${isDark ? "bg-[#1A242B] text-white" : "bg-[#FFF9F2] text-gray-800"}`}>
+                  <thead className={`sticky top-0 z-10 text-xl font-semibold text-center transition-colors duration-300 ${isDark ? "bg-[#1A242B] text-white" : "bg-blue-100 text-gray-800"}`}>
                     <tr className="text-center">
                       <th className="px-4 py-4">S.No</th>
                       <th className="px-4 py-4">Name</th>
@@ -446,7 +446,7 @@ const IBEarnings = () => {
                       displayedData.map((row, i) => (
                         <tr
                           key={row.id}
-                          className={`text-lg text-center transition-colors duration-300 ${isDark ? "bg-[#141D22] hover:bg-[#1A242B] text-white border-b border-[#4A5568]" : "bg-[#FFFBF7] hover:bg-[#fff4ead7] text-gray-800"}`}
+                          className={`text-lg text-center transition-colors duration-300 ${isDark ? "bg-[#141D22] hover:bg-[#1A242B] text-white border-b border-[#4A5568]" : "bg-[#f7fdff] hover:bg-blue-50 text-gray-800"}`}
                         >
                           <td className="px-4 py-5">{i + 1}</td>
                           <td className="px-4 py-5">{row.username}</td>
@@ -454,7 +454,7 @@ const IBEarnings = () => {
                           <td className="px-4 py-5">
                             {new Date(row.account_created_at).toLocaleString()}
                           </td>
-                          <td className="px-4 py-5 font-semibold text-orange-500">
+                          <td className="px-4 py-5 font-semibold text-blue-500">
                             {Number(row.total_commission).toFixed(2)} USD
                           </td>
                         </tr>

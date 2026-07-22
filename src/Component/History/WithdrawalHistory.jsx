@@ -171,7 +171,7 @@ const WithdrawalHistory = () => {
       <NavbarForAccount />
       <DoinDashboardSidebar />
 
-      <div className="mt-20 md:ml-60 lg:ml-65 xl:ml-64 2xl:ml-80">
+      <div className="mt-20 md:ml-60 lg:ml-65 xl:ml-64">
         {/* Mobile-only back icon */}
         <button
           type="button"
@@ -261,7 +261,7 @@ const WithdrawalHistory = () => {
                 <th className="py-3 text-center">Time</th>
                 <th className="py-3 text-center">Method</th>
                 <th className="py-3 text-center">Status</th>
-                <th className="py-3 text-center">Reason</th>
+                <th className="py-3 text-center">Details</th>
               </tr>
             </thead>
 

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { BACKEND_API_URL } from "../../api/config";
-import AdminSidenav from "../Admin/AdminSidenav";
+import AdminLayout from "../Admin/AdminLayout";
 import toast from "react-hot-toast";
 
 const ALL_PERMISSIONS = [
@@ -96,10 +96,8 @@ const handleUpdate = async () => {
 
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
-      <AdminSidenav />
-
-      <div className="flex-1 p-8 mt-10 min-h-screen ml-64 bg-transparent">
+    <AdminLayout>
+      <div className="flex-1 p-8 min-h-screen bg-transparent">
         <div className="max-w-3xl mx-auto bg-white/10 backdrop-blur-xl shadow-2xl rounded-3xl p-8 border border-white/20">
           <h2 className="text-3xl font-bold mb-6 text-white/90 border-b border-white/20 pb-3">Edit Admin</h2>
 
@@ -187,7 +185,7 @@ const handleUpdate = async () => {
           </div>
         </div>
       </div>
-    </div>
+    </AdminLayout>
   );
 };
 

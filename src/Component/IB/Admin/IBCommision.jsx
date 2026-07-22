@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import AdminSidenav from "../../Admin/AdminSidenav";
+import AdminLayout from "../../Admin/AdminLayout";
 import axios from "axios";
 import { Slide, toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -83,13 +83,8 @@ const IBCommision = () => {
       : filteredWallet.slice(startIndex, endIndex);
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-hidden">
+    <AdminLayout>
       <ToastContainer position="top-right" autoClose={2500} transition={Slide} />
-
-      {/* Sidebar */}
-      <div className="hidden md:block md:w-50 bg-white shadow-lg">
-        <AdminSidenav />
-      </div>
 
       {/* Main Content */}
       <div className="flex-1 p-5 relative">
@@ -310,7 +305,7 @@ const IBCommision = () => {
           </div>
         </div>
       )}
-    </div>
+    </AdminLayout>
   );
 };
 

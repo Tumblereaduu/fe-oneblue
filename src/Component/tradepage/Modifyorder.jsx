@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { X, Plus, Minus, Trash, Trash2 } from "lucide-react";
-import axios from "axios";
+import axios from "../../services/api";
 import { useAuth } from "../context/AuthContext";
 import toast, { Toaster } from "react-hot-toast";
 import { BACKEND_API_URL } from "../../api/config";

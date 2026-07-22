@@ -17,7 +17,6 @@ export const submitOrderToServer = async (payload, token) => {
     });
 
     return res.data;
-    
   } catch (err) {
     console.error("Error submitting order:", err.response?.data || err.message);
     throw err;

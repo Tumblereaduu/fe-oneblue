@@ -8,7 +8,7 @@ import BTC from '../../assets/img/newdeposit/bitcoin.svg';
 import BANKTRANSFERICON from '../../assets/img/newdeposit/Bank.svg';
 import DepositBalance from '../History/DepositBalance';
 import DashboardNavebar from '../DepositNavbar/DashboardNavebar';
-import axios from 'axios';
+import axios from '../../services/api';
 import { BACKEND_API_URL } from '../../api/config';
 import { useTheme } from '../../context/ThemeContext';
 
@@ -140,10 +140,10 @@ const DepositPage = () => {
                                         className={`p-6 flex gap-5 rounded-xl shadow hover:shadow-xl cursor-pointer transition-all ease-in-out duration-200 ${
                                             isDark
                                                 ? "bg-[#1A242B] border border-[#2A3640] hover:border-[#1A242B]/40"
-                                                : "bg-white border border-gray-300 hover:border-orange-300"
+                                                : "bg-white border border-gray-300 hover:border-blue-300"
                                         }`}
                                     >
-                                        <div className={`w-25 h-25 rounded-lg flex items-center justify-center transition-colors duration-300 ${isDark ? "bg-[#2A2A1A]" : "bg-orange-200"}`}>
+                                        <div className={`w-25 h-25 rounded-lg flex items-center justify-center transition-colors duration-300`}>
                                             <span>{m.icon}</span>
                                         </div>
 

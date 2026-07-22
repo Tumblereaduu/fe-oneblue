@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import AdminSidenav from "../Admin/AdminSidenav";
+import AdminLayout from "../Admin/AdminLayout";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { BACKEND_API_URL } from "../../api/config";
@@ -13,7 +13,6 @@ const Alluser = () => {
     const [itemsPerPage, setItemsPerPage] = useState(10);
     const [currentPage, setCurrentPage] = useState(1);
     const navigate = useNavigate();
-
     useEffect(() => {
         const fetchUsers = async () => {
             try {
@@ -55,18 +54,18 @@ const Alluser = () => {
     const paginatedUsers = itemsPerPage === "all" ? filteredUsers : filteredUsers.slice(startIndex, endIndex);
 
     if (loading)
-        return <p className="text-center mt-10 text-gray-400">Loading users...</p>;
+        return (
+            <AdminLayout>
+                <p className="text-center mt-10 text-gray-400">Loading users...</p>
+            </AdminLayout>
+        );
 
     return (
-        <div className="min-h-screen flex bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-auto">
-            {/* Sidebar */}
-            <AdminSidenav />
-
-            {/* Main Content */}
-            <div className="flex-1 ml-50 px-5 py-10 relative z-10">
+        <AdminLayout>
+            <div className="flex-1 px-2 sm:px-4 md:px-5 py-10 relative z-10">
                 <h3 className="text-3xl font-bold text-center mb-5 mt-10 text-white/90">All Users</h3>
 
-            <div className="flex justify-between items-center mb-4">
+            <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 items-center justify-between mb-4">
     
     {/* Items Per Page Dropdown */}
     <select
@@ -75,7 +74,7 @@ const Alluser = () => {
             setItemsPerPage(e.target.value === "all" ? "all" : Number(e.target.value));
             setCurrentPage(1);
         }}
-        className="px-3 py-2 bg-gray-800 border text-white rounded-lg"
+        className="px-3 py-2 bg-gray-800 border text-white rounded-lg text-sm"
     >
         <option value={10}>10</option>
         <option value={20}>20</option>
@@ -89,15 +88,15 @@ const Alluser = () => {
         placeholder="Search by ID, Email, or Mobile..."
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
-        className="px-4 py-2 border border-white/20 rounded-md bg-white/10 text-white placeholder-white/50 focus:ring-2 focus:ring-cyan-400 outline-none w-64 transition-all duration-200 "
+        className="px-4 py-2 border border-white/20 rounded-md bg-white/10 text-white placeholder-white/50 focus:ring-2 focus:ring-cyan-400 outline-none w-full sm:w-64 transition-all duration-200 text-sm"
     />
             </div>
 
         
 
                 {/* Table */}
-                <div className="overflow-x-auto bg-white/10 backdrop-blur-xl shadow-2xl rounded-2xl p-4 border border-white/20">
-                    <table className="min-w-full text-left border border-white/10 rounded-lg overflow-hidden text-sm">
+                <div className="overflow-x-auto max-w-full bg-white/10 backdrop-blur-xl shadow-2xl rounded-2xl p-2 sm:p-4 border border-white/20">
+                    <table className="min-w-full text-left border border-white/10 rounded-lg overflow-hidden text-xs sm:text-sm">
                         <thead className="bg-white/10 text-white/80">
                             <tr>
                                 <th className="px-4 py-3 text-center">S.No</th>
@@ -259,10 +258,8 @@ const Alluser = () => {
                 </div>
             </div>
 
-            {/* Background glowing orbs (same style as other page) */}
-            {/* <div className="absolute top-20 right-40 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl"></div>
-            <div className="absolute bottom-20 left-40 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl"></div> */}
-        </div>
+            {/* </div> */}
+        </AdminLayout>
     );
 };
 

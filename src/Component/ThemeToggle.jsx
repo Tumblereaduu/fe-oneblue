@@ -38,7 +38,7 @@ export default function ThemeToggle() {
 
       {/* Label */}
       <span className="mt-12 text-[10px] font-bold text-gray-700 dark:text-orange-400 transition-colors duration-200">
-        {theme === "light" ? "Dark" : "Light"}
+        {theme === "light" ? "Dark" : ""}
       </span>
     </div>
   );

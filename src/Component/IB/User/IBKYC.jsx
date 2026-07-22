@@ -297,13 +297,13 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { FaSpinner } from "react-icons/fa";
-import IBSidebar from "../IbSidebar";
-import IBNavbar from "../IbNavbar";
+import IBSidebar from "../IBSidebar";
+import IBNavbar from "../IBNavbar";
 import uploadIcon from "../../../assets/img/kyc/cloud-upload.png";
 import idCardIcon from "../../../assets/img/ib/kyc/idImage.svg";
 import profile from "../../../assets/img/ib/kyc/profile.png";
 import { useAuth } from "../../context/AuthContext";
-import axios from "axios";
+import axios from "../../../services/api";
 import { BACKEND_API_URL } from "../../../api/config";
 import { toast } from "react-toastify";
 import { useTheme } from "../../../context/ThemeContext";
@@ -545,7 +545,7 @@ const IBKYC = () => {
           </div>
           <div className="flex justify-center items-center">
             <button className={
-              `bg-orange-500 px-4 py-2 text-2xl text-white rounded-lg mt-5 cursor-pointer flex justify-center ${!canSubmit ? "opacity-50 cursor-not-allowed" : ""}`}
+              `bg-blue-500 px-4 py-2 text-2xl text-white rounded-lg mt-5 cursor-pointer flex justify-center ${!canSubmit ? "opacity-50 cursor-not-allowed" : ""}`}
               onClick={submitKYC} disabled={!canSubmit || loading}>
                 {loading && <FaSpinner className="animate-spin text-white text-lg mt-1.5 gap-2" />}
                <span> {loading ? "Uploading..." : "Submit"}</span></button>

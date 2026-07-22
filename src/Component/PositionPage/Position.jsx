@@ -4,7 +4,7 @@ import dwnimg from "../../assets/img/dollar/download.svg"
 import Logo from "../../assets/img/logo/Doin FX.svg";
 import { Link, useNavigate } from "react-router-dom";
 import { User, Menu, X ,ArrowLeft } from "lucide-react";
-import axios from 'axios';
+import axios from '../../services/api';
 import { useAuth } from '../context/AuthContext';
 import "jspdf-autotable";
 import jsPDF from 'jspdf';
@@ -219,7 +219,7 @@ const downloadPDF = () => {
       )}
 
       {/* Main Content */}
-      <div className='md:ml-60 lg:ml-65 xl:ml-64 md:mt-4 flex flex-col gap-5 pb-20'>
+      <div className='md:ml-60 lg:ml-64 md:mt-4 flex flex-col gap-5 pb-20'>
         {/* Header with Back Icon and Clickable Title */}
         <div className='flex justify-between items-center'>
           <div className=" flex items-center gap-3">
@@ -281,7 +281,8 @@ const downloadPDF = () => {
 
           {/* Download Button */}
             {accountType !== "DEMO" && (
-            <button className='flex items-center justify-center gap-2 bg-blue-400 px-4 py-2 w-full md:w-max rounded-lg hover:bg-blue-500 transition' onClick={downloadPDF}>
+            <button className='flex items-center justify-center gap-2 bg-gray-300 px-4 py-2 w-full md:w-max rounded-lg hover:bg-gray-3
+            00 transition' onClick={downloadPDF}>
             <img src={dwnimg} alt="Download" className='w-5 h-5' />
             <p className='text-xs lg:text-sm font-bold '>Download CSV</p>
           </button>
@@ -401,7 +402,7 @@ const downloadPDF = () => {
               </h2>
 
               {/* Details Grid */}
-              <div className="grid grid-cols-2 gap-3 text-md p-8 border-t-2 border-orange-300">
+              <div className="grid grid-cols-2 gap-3 text-md p-8 border-t-2 border-gray-300">
 
                 <p className="font-semibold">Position ID:</p>
                 <p>{selectedTrade.trade_id}</p>

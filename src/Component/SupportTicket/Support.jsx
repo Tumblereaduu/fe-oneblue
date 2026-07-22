@@ -15,12 +15,15 @@ import { BACKEND_API_URL } from "../../api/config";
 import DoinDashboardSidebar from "../DoinDashboardSidebar";
 import NavbarForAccount from "../NavbarForAccount";
 import { FaSpinner } from "react-icons/fa";
+import { getDepositSource } from '../../utils/depositSource';
 
 const Support = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
   const { state } = useLocation();
   const subject = state?.subject || "";
+  // Get ticket source (website or mobile_app)
+  const ticketSource = getDepositSource();
 
   const [frontFile, setFrontFile] = useState(null);
   const [description, setDescription] = useState("");
@@ -63,6 +66,8 @@ const Support = () => {
     formData.append("subject", selectedTopic);
     formData.append("message", description);
     formData.append("message_img", frontFile);
+    // Append ticket source to track if from website or mobile app
+    formData.append("ticket_source", ticketSource);
 
     try {
       const res = await fetch(`${BACKEND_API_URL}/support`, {

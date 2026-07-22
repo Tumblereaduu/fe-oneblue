@@ -2,7 +2,7 @@ import { X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
-import AdminSidenav from "../../Admin/AdminSidenav";
+import AdminLayout from "../../Admin/AdminLayout";
 import { Slide, ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { BACKEND_API_URL } from "../../../api/config";
@@ -37,11 +37,13 @@ const AdminIBDepositReply = () => {
 
   if (!deposit) {
     return (
-      <div className="flex items-center justify-center h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
-        <div className="bg-white/10 backdrop-blur-xl rounded-2xl shadow-xl w-full max-w-md mx-4 p-6 text-center">
-          Loading Transfer details...
+      <AdminLayout>
+        <div className="flex items-center justify-center h-screen text-white">
+          <div className="bg-white/10 backdrop-blur-xl rounded-2xl shadow-xl w-full max-w-md mx-4 p-6 text-center">
+            Loading Transfer details...
+          </div>
         </div>
-      </div>
+      </AdminLayout>
     );
   }
 
@@ -118,9 +120,8 @@ const AdminIBDepositReply = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-hidden">
+    <AdminLayout>
       <ToastContainer position="top-right" autoClose={2000} hideProgressBar={false} newestOnTop closeOnClick rtl={false} pauseOnFocusLoss draggable pauseOnHover theme="dark" transition={Slide} />
-      <AdminSidenav />
 
       <div className="flex-1 flex items-center justify-center p-6 relative z-10">
         <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl w-full max-w-3xl p-6 animate-fadeIn text-white">
@@ -287,7 +288,7 @@ const AdminIBDepositReply = () => {
 
 
       </div>
-    </div>
+    </AdminLayout>
   );
 };
 

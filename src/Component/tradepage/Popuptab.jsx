@@ -88,9 +88,10 @@ useEffect(()=>{
 
  const LEVERAGE = 100;
  let CONTRACT_SIZE = 100000;
- if(rawSymbol === "XAUUSD" || rawSymbol === 'XPDUSD') CONTRACT_SIZE = 100;
+ if(rawSymbol === "XAUUSD" || rawSymbol === 'XPDUSD' || rawSymbol === 'XPTUSD') CONTRACT_SIZE = 100;
  if(rawSymbol === 'XCUUSD') CONTRACT_SIZE = 2300;
  if(rawSymbol === 'XAGUSD') CONTRACT_SIZE = 5000;
+ if(rawSymbol === 'DXY' || rawSymbol ==='USOIL'|| rawSymbol ==='UKOIL') CONTRACT_SIZE = 1000;
  if(BINANCE_PAIR.includes(rawSymbol)) CONTRACT_SIZE = 1;
 
   const price = currentPrice || 1;
@@ -315,7 +316,7 @@ const handlePlaceOrderClick = async () => {
             }`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-5 py-4">
+            <div className="flex items-center justify-between px-4 py-1.5">
               <div className="flex items-center space-x-3">
                 <img
                   src={PairIcons[cleanSymbol]}
@@ -354,7 +355,7 @@ const handlePlaceOrderClick = async () => {
             </div>
 
             <div
-              className={`flex border-b text-sm ${
+              className={`flex border-b md:text-xs xl:text-sm ${
                 isDark ? "border-gray-700" : "border-gray-300"
               }`}
             >
@@ -364,7 +365,7 @@ const handlePlaceOrderClick = async () => {
                   tab === "market"
                     ? isDark
                       ? "border-b-2 border-gray-400 text-gray-300"
-                      : "border-b-2 border-orange-400 text-orange-500"
+                      : "border-b-2 border-blue-400 text-blue-500"
                     : isDark
                     ? "text-gray-500"
                     : "text-gray-700"
@@ -379,7 +380,7 @@ const handlePlaceOrderClick = async () => {
                   tab === "advanced"
                     ? isDark
                       ? "border-b-2 border-gray-400 text-gray-300"
-                      : "border-b-2 border-orange-400 text-orange-500"
+                      : "border-b-2 border-blue-400 text-blue-500"
                     : isDark
                     ? "text-gray-500"
                     : "text-gray-700"
@@ -394,7 +395,7 @@ const handlePlaceOrderClick = async () => {
                   tab === "limit"
                     ? isDark
                       ? "border-b-2 border-gray-400 text-gray-300"
-                      : "border-b-2 border-orange-400 text-orange-500"
+                      : "border-b-2 border-blue-400 text-blue-500"
                     : isDark
                     ? "text-gray-500"
                     : "text-gray-700"
@@ -405,7 +406,7 @@ const handlePlaceOrderClick = async () => {
             </div>
 
             <div className="">
-              <div className="px-1.5 py-4 space-y-5">
+              <div className="px-1.5 md:py-1 xl:py-4 md:space-y-2 xl:space-y-5 ">
                 {(tab === "market" || tab === "limit") && (
                   <>
                     {tab === "limit" && (
@@ -418,7 +419,7 @@ const handlePlaceOrderClick = async () => {
                           Open Price
                         </label>
                         <div
-                          className={`flex mt-1 border rounded-lg overflow-hidden ${
+                          className={`w-full flex mt-1 border rounded-lg overflow-hidden ${
                             isDark ? "border-gray-600" : "border-gray-400"
                           }`}
                         >
@@ -429,13 +430,13 @@ const handlePlaceOrderClick = async () => {
                             min="0.01"
                             onBlur={handleTriggerBlur}
                             step={PRICE_STEP}
-                            className={`flex-1 py-2 text-center outline-none border-none ${
+                            className={`w-full px-2 py-1.5 text-center outline-none border-none ${
                               isDark ? "bg-transparent text-white" : ""
                             }`}
                           />
                           <button
                             onClick={handleTriggerDecrement}
-                            className={`mr-1 px-1.5 py-2 border-l flex items-center justify-center ${
+                            className={`px-2 py-1.5 border-l flex items-center justify-center ${
                               isDark
                                 ? "border-gray-600 text-gray-300"
                                 : "border-gray-400"
@@ -445,7 +446,7 @@ const handlePlaceOrderClick = async () => {
                           </button>
                           <button
                             onClick={handleTriggerIncrement}
-                            className={`mr-1 px-1.5 py-2 border-l flex items-center justify-center ${
+                            className={`px-2 py-1.5 border-l flex items-center justify-center ${
                               isDark
                                 ? "border-gray-600 text-gray-300"
                                 : "border-gray-400"
@@ -476,13 +477,13 @@ const handlePlaceOrderClick = async () => {
                           type="number"
                           min={mini}
                           step={steps}
-                          className={`flex-1 py-2 text-center outline-none border-none ${
+                          className={`w-full flex-1 py-1.5 text-center outline-none border-none ${
                             isDark ? "bg-transparent text-white" : ""
                           }`}
                         />
                         <button
                           onClick={handleLotDecrement}
-                          className={`mr-1 px-1.5 py-2 border-l flex items-center justify-center ${
+                          className={`px-2 py-1.5 border-l flex items-center justify-center ${
                             isDark
                               ? "border-gray-600 text-gray-300"
                               : "border-gray-400"
@@ -492,7 +493,7 @@ const handlePlaceOrderClick = async () => {
                         </button>
                         <button
                           onClick={handleLotIncrement}
-                          className={`mr-1 px-1.5 py-2 border-l flex items-center justify-center ${
+                          className={` px-2 py-1.5 border-l flex items-center justify-center ${
                             isDark
                               ? "border-gray-600 text-gray-300"
                               : "border-gray-400"
@@ -514,7 +515,7 @@ const handlePlaceOrderClick = async () => {
                       {!showTP ? (
                         <button
                           onClick={() => setShowTP(true)}
-                          className={`w-full flex justify-between items-center px-3 py-2 rounded-lg text-sm font-medium mt-1 ${
+                          className={`w-full flex justify-between items-center px-3 py-2 rounded-lg text-sm font-medium mt- ${
                             isDark
                               ? "bg-[#141D22] border border-gray-700 text-gray-400"
                               : "bg-gray-100 border border-white/10 text-gray-600"
@@ -523,7 +524,7 @@ const handlePlaceOrderClick = async () => {
                           Take Profit
                           <Plus
                             size={16}
-                            className="text-white bg-orange-400 rounded-2xl"
+                            className="text-white bg-blue-400 rounded-2xl"
                           />
                         </button>
                       ) : (
@@ -619,7 +620,7 @@ const handlePlaceOrderClick = async () => {
                           Stop Loss
                           <Plus
                             size={16}
-                            className="text-white bg-orange-400 rounded-2xl"
+                            className="text-white bg-blue-400 rounded-2xl"
                           />
                         </button>
                       ) : (
@@ -630,14 +631,25 @@ const handlePlaceOrderClick = async () => {
                         >
                           <input
                             value={slMode === "price" ? sl : sl_pnl}
-                            onChange={(e) => {
-                              let val = e.target.value.replace(/^-+/, "");
-                              if (val !== "") {
-                                val = "-" + val;
-                              }
+                              onChange={(e) => {
+                              let val = e.target.value;
+
                               setSlError("");
-                              if (slMode === "price") setSL(val);
-                              else setSlPnl(val);
+
+                              if (slMode === "price") {
+                                // Price mode: allow normal positive decimal value
+                                val = val.replace(/[^0-9.]/g, "");
+                                setSL(val);
+                              } else {
+                                // PnL mode: always store as a negative value
+                                val = val.replace(/[^0-9.]/g, "");
+
+                                if (val !== "") {
+                                  val = `-${val}`;
+                                }
+
+                                setSlPnl(val);
+                              }
                             }}
                             type="text"
                             inputMode="decimal"
@@ -700,8 +712,8 @@ const handlePlaceOrderClick = async () => {
                 )}
 
                 {tab === "advanced" && (
-                  <div className="grid grid-cols-1 gap-4">
-                    <div className="space-y-5">
+                  <div className="grid grid-cols-1  md:space-y-2 xl:space-y-5">
+                    <div className="space-y-2">
                       <div>
                         <label
                           className={`text-xs font-bold ${
@@ -711,7 +723,7 @@ const handlePlaceOrderClick = async () => {
                           Open Price
                         </label>
                         <div
-                          className={`flex items-center mt-1 border rounded-lg overflow-hidden ${
+                          className={`w-full flex mt-1 border rounded-lg overflow-hidden ${
                             isDark ? "border-gray-600" : "border-gray-400"
                           }`}
                         >
@@ -721,14 +733,14 @@ const handlePlaceOrderClick = async () => {
                             min="0.01"
                             onChange={handleTriggerChange}
                             step={PRICE_STEP}
-                            className={`w-full px-3 py-2 text-center outline-none border-none ${
+                            className={`w-full px-2 py-1.5 text-center outline-none border-none ${
                               isDark ? "bg-transparent text-white" : ""
                             }`}
                           />
 
                           <button
                             onClick={handleTriggerDecrement}
-                            className={`mr-1 px-1.5 py-3.5 border-l flex items-center justify-center ${
+                            className={`px-2 py-1.5 border-l flex items-center justify-center ${
                               isDark
                                 ? "border-gray-600 text-gray-300"
                                 : "border-gray-400"
@@ -738,7 +750,7 @@ const handlePlaceOrderClick = async () => {
                           </button>
                           <button
                             onClick={handleTriggerIncrement}
-                            className={`mr-1 px-1.5 py-3.5 border-l flex items-center justify-center ${
+                            className={`px-2 py-1.5 border-l flex items-center justify-center ${
                               isDark
                                 ? "border-gray-600 text-gray-300"
                                 : "border-gray-400"
@@ -768,14 +780,14 @@ const handlePlaceOrderClick = async () => {
                             type="number"
                             min={mini}
                             step={steps}
-                            className={`w-full px-3 py-2 text-center outline-none border-none ${
+                            className={`w-full px-3 py-1.5 text-center outline-none border-none ${
                               isDark ? "bg-transparent text-white" : ""
                             }`}
                           />
 
                           <button
                             onClick={handleLotDecrement}
-                            className={`mr-1 px-1.5 py-2 border-l flex items-center justify-center ${
+                            className={` px-2 py-1.5 border-l flex items-center justify-center ${
                               isDark
                                 ? "border-gray-600 text-gray-300"
                                 : "border-gray-400"
@@ -785,7 +797,7 @@ const handlePlaceOrderClick = async () => {
                           </button>
                           <button
                             onClick={handleLotIncrement}
-                            className={`mr-1 px-1.5 py-2 border-l flex items-center justify-center ${
+                            className={`px-2 py-1.5 border-l flex items-center justify-center ${
                               isDark
                                 ? "border-gray-600 text-gray-300"
                                 : "border-gray-400"
@@ -797,7 +809,7 @@ const handlePlaceOrderClick = async () => {
                       </div>
                     </div>
 
-                    <div className="space-y-5">
+                    <div className=" md:space-y-2 xl:space-y-5 -mt-1">
                       <div>
                         <label
                           className={`flex mt-2.5 text-xs font-bold ${
@@ -809,7 +821,7 @@ const handlePlaceOrderClick = async () => {
                         {!showTP ? (
                           <button
                             onClick={() => setShowTP(true)}
-                            className={`w-full flex justify-between items-center px-3 py-2 rounded-lg text-sm font-medium mt-1 ${
+                            className={`w-full flex justify-between items-center px-3 py-2 rounded-lg text-sm font-medium mt-0.5 ${
                               isDark
                                 ? "bg-[#141D22] border border-gray-700 text-gray-400"
                                 : "bg-gray-100 border border-white/10 text-gray-600"
@@ -818,12 +830,12 @@ const handlePlaceOrderClick = async () => {
                             Take Profit
                             <Plus
                               size={16}
-                              className="text-white bg-orange-400 rounded-2xl"
+                              className="text-white bg-blue-400 rounded-2xl"
                             />
                           </button>
                         ) : (
                           <div
-                            className={`flex mt-1 border rounded-lg overflow-hidden ${
+                            className={`flex mt-1.5 border rounded-lg overflow-hidden ${
                               isDark ? "border-gray-600" : "border-gray-400"
                             }`}
                           >
@@ -916,7 +928,7 @@ const handlePlaceOrderClick = async () => {
                             Stop Loss
                             <Plus
                               size={16}
-                              className="text-white bg-orange-400 rounded-2xl"
+                              className="text-white bg-blue-400 rounded-2xl"
                             />
                           </button>
                         ) : (
@@ -927,14 +939,25 @@ const handlePlaceOrderClick = async () => {
                           >
                             <input
                               value={slMode === "price" ? sl : sl_pnl}
-                              onChange={(e) => {
-                                let val = e.target.value.replace(/^-+/, "");
-                                if (val !== "") {
-                                  val = "-" + val;
-                                }
+                                onChange={(e) => {
+                                let val = e.target.value;
+
                                 setSlError("");
-                                if (slMode === "price") setSL(val);
-                                else setSlPnl(val);
+
+                                if (slMode === "price") {
+                                  // Price mode: allow normal positive decimal value
+                                  val = val.replace(/[^0-9.]/g, "");
+                                  setSL(val);
+                                } else {
+                                  // PnL mode: always store as a negative value
+                                  val = val.replace(/[^0-9.]/g, "");
+
+                                  if (val !== "") {
+                                    val = `-${val}`;
+                                  }
+
+                                  setSlPnl(val);
+                                }
                               }}
                               type="text"
                               inputMode="decimal"

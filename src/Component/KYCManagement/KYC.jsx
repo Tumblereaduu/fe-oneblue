@@ -12,7 +12,7 @@ import Sidebar from "../UnusedFiles/Sidebar";
 import Navebar from "../UnusedFiles/Navbar";
 import Popup from "./Popup";
 import { useAuth } from "../context/AuthContext";
-import axios from "axios";
+import axios from "../../services/api";
 import "react-toastify/dist/ReactToastify.css";
 import { Slide, ToastContainer, toast } from "react-toastify";
 import { BACKEND_API_URL } from "../../api/config";
@@ -100,6 +100,7 @@ const KYC = () => {
       resident_permit: "Resident Permit",
       bank_statement: "Bank Statement",
       bank_front: "Bank Passbook Front Page",
+      any_identity_document: "Any Identity Document",
     };
     return labels[value] || "Select Document";
   };
@@ -473,6 +474,7 @@ const KYC = () => {
                         <option value="pan card">PAN Card</option>
                         <option value="voter id">Voter Card</option>
                         <option value="passport">Passport</option>
+                        <option value="any identity document">Any Identity Document</option>
                       </select>
                       <FaChevronDown className={`absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none transition-colors duration-200 ${isDark ? dk.chevron : "text-gray-600"}`} />
                     </div>

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import AdminSidenav from "../Admin/AdminSidenav";
+import AdminLayout from "../Admin/AdminLayout";
 import axios from "axios";
 import { Eye, EyeOff } from "lucide-react";
 import { toast, ToastContainer } from "react-toastify";
@@ -87,38 +87,37 @@ const AddUserFrontend = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-hidden">
-      <AdminSidenav />
-
-      <div className="flex-1 p-8 mt-20 relative z-10">
+    <AdminLayout>
+      <ToastContainer position="top-right" autoClose={3000} theme="dark" />
+      <div className="flex-1 p-2 sm:p-4 md:p-8 relative z-10">
         <h3 className="text-3xl font-semibold mb-8 text-center text-white/90">Add Users</h3>
 
-        <div className="max-w-lg mx-auto bg-white/10 backdrop-blur-xl border border-white/20 p-8 rounded-3xl shadow-2xl space-y-4 animate-fade-in">
+        <div className="max-w-lg mx-auto bg-white/10 backdrop-blur-xl border border-white/20 p-4 sm:p-6 md:p-8 rounded-3xl shadow-2xl space-y-4 animate-fade-in w-full">
           {[{ label: "Username", name: "user_name", type: "text" },
             { label: "Email", name: "email", type: "email" }].map((field) => (
             <div key={field.name} className="flex flex-col">
-              <label className="mb-1 text-sm text-white/70">{field.label}:</label>
+              <label className="mb-1 text-xs sm:text-sm text-white/70">{field.label}:</label>
               <input
                 type={field.type}
                 name={field.name}
                 value={formData[field.name]}
                 onChange={handleChange}
                 placeholder={`Enter ${field.label}`}
-                className="border border-white/20 rounded-xl px-3 py-2 bg-white/10 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-cyan-400 transition-all duration-200"
+                className="border border-white/20 rounded-xl px-3 py-2 bg-white/10 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-cyan-400 transition-all duration-200 text-sm w-full"
               />
             </div>
           ))}
 
           {/* Password field with toggle */}
           <div className="flex flex-col relative">
-            <label className="mb-1 text-sm text-white/70">Password:</label>
+            <label className="mb-1 text-xs sm:text-sm text-white/70">Password:</label>
             <input
               type={showPassword ? "text" : "password"}
               name="password"
               value={formData.password}
               onChange={handleChange}
               placeholder="Enter Password"
-              className="border border-white/20 rounded-xl px-3 py-2 bg-white/10 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-cyan-400 pr-10"
+              className="border border-white/20 rounded-xl px-3 py-2 bg-white/10 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-cyan-400 pr-10 text-sm w-full"
             />
             <span
               className="absolute right-3 top-9 cursor-pointer text-white/70 hover:text-white"
@@ -130,14 +129,14 @@ const AddUserFrontend = () => {
 
           {/* Confirm Password field with toggle */}
           <div className="flex flex-col relative">
-            <label className="mb-1 text-sm text-white/70">Confirm Password:</label>
+            <label className="mb-1 text-xs sm:text-sm text-white/70">Confirm Password:</label>
             <input
               type={showConfirmPassword ? "text" : "password"}
               name="confirm_password"
               value={formData.confirm_password}
               onChange={handleChange}
               placeholder="Confirm Password"
-              className="border border-white/20 rounded-xl px-3 py-2 bg-white/10 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-cyan-400 pr-10"
+              className="border border-white/20 rounded-xl px-3 py-2 bg-white/10 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-cyan-400 pr-10 text-sm w-full"
             />
             <span
               className="absolute right-3 top-9 cursor-pointer text-white/70 hover:text-white"
@@ -152,14 +151,14 @@ const AddUserFrontend = () => {
             { label: "WhatsApp Number", name: "whatsapp", type: "text" },
           ].map((field) => (
             <div key={field.name} className="flex flex-col">
-              <label className="mb-1 text-sm text-white/70">{field.label}:</label>
+              <label className="mb-1 text-xs sm:text-sm text-white/70">{field.label}:</label>
               <input
                 type={field.type}
                 name={field.name}
                 value={formData[field.name]}
                 onChange={handleChange}
                 placeholder={`Enter ${field.label}`}
-                className="border border-white/20 rounded-xl px-3 py-2 bg-white/10 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-cyan-400 transition-all duration-200"
+                className="border border-white/20 rounded-xl px-3 py-2 bg-white/10 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-cyan-400 transition-all duration-200 text-sm w-full"
               />
             </div>
           ))}
@@ -201,12 +200,7 @@ const AddUserFrontend = () => {
           </button>
         </div>
       </div>
-
-      {/* Background glowing orbs for depth */}
-      {/* <div className="absolute top-20 right-40 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-20 left-40 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl"></div> */}
-      <ToastContainer position="top-right" autoClose={3000} theme="dark" />
-    </div>
+    </AdminLayout>
   );
 };
 
