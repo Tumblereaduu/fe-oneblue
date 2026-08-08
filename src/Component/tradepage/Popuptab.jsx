@@ -473,11 +473,19 @@ const handlePlaceOrderClick = async () => {
                       >
                         <input
                           value={lot}
-                          onChange={handleLotChange}
-                          type="number"
+                          onChange={(e) => {
+                            const value = e.target.value;
+
+                            // Allow empty value, integers, and up to 2 decimal places
+                            if (/^\d*\.?\d{0,2}$/.test(value)) {
+                              setLot(value);
+                            }
+                          }}
+                          type="text"
+                          inputMode="decimal"
                           min={mini}
                           step={steps}
-                          className={`w-full flex-1 py-1.5 text-center outline-none border-none ${
+                          className={`w-full px-3 py-1.5 text-center outline-none border-none ${
                             isDark ? "bg-transparent text-white" : ""
                           }`}
                         />
@@ -776,8 +784,16 @@ const handlePlaceOrderClick = async () => {
                         >
                           <input
                             value={lot}
-                            onChange={handleLotChange}
-                            type="number"
+                            onChange={(e) => {
+                              const value = e.target.value;
+
+                              // Allow empty value, integers, and up to 2 decimal places
+                              if (/^\d*\.?\d{0,2}$/.test(value)) {
+                                setLot(value);
+                              }
+                            }}
+                            type="text"
+                            inputMode="decimal"
                             min={mini}
                             step={steps}
                             className={`w-full px-3 py-1.5 text-center outline-none border-none ${

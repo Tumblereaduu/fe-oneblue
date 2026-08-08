@@ -117,17 +117,17 @@ const InstrumentSidebar = ({
   }, [activeTab]);
   // ─── Tab definitions — 12 tabs in order ───
   const tabs = [
-    { id: "favourites", label: "Favourites" },
-    { id: "mosttraded", label: "Most Traded" },
-    { id: "majors", label: "Majors" },
-    { id: "minors", label: "Minors" },
-    { id: "forex", label: "Forex" },
-    { id: "metals", label: "Metals" },
-    { id: "crypto", label: "Crypto" },
-    { id: "indices", label: "Indices" },
-    { id: "energy", label: "Energy" },
-    { id: "stocks", label: "Stocks" },
-    { id: "populars", label: "Populars" },
+    { id: "favourites", label: "Fav", icon: Star, isLucide:true },
+    { id: "mosttraded", label: "Most Traded", icon: popularIcon },
+    { id: "majors", label: "Majors", icon: majorIcon },
+    { id: "minors", label: "Minors", icon: minorIcon },
+    { id: "forex", label: "Forex", icon: forexIcon },
+    { id: "metals", label: "Metals", icon: goldIcon },
+    { id: "crypto", label: "Crypto", icon: bitcoinIcon },
+    { id: "indices", label: "Indices", icon: indicesIcon },
+    { id: "energy", label: "Energy", icon: oilIcon },
+    { id: "stocks", label: "Stocks", icon: stocksIcon },
+    // { id: "populars", label: "Populars", icon: popularIcon },
     { id: "all", label: "All" },
   ];
   // ─── Map quick tab id to category name ───
@@ -480,10 +480,10 @@ const InstrumentSidebar = ({
 
   return (
     <aside
-      className={`flex flex-col md:border-r-4 transition-colors duration-300
+      className={`flex flex-col md:border-r-3 transition-colors duration-300
         ${isMobileView ? "absolute mt-16 inset-0 z-10 w-full pb-18" : "w-75"} 
         ${isMobileView && !showSidebarMobile ? "hidden" : "flex"}
-        ${isDark ? `${dk.pageBg} ${dk.border}` : "bg-[#FFFFFF] border-blue-300"}`}
+        ${isDark ? `${dk.pageBg} ${dk.border}` : "bg-[#FFFFFF] border-gray-300"}`}
     >
       {/* Search Bar */}
       {!hideFavourites && (
@@ -503,7 +503,7 @@ const InstrumentSidebar = ({
           </div>
 
           {/* 🔹 Tabs — arranged in a 3-column grid (3 3 3 layout) */}
-          <div className={`grid grid-cols-3 gap-2 p-2 transition-colors duration-300 ${isDark ? dk.card : "bg-[#FFFFFF]"} border-b ${isDark ? "border-[#2A3640]" : "border-[#1877F2]"}`}>
+          {/* <div className={`grid grid-cols-3 gap-2 p-2 transition-colors duration-300 ${isDark ? dk.card : "bg-[#FFFFFF]"} border-b ${isDark ? "border-[#2A3640]" : "border-[#1877F2]"}`}>
             {visibleTabs.map((tab) => (
               <button
                 key={tab.id}
@@ -526,6 +526,67 @@ const InstrumentSidebar = ({
                 {tab.label}
               </button>
             ))}
+          </div> */}
+
+          {/* Tabs */}
+          <div
+            className={`flex flex-wrap justify-around gap-1 p-1 ${
+              isDark ? "bg-[#1A2027]" : "bg-white"
+            } border-b ${
+              isDark ? "border-[#2A3640]" : "border-gray-200"
+            }`}
+          >
+            {visibleTabs.map((tab) => {
+              const isActive = sidebarTab === tab.id;
+
+              return (
+
+                <button
+                  key={tab.id}
+                  onClick={() => {
+                    setSidebarTab(tab.id);
+
+                    if (tab.id === "favourites" || tab.id === "all") {
+                      setActiveTab(tab.id);
+                    }
+                  }}
+                  className={`
+                    min-w-[60px]
+                    h-6
+                    px-1
+                    rounded-md
+                    border
+                    text-[12.5px]
+                    font-medium
+                    transition-all
+                    duration-200
+                    ${
+                      isActive
+                        ? "bg-[#EEF3FF] border-[#b9cffc] text-[#1F3FBF]"
+                        : isDark
+                        ? "bg-[#202B36] border-[#3A4652] text-white"
+                        : "bg-white border-gray-300 text-black hover:bg-gray-50"
+                    }
+                  `}
+                >
+                  <div className="flex items-center justify-center">
+                      {/* Icon */}
+                      {tab.icon &&
+                        (tab.isLucide ? (
+                          <tab.icon size={14} />
+                        ) : (
+                          <img
+                            src={tab.icon}
+                            alt={tab.label}
+                            className="w-4 h-4 object-contain mr-0.5"
+                          />
+                        ))}
+
+                      <span>{tab.label}</span>
+                  </div>
+                </button>
+              );
+            })}
           </div>
 
           {/* Main Scrollable Content */}
@@ -589,7 +650,7 @@ const InstrumentSidebar = ({
                           <div className="flex items-center gap-2">
                             <img src={PairIcons[item.symbol] || forexIcon} alt={item.symbol} className="w-7 h-7" />
                             <div>
-                              <h4 className={`text-sm font-semibold transition-colors duration-200 ${isDark ? dk.value : "text-[#1877F2]"}`}>
+                              <h4 className={`text-sm font-semibold transition-colors duration-200 ${isDark ? dk.value : "text-[#000000]"}`}>
                                 {item.symbol}
                               </h4>
                             </div>
@@ -600,7 +661,7 @@ const InstrumentSidebar = ({
                               <span className={`text-sm font-semibold block transition-colors duration-200 ${isDark ? dk.value : "text-[#1877F2]"}`}>
                                 {livePrice ? livePrice : "_"}
                               </span>
-                              <span className={`text-[11px] block transition-colors duration-200 ${isDark ? dk.muted : "text-[#1877F2]/60"}`}>
+                              <span className={`text-[11px] block transition-colors duration-200 ${isDark ? dk.muted : "text-[#000000]/50"}`}>
                                 L: {lowPrice} H: {highPrice}
                               </span>
                             </div>

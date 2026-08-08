@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom";
 import axios from "axios";
 import AdminLayout from "../Admin/AdminLayout";
 import { BACKEND_API_URL } from "../../api/config";
-import { ChevronUp, ChevronDown } from "lucide-react";
+import { ChevronUp, ChevronDown, X, Plus } from "lucide-react";
 import { formatUTC } from "../../api/trade/date";
 import { de } from "date-fns/locale";
 import toast from "react-hot-toast";
@@ -22,6 +22,31 @@ import toast from "react-hot-toast";
       const [scrollDirection, setScrollDirection] = useState("down");
       const [pnlAdd, setPnlAdd] = useState("");
       const [statusFilter, setStatusFilter] = useState("All");
+      // Single spread (backward compat) — Spread state for individual user (single spread - kept for backward compat)
+      const [spreadValue, setSpreadValue] = useState("");
+      const [spreadLoading, setSpreadLoading] = useState(false);
+      // Per-pair spread management states
+      const [spreadInputs, setSpreadInputs] = useState({});
+      const [pairSpreadLoading, setPairSpreadLoading] = useState({});
+
+    // Add Spread modal states
+    const [showAddSpreadModal, setShowAddSpreadModal] = useState(false);
+    const [addSymbol, setAddSymbol] = useState("");
+    const [addSpreadVal, setAddSpreadVal] = useState("");
+    const [addCommission, setAddCommission] = useState("");
+    const [addCategory, setAddCategory] = useState([]);
+    const [addSpreadLoading, setAddSpreadLoading] = useState(false);
+
+    const addCategories = [
+      "Most Traded", "Majors", "Minors", "Forex",
+      "Metals", "Crypto", "Indices", "Energy", "Stocks", "All",
+    ];
+
+    const toggleAddCategory = (val) => {
+      setAddCategory((prev) =>
+        prev.includes(val) ? prev.filter((c) => c !== val) : [...prev, val]
+      );
+    };
 
     const applyPNL = (type)=>{
       setActionData((prev)=>{
@@ -36,6 +61,132 @@ import toast from "react-hot-toast";
       setPnlAdd("");
     }
 
+    // Update spread for individual user (single spread - kept for backward compat)
+    // const updateSpread = async () => {
+    //   if (spreadValue === "" || spreadValue === null) {
+    //     toast.error("Please enter a spread value");
+    //     return;
+    //   }
+    //   const numSpread = Number(spreadValue);
+    //   if (isNaN(numSpread) || numSpread < 0) {
+    //     toast.error("Spread must be a valid non-negative number");
+    //     return;
+    //   }
+
+    //   setSpreadLoading(true);
+    //   try {
+    //     const res = await axios.put(`${BACKEND_API_URL}/spread/user/spread/${id}`, {
+    //       spread: numSpread
+    //     });
+    //     if (res.data.status === "success") {
+    //       toast.success(res.data.message || "Spread updated successfully");
+    //       // Update local state
+    //       setUserData(prev => ({ ...prev, spread: numSpread }));
+    //       setSpreadValue("");
+    //     } else {
+    //       toast.error(res.data.message || "Failed to update spread");
+    //     }
+    //   } catch (err) {
+    //     console.error("updateSpread error:", err);
+    //     toast.error(err.response?.data?.message || "Failed to update spread");
+    //   } finally {
+    //     setSpreadLoading(false);
+    //   }
+    // };
+
+    // ============ PER-PAIR SPREAD MANAGEMENT FUNCTIONS ============
+
+    // Set individual spread for a specific pair
+    const handleSetSpread = async (spreadId, symbol) => {
+      const value = spreadInputs[spreadId];
+      if (!value) {
+        toast.error("Please enter a spread value");
+        return;
+      }
+      const numValue = Number(value);
+      if (isNaN(numValue) || numValue < 0) {
+        toast.error("Spread must be a valid non-negative number");
+        return;
+      }
+      setPairSpreadLoading(prev => ({ ...prev, [spreadId]: true }));
+      try {
+        const res = await axios.put(`${BACKEND_API_URL}/spread/user-spreads/${id}`, {
+          spread_id: spreadId,
+          symbol: symbol,
+          spread: numValue
+        });
+        if (res.data.status === "success") {
+          toast.success(`${symbol} spread set to ${numValue} pips`);
+          setSpreadInputs(prev => ({ ...prev, [spreadId]: "" }));
+          // Refresh the spread setting table
+          fetchDetails("Spread Setting");
+        } else {
+          toast.error(res.data.message || "Failed to update");
+        }
+      } catch (err) {
+        console.error("handleSetSpread error:", err);
+        toast.error(err.response?.data?.message || "Failed to update spread");
+      } finally {
+        setPairSpreadLoading(prev => ({ ...prev, [spreadId]: false }));
+      }
+    };
+
+    // Reset individual spread to global default
+    const handleResetSpread = async (spreadId, symbol) => {
+      setPairSpreadLoading(prev => ({ ...prev, [spreadId]: true }));
+      try {
+        const res = await axios.delete(`${BACKEND_API_URL}/spread/user-spreads/${id}/${spreadId}`);
+        if (res.data.status === "success") {
+          toast.success(`${symbol} spread reset to global default`);
+          // Refresh the spread setting table
+          fetchDetails("Spread Setting");
+        } else {
+          toast.error(res.data.message || "Failed to reset");
+        }
+      } catch (err) {
+        console.error("handleResetSpread error:", err);
+        toast.error(err.response?.data?.message || "Failed to reset spread");
+      } finally {
+        setPairSpreadLoading(prev => ({ ...prev, [spreadId]: false }));
+      }
+    };
+
+    // ============ PER-PAIR SPREAD MANAGEMENT FUNCTIONS END ============
+
+    // Add new spread — uses your existing /spread/addspread endpoint
+    const handleAddSpread = async (e) => {
+      e.preventDefault();
+      if (!addSymbol || !addSpreadVal || addCategory.length === 0) {
+        toast.error("Please fill Symbol, Spread and select at least one Category");
+        return;
+      }
+      setAddSpreadLoading(true);
+      try {
+        const res = await axios.post(`${BACKEND_API_URL}/spread/addspread`, {
+          symbol: addSymbol.toUpperCase(),
+          spread: addSpreadVal,
+          ib_commission_percentage: addCommission || "0",
+          category: addCategory,
+        });
+        if (res.data.status === "success" || res.data.message) {
+          toast.success(res.data.message || "Spread added successfully!");
+          setAddSymbol("");
+          setAddSpreadVal("");
+          setAddCommission("");
+          setAddCategory([]);
+          setShowAddSpreadModal(false);
+          if (activeAction === "Spread Setting") fetchDetails("Spread Setting");
+        } else {
+          toast.error(res.data.message || "Failed to add spread");
+        }
+      } catch (err) {
+        console.error("handleAddSpread error:", err);
+        toast.error(err.response?.data?.message || "Something went wrong");
+      } finally {
+        setAddSpreadLoading(false);
+      }
+    };
+
     const actionTables = {
       Deposit: { headers: ["S.NO","deposit_id", "transaction_id", "payment_method", "requested_amount_usd", "transfer_amount_usd", "deposit_request_at", "deposit_status", "action"] },
       Withdrawal: { headers: ["S.NO","withdrawal_id", "payment_address_upi_id", "payment_method", "requested_amount_usd", "transfer_amount_usd", "withdrawal_status","withdrawal_request_at", "action"] },
@@ -44,12 +195,14 @@ import toast from "react-hot-toast";
       "Pending Order": { headers: ["S.NO","trade_id", "symbol", "type", "order_type", "lot_size", "entry_price", "entry_time","stop_loss", "take_profit", "order_status"] },
       "Order History": { headers: ["S.NO","trade_id", "symbol", "type", "order_type", "lot_size", "entry_price", "entry_time", "exit_price", "exit_time", "stop_loss", "take_profit", "order_status","closed_by","pnl","action"] },
       KYC: { headers: ["photo_id_1", "photo_id_2", "photo_id_3", "employment_status", "occupation", "trading_experience", "income_range", "source_of_income", "photo_verification_status"] },
-      Analytics : {headers:["total_deposit", "total_withdrawal", "total_ib_balance", "total_pnl", "totalFinalBalance", "wallet_balance"]},
       "Demo Analytics": { headers: ["added_fund", "demo_total_pnl", "demo_wallet_balance", "demo_final_balance"] },
+      Analytics : {headers:["total_deposit", "total_withdrawal", "total_ib_balance", "total_pnl", "totalFinalBalance", "wallet_balance"]},
+      IBClients : {headers:["S.NO","username","id","account_created_at"]},
       IBClientEarnings : {headers:["S.NO","username","id","account_created_at","total_commission"]},
       IBTransfer: {headers:["S.NO", "ib_id", "user_id", "username", "email", "enter_amount", "deposit_request_at", "deposit_status"]},
       IBCommission: {headers:["S.NO", "id", "username", "trade_id", "order_type", "lot_size", "type", "commission_amount", "created_at"]},
       "Demo Trades": { headers: ["S.NO","trade_id", "symbol", "type", "order_type", "lot_size", "entry_price", "entry_time", "exit_price", "exit_time", "stop_loss", "take_profit", "order_status","closed_by","pnl"] },
+      "Spread Setting": { headers: ["S.NO", "spread_id", "symbol", "global_spread", "user_spread", "spread_status", "spread_action"] },
     };
 
     const headerLabels = {
@@ -63,10 +216,13 @@ import toast from "react-hot-toast";
       stop_loss: "Stop Loss", take_profit: "Take Profit", order_status: "Order Status",closed_by:"Closed By",
       total_deposit: "Total Deposits (USD)",total_withdrawal:"Total Withdrawal (USD)", total_ib_balance:"Total IB Balance", total_pnl:"Total PNL (USD)",totalFinalBalance:"Final Balance (USD)",wallet_balance:"Wallet Balance (USD)",
       added_fund: "Added Fund (USD)", demo_total_pnl: "Total PNL (USD)", demo_wallet_balance: "Wallet Balance (USD)", demo_final_balance: "Final Balance (USD)",
-      ib_total_earnings: "Total clients IB", username:"UserName", id: "UserId", account_created_at : "Join Date", total_commission : "Total Commission",
+      ib_clients: "Total clients IB", username:"Username", id: "UserId", account_created_at : "Join Date",
+      ib_total_earnings: "Total clients IB", username:"Username", id: "UserId", account_created_at : "Join Date", total_commission : "Total Commission",
       ib_transfer: "IB Transfer History", ib_id: "IB TR ID", user_id: "UserId", email: "Email", enter_amount :"Requested Amount", deposit_request_at :"Requested At", deposit_status: "status",
       ib_commission : "IB Commission",  id:"UserId", username:"Username", trade_id:"Trade ID", order_type: "Order Type", lot_size: "Lot", type: "Type", commission_amount: "Commission Amount", created_at: "Created At",
-      demo_trades: "Demo Trades", trade_id: "Trade ID", symbol: "Symbol", type: "Type", order_type: "Order Type", lot_size: "Lot Size", entry_price: "Entry Price", entry_time: "Entry Time", exit_price: "Exit Price", exit_time: "Exit Time", stop_loss: "Stop Loss", take_profit: "Take Profit", order_status: "Order Status", closed_by:"Closed By", pnl:"PnL"
+      demo_trades: "Demo Trades", trade_id: "Trade ID", symbol: "Symbol", type: "Type", order_type: "Order Type", lot_size: "Lot Size", entry_price: "Entry Price", entry_time: "Entry Time", exit_price: "Exit Price", exit_time: "Exit Time", stop_loss: "Stop Loss", take_profit: "Take Profit", order_status: "Order Status", closed_by:"Closed By", pnl:"PnL",
+      // Per-pair spread labels
+      spread_id: "ID", global_spread: "Global Spread", user_spread: "User Spread", spread_status: "Status", spread_action: "Action",
     };
 
     // Step 1: Apply status filter
@@ -145,10 +301,12 @@ import toast from "react-hot-toast";
         else if (action === "KYC") endpoint = `/kyc/admin/kyc/${id}`;
         else if (action === "Analytics") endpoint = `/admindash/analytics/${id}`;
         else if (action === "Demo Analytics") endpoint = `/demoaccount/demo/analytics/${id}`;
+        else if (action === "IBClients") endpoint = `/ib/earnings-clients-data/${id}`;
         else if (action === "IBClientEarnings") endpoint = `/ib/earnings-clients-data/${id}`;
-        else if (action === "IBTransfer") endpoint = `/ib/ib-get/${id}`
-        else if (action === "IBCommission") endpoint = `/ib/commission/${id}`
+        else if (action === "IBTransfer") endpoint = `/ib/ib-get/${id}`;
+        else if (action === "IBCommission") endpoint = `/ib/commission/${id}`;
         else if (action === "Demo Trades") endpoint = `/adminorder/democancelled/${id}`;
+        else if (action === "Spread Setting") endpoint = `/spread/user-spreads/${id}`;
 
         const res = await axios.get(`${BACKEND_API_URL}${endpoint}`);
         let rows =[]
@@ -164,6 +322,14 @@ import toast from "react-hot-toast";
             demo_wallet_balance: demoData?.wallet_balance || wallet?.wallet || 0,
             demo_final_balance: demoData?.final_balance || demoData?.demo_final_balance || demoData?.finalBalance || 0,
           }]
+        } else if (action === "Spread Setting") {
+          // Per-pair spread data - rename spread to global_spread for clarity
+          const spreadData = res.data.data || [];
+          rows = spreadData.map(item => ({
+            ...item,
+            spread_id: item.id,
+            global_spread: item.spread,
+          }));
         } else{
           rows = res.data.data || res.data.data || res.data.deposit || res.data.withdrawal || res.data.withdraw || Object.values(res.data).find(v => Array.isArray(v)) || [];  
         }
@@ -239,7 +405,7 @@ import toast from "react-hot-toast";
     return (
 
       <AdminLayout>
-        <div className="flex-1 md:mt-6 text-xs sm:text-sm ml-0 w-full">
+        <div className="flex-1 md:mt-7 text-xs sm:text-sm ml-0 w-full">
           <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl shadow-2xl p-3 mb-3">
 
             {/* User Info Table */}
@@ -273,7 +439,7 @@ import toast from "react-hot-toast";
           </div>
 
           {/* Action Buttons */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-7 gap-2 sm:gap-3 mb-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-8 gap-2 sm:gap-3 mb-3">
             {Object.keys(actionTables).map((action) => (
               <div
                 key={action}
@@ -320,6 +486,16 @@ import toast from "react-hot-toast";
                     <option className="bg-gray-600" value="Rejected">Rejected</option>
                   </select>
                 )}
+
+                {/* Add Spread Button — only shows when Spread Setting is active */}
+                {/* {activeAction === "Spread Setting" && (
+                  <button
+                    onClick={() => setShowAddSpreadModal(true)}
+                    className="flex items-center gap-1 px-3 py-1 bg-green-600 hover:bg-green-700 text-white rounded-md text-xs sm:text-sm transition-colors"
+                  >
+                    <Plus size={14} /> Add Spread
+                  </button>
+                )} */}
 
                 <input
                   type="text"
@@ -432,6 +608,55 @@ import toast from "react-hot-toast";
 
     Number(row[header] || 0).toString()
 
+// ============ PER-PAIR SPREAD RENDERING START ============
+) : header === "spread_id" ? (
+    row.spread_id || row.id || "-"
+) : header === "global_spread" ? (
+    <span className="text-white font-medium">{row.global_spread ?? "-"}</span>
+) : header === "user_spread" ? (
+    <span className={`font-semibold ${row.user_spread !== null && row.user_spread !== undefined ? "text-cyan-400" : "text-yellow-400"}`}>
+      {row.user_spread !== null && row.user_spread !== undefined ? row.user_spread : "Default"}
+    </span>
+) : header === "spread_status" ? (
+    <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase border ${
+      row.user_spread !== null && row.user_spread !== undefined
+        ? "bg-cyan-500/20 text-cyan-400 border-cyan-500/30"
+        : "bg-gray-500/20 text-gray-400 border-gray-500/30"
+    }`}>
+      {row.user_spread !== null && row.user_spread !== undefined ? "✅ Custom" : "Default"}
+    </span>
+) : header === "spread_action" ? (
+    <div className="flex flex-col gap-1 items-center min-w-[130px]">
+      <div className="flex gap-1 items-center">
+        <input
+          type="number"
+          min="0"
+          step="0.1"
+          placeholder="Pips"
+          value={spreadInputs[row.spread_id || row.id] || ""}
+          onChange={(e) => setSpreadInputs(prev => ({ ...prev, [row.spread_id || row.id]: e.target.value }))}
+          className="w-16 border border-white/20 rounded px-1.5 py-0.5 text-[10px] text-white bg-black/30 outline-none focus:border-cyan-400"
+        />
+        <button
+          onClick={() => handleSetSpread(row.spread_id || row.id, row.symbol)}
+          disabled={pairSpreadLoading[row.spread_id || row.id] || !spreadInputs[row.spread_id || row.id]}
+          className="px-2 py-0.5 bg-cyan-600 hover:bg-cyan-700 rounded text-[10px] text-white disabled:opacity-50 transition-colors"
+        >
+          {pairSpreadLoading[row.spread_id || row.id] ? "..." : "Set"}
+        </button>
+      </div>
+      {row.user_spread !== null && row.user_spread !== undefined && (
+        <button
+          onClick={() => handleResetSpread(row.spread_id || row.id, row.symbol)}
+          disabled={pairSpreadLoading[row.spread_id || row.id]}
+          className="px-2 py-0.5 bg-red-600 hover:bg-red-700 rounded text-[10px] text-white disabled:opacity-50 w-full transition-colors"
+        >
+          Reset to Default
+        </button>
+      )}
+    </div>
+// ============ PER-PAIR SPREAD RENDERING END ============
+
 ) : (
 
     row[header] ?? "-"
@@ -482,6 +707,83 @@ import toast from "react-hot-toast";
           )}
 
         </div>
+
+        {/* Add Spread Modal */}
+        {/* {showAddSpreadModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
+            <div className="bg-gray-900 border border-white/20 rounded-2xl shadow-2xl p-6 w-full max-w-md mx-4 relative">
+              <button
+                onClick={() => setShowAddSpreadModal(false)}
+                className="absolute top-3 right-3 text-gray-400 hover:text-white transition-colors"
+              >
+                <X size={20} />
+              </button>
+              <h2 className="text-xl font-bold text-white mb-5 text-center">➕ Add New Spread</h2>
+              <form onSubmit={handleAddSpread} className="flex flex-col gap-4">
+                <div>
+                  <label className="text-white/70 text-xs mb-1 block">Symbol *</label>
+                  <input
+                    type="text"
+                    value={addSymbol}
+                    onChange={(e) => setAddSymbol(e.target.value)}
+                    placeholder="e.g. EURUSD"
+                    className="w-full bg-black/40 border border-white/20 rounded-lg px-3 py-2 text-white text-sm outline-none focus:border-cyan-400 transition-colors"
+                  />
+                </div>
+                <div>
+                  <label className="text-white/70 text-xs mb-1 block">Spread Value *</label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.1"
+                    value={addSpreadVal}
+                    onChange={(e) => setAddSpreadVal(e.target.value)}
+                    placeholder="e.g. 1.5"
+                    className="w-full bg-black/40 border border-white/20 rounded-lg px-3 py-2 text-white text-sm outline-none focus:border-cyan-400 transition-colors"
+                  />
+                </div>
+                <div>
+                  <label className="text-white/70 text-xs mb-1 block">IB Commission %</label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.1"
+                    value={addCommission}
+                    onChange={(e) => setAddCommission(e.target.value)}
+                    placeholder="e.g. 5 (default 0)"
+                    className="w-full bg-black/40 border border-white/20 rounded-lg px-3 py-2 text-white text-sm outline-none focus:border-cyan-400 transition-colors"
+                  />
+                </div>
+                <div>
+                  <label className="text-white/70 text-xs mb-1 block">Category * (select at least one)</label>
+                  <div className="flex flex-wrap gap-2 mt-1">
+                    {addCategories.map((cat) => (
+                      <button
+                        type="button"
+                        key={cat}
+                        onClick={() => toggleAddCategory(cat)}
+                        className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
+                          addCategory.includes(cat)
+                            ? "bg-cyan-600 text-white border-cyan-500"
+                            : "bg-white/5 text-gray-400 border-white/20 hover:border-cyan-500/50"
+                        }`}
+                      >
+                        {cat}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <button
+                  type="submit"
+                  disabled={addSpreadLoading}
+                  className="w-full py-2.5 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-semibold rounded-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg mt-2"
+                >
+                  {addSpreadLoading ? "Adding..." : "Add Spread"}
+                </button>
+              </form>
+            </div>
+          </div>
+        )} */}
 
         {showScrollBtn && (
           <button

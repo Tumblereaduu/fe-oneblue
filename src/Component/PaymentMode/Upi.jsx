@@ -20,6 +20,7 @@ const UPI = () => {
 
   // Form states
   const [formData, setFormData] = useState({
+    nickname: "",
     address: "",
     deposit_status: "inactive",
     withdrawal_status: "inactive",
@@ -69,6 +70,7 @@ const UPI = () => {
     try {
       const formDataToSend = new FormData();
       formDataToSend.append("payment_mode", "upi");
+      formDataToSend.append("nickname", formData.nickname);
       formDataToSend.append("address", formData.address);
       formDataToSend.append("deposit_status", formData.deposit_status);
       formDataToSend.append("withdrawal_status", formData.withdrawal_status);
@@ -168,6 +170,7 @@ const UPI = () => {
   const handleEdit = (upi) => {
     setEditingId(upi.id);
     setFormData({
+      nickname: upi.nickname || "",
       address: upi.address,
       deposit_status: upi.deposit_status,
       withdrawal_status: upi.withdrawal_status,
@@ -182,6 +185,7 @@ const UPI = () => {
     setEditingId(null);
     setQrPreview(null);
     setFormData({
+      nickname: "",
       address: "",
       deposit_status: "inactive",
       withdrawal_status: "inactive",
@@ -199,7 +203,8 @@ const UPI = () => {
   // ───────────────────────────────────────────────────
 
   const filteredUPIs = upiList.filter((upi) =>
-    upi.address?.toLowerCase().includes(searchTerm.toLowerCase())
+    upi.address?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    upi.nickname?.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const totalPages = Math.ceil(filteredUPIs.length / itemsPerPage);
@@ -274,6 +279,9 @@ const UPI = () => {
                     QR Code
                   </th>
                   <th className="text-left px-4 py-3 text-white/80 font-semibold">
+                    Nickname
+                  </th>
+                  <th className="text-left px-4 py-3 text-white/80 font-semibold">
                     UPI ID
                   </th>
                   <th className="text-center px-4 py-3 text-white/80 font-semibold">
@@ -308,6 +316,9 @@ const UPI = () => {
                           📷
                         </button>
                       )}
+                    </td>
+                    <td className="px-4 py-3 text-white">
+                      {upi.nickname ? upi.nickname : "-"}
                     </td>
                     <td className="px-4 py-3 text-white">{upi.address}</td>
                     <td className="px-4 py-3 text-center">
@@ -499,6 +510,21 @@ const UPIModal = ({
         </div>
 
         {/* Form Fields */}
+        <div className="mb-6">
+          <label className="block text-white/80 font-semibold mb-2">
+            Nickname
+          </label>
+          <input
+            type="text"
+            value={formData.nickname}
+            onChange={(e) =>
+              setFormData({ ...formData, nickname: e.target.value })
+            }
+            placeholder="e.g., Personal UPI, Office Account, GPay, PhonePe"
+            className="w-full border border-white/20 bg-white/10 text-white rounded-lg px-3 py-2 focus:ring-2 focus:ring-cyan-400 placeholder-white/50"
+          />
+        </div>
+
         <div className="mb-6">
           <label className="block text-white/80 font-semibold mb-2">
             UPI ID *
