@@ -113,7 +113,7 @@ import AdminAccountDelete from "./Component/AdminAccountDelete/AdminAccountDelet
 // import TradingSignals from "./pages/insights/TradingSignals";
 // import News from "./pages/insights/News";
 
-export const adminRoutes = '/lkjdtruovehwymabig1/vmkp/'
+export const adminRoutes = '/19fa78d42b6e34/vmkp/'
 
 
 function AppWrapper() {

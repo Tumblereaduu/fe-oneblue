@@ -98,11 +98,11 @@ const NavbarForAccount = ({ isDark: isDarkProp }) => {
   return (
     <div>
       <nav className={`fixed top-0 left-0 w-full shadow flex items-center justify-between px-4 py-3.5 border-b-4 md:px-6 z-50 transition-colors duration-300 ${isDark ? "bg-[#141D22] border-[#D1D5DB]/30" : "bg-white border-gray-300"}`}>
-        <div className="flex items-center space-x-2" onClick={() => navigate('/dashboard')}>
+        <div className="flex items-center space-x-2" onClick={() => navigate('/trading')}>
           <img
             src={isDark ? LogoYellow : LogoBlack}
             alt="Logo"
-            className="h-9 cursor-pointer transition-opacity duration-200"
+            className="h-13 cursor-pointer transition-opacity duration-200"
           />
           <span
             className={`px-3 py-1 text-sm mt-2 font-semibold rounded-sm transition-colors duration-300

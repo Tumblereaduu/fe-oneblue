@@ -414,7 +414,7 @@ export default function Login() {
 
         setTimeout(() => {
           setLoading(false)
-          navigate("/dashboard");
+          navigate("/trading");
       }, 2000);
     }
 
@@ -476,7 +476,7 @@ export default function Login() {
             </p>
           </div> */}
 
-          <div className="mt-6 space-y-2 text-gray-700 text-[13px] sm:text-lg absolute bottom-5 left-6">
+          {/* <div className="mt-6 space-y-2 text-gray-700 text-[13px] sm:text-lg absolute bottom-5 left-6">
             <p className="flex items-center gap-2 font-medium text-gray-800 mb-2">
               <FaPhoneAlt className="text-blue-600 " /> {description}
             </p>
@@ -486,7 +486,7 @@ export default function Login() {
             <p className="flex items-center gap-2">
               <FaEnvelope className="text-blue-500" /> Mail: {adminEmail}
             </p>
-          </div>
+          </div> */}
         </div>
 
         {/* Right Section (Form + Mobile Illustration) */}
@@ -499,7 +499,7 @@ export default function Login() {
           {/* Login Form */}
           <div className="w-full md:w-150 bg-white mt-20 md:mt-15 lg:mt-35">
             <h2 className="mb-8 md:mb-10 text-center text-2xl md:text-3xl font-bold text-gray-800">
-              WELCOME TO  DOIN FX
+              WELCOME TO  ONE BLUE
             </h2>
 
             <form onSubmit={handleSubmit} className="space-y-6 md:space-y-8">
@@ -594,81 +594,6 @@ export default function Login() {
             >
               Forgot Password?
             </p>
-
-            <a
-              href="https://doinfx.com/download.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="
-                relative overflow-hidden group
-
-                flex items-center justify-center gap-3
-
-                w-full
-                mt-4
-
-                px-5 py-3
-                sm:px-6 sm:py-3
-
-                rounded-2xl
-
-                bg-black/85
-                backdrop-blur-xl
-
-                border border-blue-500
-
-                shadow-[0_4px_24px_rgba(0,0,0,0.3),0_0_40px_rgba(247,147,26,0.08)]
-
-                transition-all duration-500
-                hover:scale-[1.02]
-                hover:border-blue-500/50
-              "
-            >
-              {/* Rotating Border */}
-              <span
-                className="
-                  absolute inset-0 rounded-2xl
-                  
-                  opacity-70
-                  bg-black
-                "
-                style={{ animationDuration: "3s" }}
-              />
-
-              {/* Inner Background */}
-              <span className="absolute inset-[1.5px] rounded-[15px] bg-black/90" />
-
-              {/* Text */}
-              <div className="relative z-10 flex flex-col">
-                <span className="text-[9px] sm:text-[10px] uppercase tracking-[1.2px] text-white/50">
-                  GET IT ON
-                </span>
-
-                <span className="text-sm sm:text-base font-semibold text-white">
-                  Download App
-                </span>
-              </div>
-
-              {/* Icon */}
-              <div
-                className="
-                  relative z-10
-                  w-7 h-7
-                  sm:w-8 sm:h-8
-
-                  flex items-center justify-center
-
-                  transition duration-300
-                  group-hover:scale-110
-                "
-              >
-                <img
-                  src={PlayStoreIcon}
-                  alt="Download App"  
-                  className="w-full h-full object-contain"
-                />
-              </div>
-            </a>
           </div>
         </div>
       </div>

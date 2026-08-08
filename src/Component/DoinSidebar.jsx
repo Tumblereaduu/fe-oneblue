@@ -20,7 +20,7 @@ import kycicon from "../assets/img/doinDashboardSidebar/Check.svg";
 import invitefrnds from "../assets/img/doinDashboardSidebar/Friends.svg";
 import changeicon from "../assets/img/doinDashboardSidebar/Key.svg";
 // ─── Icons for Logout & Insights ───
-import { LogOut, FileSearch, ChevronDown, ChevronUp } from "lucide-react";
+import { LogOut, FileSearch, ChevronDown, ChevronUp, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
 // Placeholder for Insights icon if you have a local asset
 // import insightsicon from "../assets/img/...";
@@ -28,6 +28,7 @@ import { LogOut, FileSearch, ChevronDown, ChevronUp } from "lucide-react";
 export default function DoinSidebar() {
   const navigate = useNavigate();
   const [kycVerified, setKycVerified] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   // State to handle sub-menu toggling (Accordion)
   const [openMenuIndex, setOpenMenuIndex] = useState(null);
   
@@ -101,76 +102,48 @@ export default function DoinSidebar() {
 
   // ─── Menu Data ───
   const menu = [
-    { name: "My Account", icon: myaccounticon, path: "/dashboard" },
+    // { name: "My Account", icon: myaccounticon, path: "/dashboard" },
     // ─── Insights (With Sub-menu) ───
-    {
-      name: "Insights",
-      // Using Lucide icon as placeholder. Replace 'insightsicon' with your asset import.
-      iconComponent: <FileSearch size={24} className="w-6" />, 
-      hasSubmenu: true,
-      children: [
-        { name: "Trading signals", path: "/insights/signals" },
-        { name: "News", path: "/insights/news" }
-      ]
-    },
+    // {
+    //   name: "Insights",
+    //   // Using Lucide icon as placeholder. Replace 'insightsicon' with your asset import.
+    //   iconComponent: <FileSearch size={24} className="w-6" />, 
+    //   hasSubmenu: true,
+    //   children: [
+    //     { name: "Trading signals", path: "/insights/signals" },
+    //     { name: "News", path: "/insights/news" }
+    //   ]
+    // },
     { name: "Trading", icon: tradingicon, path: "/trading" },
-    {
-      name: "Deposit",
-      icon: dashboardicon,
-      type: "button",
-      onClick: () => {
-        if (accountType === "DEMO") {
-          toast.warning("Switch Into Real Account");
-          return;
-        }
-        navigate("/deposit");
-      },
-    },
-    {
-      name: "Withdrawal",
-      icon: withdrawalicon,
-      type: button,
-      onClick: () => {
-        if (accountType === "DEMO") {
-          toast.warning("Switch Into Real Account");
-          return;
-        }
-        if (kycVerified) {
-          navigate("/withdraw");
-        } else {
-          toast.warning("Please complete your KYC verification before withdrawal.");
-        }
-      },
-    },
+    { name: "Deposit", icon: dashboardicon, path: "/deposit" },
+    { name: "Withdrawal", icon: withdrawalicon, path: "/withdraw" },
     { name: "Positions", icon: positiomicon, path: "/position" },
-    // ─── Profile ───
     { name: "Profile", icon: profileicon, path: "/profile" },
-    // ─── KYC ───
     { name: "KYC", icon: kycicon, path: "/kyc" },
-    // ─── Referral Partner (custom click with IB status check) ───
-    {
-      name: "Referral Partner",
-      icon: invitefrnds,
-      type: "button",
-      onClick: () => {
-        if (ibStatus === "active") {
-          navigate("/ib/dashboard");
-        } else {
-          toast.error("Kindly contact the support team");
-        }
-      },
-    },
-    // ─── Change Password ───
+    { name: "Referral Partner", icon: invitefrnds, path: "/ib/dashboard" },
     { name: "Change Password", icon: changeicon, path: "/change_password" },
   ];
 
   return (
     <div className="flex h-screen">
       {/* Sidebar */}
-      <div className={`w-23 flex flex-col items-center py-4 gap-2 border-r-2 transition-colors duration-300 overflow-hidden ${
-        isDark ? `${dk.bg} ${dk.border}` : "bg-white border-blue-300"
+      <div className={`${collapsed ? "w-20" : "w-40"} flex flex-col items-center py-4 gap-2 border-r-3 transition-colors duration-300 overflow-hidden ${
+        isDark ? `${dk.bg} ${dk.border}` : "bg-white border-gray-300"
       }`}>
-        
+        <div className="w-full flex justify-center mb-3 border-b-2 border-gray-300 pb-3">
+
+          <button
+              onClick={() => setCollapsed(!collapsed)}
+              className="p-2 rounded hover:bg-gray-200 dark:hover:bg-[#2A3640]"
+          >
+              {collapsed ? (
+                  <PanelLeftOpen size={25}/>
+              ) : (
+                  <PanelLeftClose size={25}/>
+              )}
+          </button>
+
+        </div>
         {/* Menu Items */}
         {menu.map((item, index) => {
           const isCustomClick = item.onClick !== undefined;
@@ -178,94 +151,120 @@ export default function DoinSidebar() {
           const hasSubmenu = item.hasSubmenu;
 
           // ─── Item with Submenu (Insights) ───
-          if (hasSubmenu) {
-            return (
-              <div key={index} className="w-full flex flex-col items-center">
-                {/* Parent Button */}
-                <div
-                  onClick={() => setOpenMenuIndex(isSubmenuOpen ? null : index)}
-                  className={`w-full flex flex-col items-center text-md p-1.5 cursor-pointer transition-colors duration-300 rounded-lg ${
-                    isSubmenuOpen
-                      ? `font-bold ${isDark ? dk.activeText : "text-[#1877F2] bg-[#EAF4FF]"}`
-                      : isDark ? `${dk.text} hover:bg-[#2A3640]` : `text-[#1877F2] hover:bg-[#EAF4FF]`
-                  }`}
-                >
-                  {/* Icon */}
-                  <div className={isDark ? "text-[#E8EDF0]" : "text-[#1877F2]"}>
-                    {item.iconComponent || (item.icon && <img src={item.icon} className="w-6" style={!isDark ? { filter: lightBlueFilter } : undefined} />)}
-                  </div>
-                  {/* Chevron Indicator */}
-                  {isSubmenuOpen ? (
-                    <ChevronUp size={12} className={isDark ? "text-[#E8EDF0]" : "text-[#1877F2]"} />
-                  ) : (
-                    <ChevronDown size={12} className={isDark ? "text-[#6B7B88]" : "text-[#1877F2]"} />
-                  )}
-                  <span className={`mt-1 text-[9px] font-bold transition-colors duration-300 text-center whitespace-normal break-words ${
-                    isDark ? dk.muted : ""
-                  }`}>{item.name}</span>
-                </div>
+          // if (hasSubmenu) {
+          //   return (
+          //     <div key={index} className="w-full flex flex-col items-center">
+          //       {/* Parent Button */}
+          //       <div
+          //         onClick={() => setOpenMenuIndex(isSubmenuOpen ? null : index)}
+          //         className={`w-full flex flex-col items-center text-md p-1.5 cursor-pointer transition-colors duration-300 rounded-lg ${
+          //           isSubmenuOpen
+          //             ? `font-bold ${isDark ? dk.activeText : "text-[#1877F2] bg-[#EAF4FF]"}`
+          //             : isDark ? `${dk.text} hover:bg-[#2A3640]` : `text-[#1877F2] hover:bg-[#EAF4FF]`
+          //         }`}
+          //       >
+          //         {/* Icon */}
+          //         <div className={isDark ? "text-[#E8EDF0]" : "text-[#1877F2]"}>
+          //           {item.iconComponent || (item.icon && <img src={item.icon} className="w-6" style={!isDark ? { filter: lightBlueFilter } : undefined} />)}
+          //         </div>
+          //         {/* Chevron Indicator */}
+          //         {isSubmenuOpen ? (
+          //           <ChevronUp size={12} className={isDark ? "text-[#E8EDF0]" : "text-[#1877F2]"} />
+          //         ) : (
+          //           <ChevronDown size={12} className={isDark ? "text-[#6B7B88]" : "text-[#1877F2]"} />
+          //         )}
+          //         <span className={`mt-1 text-[9px] font-bold transition-colors duration-300 text-center whitespace-normal break-words ${
+          //           isDark ? dk.muted : ""
+          //         }`}>{item.name}</span>
+          //       </div>
 
-                {/* Submenu Items */}
-                {isSubmenuOpen && (
-                  <div className={`w-full flex flex-col items-center gap-2 mt-2 pb-2 border-t ${isDark ? "border-[#2A3640]" : "border-gray-200"}`}>
-                    {item.children.map((child, childIdx) => (
-                      <NavLink
-                        key={childIdx}
-                        to={child.path}
-                        className={({ isActive }) =>
-                          `w-full flex flex-col items-center px-2 py-1 text-[10px] cursor-pointer transition-colors rounded-md ${
-                            isActive
-                              ? `font-bold ${isDark ? "text-orange-400 bg-[#2A3640]" : "text-[#1877F2] bg-[#EAF4FF]"}`
-                              : isDark ? "text-[#6B7B88] hover:text-white" : "text-[#1877F2] hover:bg-[#EAF4FF]"
-                          }`
-                        }
-                      >
-                        {child.name}
-                      </NavLink>
-                    ))}
-                  </div>
-                )}
-              </div>
-            );
-          }
+          //       {/* Submenu Items */}
+          //       {isSubmenuOpen && (
+          //         <div className={`w-full flex flex-col items-center gap-2 mt-2 pb-2 border-t ${isDark ? "border-[#2A3640]" : "border-gray-200"}`}>
+          //           {item.children.map((child, childIdx) => (
+          //             <NavLink
+          //               key={childIdx}
+          //               to={child.path}
+          //               className={({ isActive }) =>
+          //                 `w-full flex flex-col items-center px-2 py-1 text-[10px] cursor-pointer transition-colors rounded-md ${
+          //                   isActive
+          //                     ? `font-bold ${isDark ? "text-orange-400 bg-[#2A3640]" : "text-[#1877F2] bg-[#EAF4FF]"}`
+          //                     : isDark ? "text-[#6B7B88] hover:text-white" : "text-[#1877F2] hover:bg-[#EAF4FF]"
+          //                 }`
+          //               }
+          //             >
+          //               {child.name}
+          //             </NavLink>
+          //           ))}
+          //         </div>
+          //       )}
+          //     </div>
+          //   );
+          // }
 
           // ─── Standard Item ───
           return (         
             <div
               key={index}
               onClick={isCustomClick ? item.onClick : undefined}
-              className="w-full flex flex-col items-center"
+              className="w-full flex flex-col p-1.5"
             >
               <NavLink
-                to={isCustomClick ? '' : item.path}
+                to={isCustomClick ? "" : item.path}
+                end
                 className={({ isActive }) =>
-                  `flex flex-col items-center text-md p-1.5 cursor-pointer transition-colors duration-300 rounded-lg ${
+                  `flex items-center ${
+                    collapsed ? "justify-center" : "justify-start"
+                  } w-full px-1 py-1.5 rounded-lg cursor-pointer transition-all duration-300 ${
                     isDark
-                      ? (item.path && isActive
-                          ? `font-bold ${dk.activeText}`
-                          : dk.text
-                        )
-                      : (item.path && isActive
-                          ? `font-bold text-[#1877F2] bg-[#EAF4FF]`
-                          : `text-[#1877F2] hover:bg-[#EAF4FF]`
-                        )
+                      ? isActive
+                        ? "font-bold text-white"
+                        : "text-[#79878b]"
+                      : isActive
+                      ? "font-bold text-[#1877F2] bg-[#EAF4FF]"
+                      : "text-[#5f6772]"
                   }`
                 }
-              >         
-                <div className={isDark ? "brightness-0 invert" : ""} style={!isDark ? { filter: lightBlueFilter } : undefined}>
-                  {item.iconComponent || <img src={item.icon} className="w-6" />}
-                </div>
-                <span className={`mt-1 text-[9px] font-bold transition-colors duration-300 text-center whitespace-normal break-words ${
-                  isDark ? dk.muted : ""
-                }`}>{item.name}</span>
+              >
+                {({ isActive }) => (
+                  <>
+                    {/* Icon */}
+                    <div
+                      style={!isDark && isActive ? { filter: lightBlueFilter } : undefined}
+                      className={isDark && isActive ? "brightness-0 invert" : "invert-40"}
+                    >
+                      {item.iconComponent || (
+                        <img
+                          src={item.icon}
+                          className={`w-6 ${!isDark && !isActive ? "opacity-60" : ""}`}
+                        />
+                      )}
+                    </div>
+
+                    {/* Text */}
+                    {!collapsed && (
+                      <span
+                        className={`ml-1.5 text-xs font-medium whitespace-nowrap ${
+                          !isDark
+                            ? isActive
+                              ? "text-[#1877F2]"
+                              : "text-[#5f6772]"
+                            : ""
+                        }`}
+                      >
+                        {item.name}
+                      </span>
+                    )}
+                  </>
+                )}
               </NavLink>
             </div>
           );
         })}
 
         {/* Bottom Section: Logout & Theme Toggle */}
-        <div className={` pt-8 mt-8 border-t-2 w-full flex flex-col items-center gap-2 transition-colors duration-300 ${
-          isDark ? dk.divider : "border-blue-300"
+        <div className={` pt-6 mt-5 border-t-1 w-full flex flex-col items-center gap-4 transition-colors duration-300 ${
+          isDark ? dk.divider : "border-gray-300"
         }`}>
           
           {/* Logout Button */}

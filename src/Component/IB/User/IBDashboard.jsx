@@ -18,7 +18,7 @@ const IBDashboard = () => {
   const { isDark } = useTheme();
   const userId = user?.user_id || user?.id;
   const handleCopy = () => {
-    navigator.clipboard.writeText(`https://dointrade.com/register?ref=${userId}`);
+    navigator.clipboard.writeText(`https://onebluetrade.com/register?ref=${userId}`);
     toast.success("Copied to clipboard!");
   };
   const [ibStatus, setIbStatus] = useState("");
@@ -162,7 +162,7 @@ const IBDashboard = () => {
 
             {/* Link */}
             <div className={`w-full flex-1 px-3 py-3 lg:px-6 lg:py-1 text-xs sm:text-sm lg:text-[20px] break-all text-center lg:text-left transition-colors duration-300 ${isDark ? dk.linkText : "text-gray-800"}`}>
-              https://dointrade.com/register?ref={userId}
+              https://onebluetrade.com/register?ref={userId}
             </div>
 
             {/* Copy Button */}

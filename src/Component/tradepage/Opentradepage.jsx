@@ -811,6 +811,31 @@ export default function OpenTradePage() {
               />
             </div>
           </div>
+          {/* <InstrumentSidebar
+            isMobileView={isMobileView}
+            showSidebarMobile={showSidebarMobile}
+            activeTab={activeTab}
+            setActiveTab={setActiveTab}
+            favorites={favorites}
+            setFavorites={setFavorites}
+            allPairs={allPairs}
+            allCategories={allCategories}
+            openCategory={openCategory}
+            toggleCategory={toggleCategory}
+            openMobileItem={openMobileItem}
+            setOpenMobileItem={setOpenMobileItem}
+            PairIcons={PairIcons}
+            handleOpenOrder={handleOpenOrder}
+            setSelectedSymbol={setSelectedSymbol}
+            setAnalysisSymbol={setAnalysisSymbol}
+            setShowAnalysis={setShowAnalysis}
+            removeFromFavorites={removeFromFavorites}
+            addToFavorites={addToFavorites}
+            handleSelectInstrument={handleSelectInstrument}
+            forexIcon={forexIcon}
+            currentView={currentView}
+            setCurrentView={setCurrentView}
+          /> */}
         </div>);
     }
 
@@ -962,7 +987,7 @@ export default function OpenTradePage() {
           
           {/* Left Section: Logo & Account Dropdown */}
           <div className="flex items-center gap-4">
-            <Link to="/dashboard">
+            <Link to="/trading">
               <img 
                 src={isDark ? LogoYellow : LogoBlack} 
                 alt="DOIN FX" 
